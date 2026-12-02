@@ -6,6 +6,8 @@ El ZIP extraído pasa integridad y firma estricta: **29 objetos Mach-O con arm64
 
 La copia en `/Applications/RAZIEL.app` coincide con el paquete y conserva biblioteca/preferencias durante la instalación. **Revisión visual pendiente:** el controlador de Codex no pudo iniciar por una ruta con enlace simbólico en su configuración. No se presenta el proceso activo como evidencia de pantalla. Sin nueva prueba física de RF, micrófono, reproducción ni transmisión.
 
+Publicada como **preversión v0.18.0**, código `274e52e15ddc3062d5331f6e0fb52e49df6a6a13`; el ZIP descargado sin autenticación coincide con el instalado. Se eliminaron descargas, corpus de investigación y compiladores/cachés temporales; se conservan las entregas locales 0.18.0 y 0.17.0, fuentes y licencias necesarias.
+
 Continúan pendientes vectores positivos M10/M20/DFM, más corpus Olivia y ensayos externos de Kiwi remoto, fldigi y GDAL. El canal Sparkle conserva 0.17.0. Esta entrega experimental no certifica 1.0. Hash, tamaño, resultados y límites en el [registro único 0.18](validation/release-0.18.0.json) y [uso ES/EN](INTEGRATIONS-0.18.md).
 
 # RAZIEL 0.17.0 · estabilización

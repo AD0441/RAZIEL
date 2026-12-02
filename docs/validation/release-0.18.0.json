@@ -3,7 +3,7 @@
   "version": "0.18.0",
   "build": 34,
   "date": "2026-12-02",
-  "status": "installed-verified-publication-pending",
+  "status": "published-installed-verified; visual-review-pending",
   "tests": {
     "registered": 318,
     "passed": 310,
@@ -352,10 +352,28 @@
     "unidentifiedRFRecordingsRedistributed": false
   },
   "cleanup": {
-    "status": "pending",
+    "status": "complete",
+    "taskTemporaryDirectoryRemoved": true,
+    "temporaryAllocatedBytesRemoved": 5998198784,
     "keepVersions": [
       "0.18.0",
       "0.17.0"
-    ]
+    ],
+    "olderLocal016Removed": true,
+    "retained": "Required vendored product sources, license notices and synthetic fixtures only; no independent RF corpus or compiler downloads retained."
+  },
+  "publication": {
+    "isDraft": false,
+    "isPrerelease": true,
+    "publishedAt": "2026-12-02T13:32:38Z",
+    "tagName": "v0.18.0",
+    "url": "https://github.com/AD0441/RAZIEL/releases/tag/v0.18.0",
+    "codeCommit": "274e52e15ddc3062d5331f6e0fb52e49df6a6a13",
+    "downloadVerification": {
+      "anonymousDownloadVerified": true,
+      "sha256": "4c63a23dee16b73966d2b364f2076e20117b9b4a8fb9f8c6f78e13b1cc907943",
+      "url": "https://github.com/AD0441/RAZIEL/releases/tag/v0.18.0"
+    },
+    "sparkleChannelVersion": "0.17.0"
   }
 }
