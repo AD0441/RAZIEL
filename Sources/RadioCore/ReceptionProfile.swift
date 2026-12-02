@@ -44,6 +44,13 @@ public extension RadioMode {
                          audioBand: "OOK · \(settings.hellVariant.rawValue) · centro \(Int(center)) Hz · ancho ocupado ≈\(Int(settings.hellVariant.bandwidthHz)) Hz", center: center,
                          note: receptionProfile.note)
         }
+        if self == .olivia {
+            let half = Double(settings.oliviaVariant.bandwidth) / 2
+            let center = min(3800 - half, max(100 + half, settings.frequency.isFinite ? settings.frequency : 1500))
+            return .init(modulation: .usb, rfBandwidth: max(3000, center + half + 200),
+                audioBand: "\(Int(center-half))–\(Int(center+half)) Hz · Olivia \(settings.oliviaVariant.title) · PCM 8 kHz", center: center,
+                note: receptionProfile.note)
+        }
         if self == .mt63 {
             let center = settings.frequency.isFinite ? min(2500, max(1000, settings.frequency)) : 1500
             let half = Double(settings.mt63Variant.bandwidth) / 2
@@ -81,6 +88,7 @@ public extension RadioMode {
         case .sstv, .wefax: "FM de tonos de imagen en audio"
         case .satelliteAPT: "Subportadora AM 2400 Hz en audio FM"
         case .ale: "8-FSK · ALE 2G"
+        case .olivia: "MFSK · Olivia \(settings.oliviaVariant.title) · FEC"
         case .mt63: "64 portadoras · fase diferencial"
         case .gmdss: settings.dscVariant == .vhf ? "AFSK · 1200 baud" : "FSK · 100 baud · shift 170 Hz"
         case .dgps: "MSK · \(settings.dgpsRate.title) · RTCM 2"
@@ -94,6 +102,7 @@ public extension RadioMode {
     }
     var receptionProfile: ReceptionProfile {
         switch self {
+        case .olivia: .init(modulation: .usb, rfBandwidth: 3000, audioBand: "Olivia 8/500 · centro 1500 Hz · PCM 8 kHz", center: 1500, note: "Elige la misma combinación de tonos y ancho del emisor. USB; sin squelch, reducción de ruido ni compresión. FEC e integración requieren una emisión suficientemente larga; no hay CRC de mensaje.")
         case .ft8, .ft4: .init(modulation: .usb, rfBandwidth: 3500, audioBand: "100–3500 Hz; PCM remuestreado a 12 kHz", center: 1500, note: "USB en todas las bandas. Desactiva squelch y procesado de voz; reloj UTC sincronizado. FT8 15 s, FT4 7,5 s. En WAV indica el inicio de la primera ventana.")
         case .digitalVoice: .init(modulation: .fm, rfBandwidth: 12500, audioBand: "Discriminador NFM sin de-emphasis, PCM mono 48 kHz", center: 1500, note: "Selecciona el protocolo. SDR++: de-emphasis, squelch y filtros de voz desactivados. NXDN48 puede necesitar RF 6,25 kHz. Un único canal sintonizado; sin seguimiento de trunking ni control del SDR.")
         case .morse: .init(modulation: .usb, rfBandwidth: 2400, audioBand: "Tono CW alrededor de 700 Hz", center: 700, note: "USB o CW; filtro estrecho solo si conserva el tono seleccionado.")

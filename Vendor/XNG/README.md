@@ -1,0 +1,747 @@
+# xng
+
+[![CI](https://github.com/airframesio/xng/actions/workflows/rust.yml/badge.svg?branch=master)](https://github.com/airframesio/xng/actions/workflows/rust.yml)
+[![Benchmarks](https://github.com/airframesio/xng/actions/workflows/bench.yml/badge.svg?branch=master)](https://github.com/airframesio/xng/actions/workflows/bench.yml)
+[![Docker](https://github.com/airframesio/xng/actions/workflows/docker.yml/badge.svg)](https://github.com/airframesio/xng/pkgs/container/xng)
+[![Release](https://img.shields.io/github/v/release/airframesio/xng)](https://github.com/airframesio/xng/releases/latest)
+[![License](https://img.shields.io/badge/license-MIT%2FApache--2.0-blue)](LICENSE-MIT)
+
+**One native SDR decoder for the whole aviation + maritime radio stack.**
+
+xng decodes **ACARS, VDL Mode 2, HFDL, Inmarsat Aero, Inmarsat STD-C/EGC,
+Iridium, AIS, and Mode S/ADS-B** in a single Rust binary — replacing
+acarsdec, vdlm2dec, dumpvdl2, dumphfdl, JAERO, Scytale-C, gr-iridium,
+iridium-toolkit, AIS-catcher, and dump1090 with consistent, tested decode
+cores that share one capture, one message model, one application layer,
+and one set of outputs (including first-class
+[airframes.io](https://airframes.io) feeding).
+
+On off-air benchmark captures xng **beats dumpvdl2 on VDL2 and
+gr-iridium on Iridium**, and decodes **97–99 % of the strongest
+oracles for Mode S, HFDL, and AIS** (readsb, dump1090-fa, dumphfdl,
+AIS-catcher) while finding Mode S frames they miss — see the
+[benchmarks](#benchmarks) below; every count-gated number is enforced
+by a [CI regression gate](bench/) on each pull request.
+
+Releases ship binaries for Linux (x86_64/arm64/armhf, tarball + .deb), macOS
+Apple Silicon, and multi-arch Docker images.
+
+```bash
+# Two ACARS channels from one RTL-SDR, fed to Airframes:
+xng listen --sdr driver=rtlsdr -r 2400000 -c 131.500M \
+    --channels 131.550,131.725 \
+    --feed-airframes --station-id XX-KSEA-ACARS1
+```
+
+```text
+12:01:13.402 [acars] 131.550 MHz ACARS N401UA UA1989 lbl=H1 ok | #M1B...
+12:01:14.118 [acars] 131.725 MHz ACARS N831UA UA0233 lbl=B6 ok [ADS-C 47.5512 -122.3052 34000 ft]
+```
+
+## Why xng
+
+| | Existing tools | xng |
+|---|---|---|
+| **Decoders** | One binary per mode (acarsdec, dumpvdl2, dumphfdl, JAERO, …), each with its own CLI, output format, and quirks | One binary, one CLI, every mode |
+| **SDR usage** | One SDR per decoder | Many channels from a single capture; one dongle can watch 12 ACARS channels, and modes that fit one capture (ACARS + VDL2 on an Airspy) share a radio |
+| **Validation** | Varies | Every decode core is validated against **real off-air recordings** or the reference implementation's own test vectors, with the captures vendored into CI so conventions can never silently regress |
+| **Application layer** | libacars bolted on, or nothing | Built-in ARINC 622 (ADS-C positions, **CPDLC rendered as readable text** — `REQUEST CLIMB TO FL360`), media advisory, H1 sublabels — shared by every ACARS carrier (VHF, VDL2, HFDL, Aero, Iridium SBD) |
+| **Outputs** | Per-tool formats | Pretty console, JSON/JSONL, acarsdec-compatible UDP, Airframes feeding, Prometheus metrics, and the multiplexed gRPC/QUIC **asf-2.0** protocol — identical across all modes |
+| **Tooling** | None | Interactive TUI (spectrum, waterfall, message browser), auto-scanner that proposes ready-to-run configs, site survey/soak reports with gain tuning, IQ-file inspection, built-in self-test |
+| **License** | Mostly GPL | MIT/Apache-2.0 dual license; cores are clean-room from public specs or ported from MIT/BSD projects with attribution |
+
+The provenance discipline is part of the engineering: every core has a
+`PROVENANCE.md` recording exactly what came from where, and the off-air
+validation campaigns are documented finding-by-finding (several on-air
+conventions — invisible to loopback testing — were caught only this way).
+
+## Supported modes
+
+| Mode | `--mode` | Band | What you get | Validation |
+|---|---|---|---|---|
+| VHF ACARS (ARINC 618) | `acars` (default) | 118–137 MHz | ACARS + **full application layer** (ARINC 622 ADS-C, **CPDLC rendered as readable text**, MIAM file transfer, OHMA, media advisory, Q-series/OOOI gate-wheels times + airports, free-text positions, 4J winds-aloft met, H1 weather observations (Boeing AMDAR style, A3M/D3M climb and descent, TRP track reports), weight and balance loadsheets, arrival gates and stands (label RA and airline gate messages) and PDC departure gates, H1/H2 #CFB/sublabels), parity+CRC bit repair (O(1) syndrome-table FEC), **multi-block reassembly**; many channels from one capture | Live off-air (RTL-SDR), CRC-verified, **fed to production Airframes end-to-end** |
+| VDL Mode 2 (ICAO Annex 10) | `vdl2` | 136.6–137 MHz | ACARS-over-AVLC, AVLC link layer (addresses, I/S/U frames, **FRMR expansion**), XID handoff parameters (frequencies, timers, ground-station lists), **ATN-B1: X.25/CLNP/COTP transport (M-bit + CLNP segment reassembly, cause/diagnostic text, ES-IS, IDRP route updates with path attributes + NLRI), protected-mode CPDLC with the full 238/114 element tables, phraseology and decoded arguments (63 argument types, incl. route clearances), CM logon + full Context Management, ACSE association/release control, plain & protected CPDLC, COTP multi-segment (TSDU) reassembly**, ground-station naming via `--gs-file` | **44 frames vs dumpvdl2's 41** on the off-air benchmark, CI-fenced |
+| HFDL (ARINC 635) | `hfdl` | 2.8–22 MHz | Squitters, logons (with **aircraft-ID → ICAO cache**), **aircraft positions (plotted on the map, merged by ICAO with ADS-B/UAT/ACARS) + per-burst SNR/CFO**, ACARS, **full performance & frequency-data records**, **over-the-air system table (save/load persistence)**; M-PSK 300/600/1200/1800 bps, LMS-equalized + decision-directed demod, channel-selectivity filtering (+4.5–5 dB measured) | Off-air 21 931 kHz capture, field-exact vs dumphfdl, **97 % of its haul**, CI-fenced |
+| Inmarsat Aero L (JAERO port) | `aero` | 1545–1547 MHz | P-channels **600/1200 bps (decision-directed coherent demod) + 10.5 kbps (OQPSK, decodes off-air)**, ACARS/ADS-C/CPDLC; **structured P-channel control SUs**: log-on/log-off session events, C-channel & call-announcement & T-channel assignments (voice-circuit frequencies), AES system-table broadcasts (satellite id/longitude, Psmc/Rsmc carriers), **self-configuring satellite/beam resolution + 16-bit P-channel frame header with a superframe-lock / AFC-DCD state machine**; **C-channel voice circuits (8.4 kbps OQPSK): AMBE voice-frame extraction + call-progress/telephony signal units** | Real Inmarsat recordings: 600 bps + 10.5k both decode off-air; C-channel RF loopback |
+| Inmarsat Aero C bursts | `aero-c` | C-band | R/T-channel signal units | RF loopback |
+| Inmarsat STD-C / EGC | `std-c` | 1537–1542 MHz | NCS TDM frames (coherent BPSK, **RRC matched filter + per-frame UW BER + mid-frame polarity recovery**), **EGC SafetyNET/FleetNET messages with named services, priority, geographic-area decode (rectangular/circular/NAVAREA·METAREA/coastal → machine-readable coordinates, IMO manual) and ITA2/Baudot + IA5 text**, multi-part EGC + logical-channel reassembly, **named LES/ocean-region routing, MES IDs, TDM frame→UTC, signalling-channel uplink frequency** | Off-air EGC capture, field-exact vs reference |
+| Iridium | `iridium` | 1616–1626.5 MHz | Ring alerts (live satellite positions), **IBC broadcasts + ITL time-location/satellite-ranging**, **ACARS over SBD (two-layer IDA + Layer-B reassembly for long messages)**, pager messages (IMS) with multi-part reassembly, **GSM CC/MM/RR/GMM/SS/SMS signalling (IMSI/IMEI/TMSI, LAI, call-control)**, voice-channel classification (VDA/VO6/VOD/VOZ/VOC) with AMBE extraction, IP-channel frames (IIP ARQ / IIQ / IIR) **with plaintext PPP-PAP + HTTP Basic-Auth credential recovery**, **mobile-terminal positions**, **LCW link control + U3 signalling**, wideband burst hunting across the band | Every layer validated: bit-perfect demod of gr-iridium's reference burst (direct *and* via the wideband hunter) + field-identical decode vs the iridium-toolkit oracle; on a shared 300 s off-air capture xng decodes **758 CRC-OK IDA frames vs gr-iridium's 573 (132 %)** — see [Benchmarks](#benchmarks) |
+| AIS (ITU-R M.1371) | `ais` | 161.975/162.025 MHz (A/B), 156.775/156.825 MHz (long-range C/D, message 27) | NMEA AIVDM (TCP server + UDP push, optional tag-blocks) plus **field decode for types 1–27**: positions/kinematics (class A/B, SAR, long-range), static & voyage data, binary/safety messages, aids to navigation, DGNSS, link/channel management, group assignment, **Inland-AIS ASM (DAC=200: ship static, EMMA, water level, signal strength, ETA/RTA, persons-on-board)**, **regional AtoN-monitoring (DAC 235/250)**, and **IMO DAC=1 ASM (Circ.289: met/hydro, area-notice, route, tidal, …)**, and **SART/MOB/EPIRB-AIS distress tagging**; **own-ship AIVDO Type-1 emit** (periodic from the station receiver-pos) and an **output filter** (type/MMSI keep-drop + per-MMSI rate downsample + content dedup); **weak-signal coherent demod (16-state GMSK MLSE + SIC, +11–12 dB)** | pyais-exact field vectors; off-air benchmark **91 % of AIS-catcher with zero false decodes**, CI-fenced |
+| Mode S / ADS-B | `adsb` | 1090 MHz | **CPR positions** (airborne + surface via `--receiver-pos`, speed-gated, **graduated position trust** — global / NIC-contained / receiver-referenced), velocity, squawk, altitude replies, **Comm-B/BDS registers** (callsign, capability 1,0/1,7, **ACAS RA 3,0**, selected-altitude 4,0, track/turn 5,0, heading/speed 6,0, **MRAR/hazard met 4,4/4,5** — pyModeS field-exact), **target state 6,2 + operational status 6,5** (ADS-B version, NACp/SIL/NIC-supp/GVA), emergency/priority status, **DF18 TIS-B/ADS-R source tagging**, single-bit CRC repair, two-sighting phantom rejection, per-aircraft tracking, Mode A/C decode kernel, **SBS + Beast outputs** (Beast carries a monotonic sample-clock 12 MHz MLAT counter, not the wall clock); any rate ≥ 2 MS/s incl. **native 2.4 MS/s** | **98–99 % of readsb/dump1090-fa** with frames each of them misses (see [Benchmarks](#benchmarks)); field-exact vs pyModeS |
+
+| Airband voice (AM / NFM) | `airband` | 118–137 MHz (any VHF/UHF AM or NFM voice) | **Many voice channels from one capture** (8.33 and 25 kHz spacing), auto (noise-floor tracking) / manual / off squelch with hang time, AGC, AFC, CTCSS, notch; **mix and scan streams** (priority, hold, lockout, pin); **recordings** (WAV or Opus, per transmission or continuous), UDP PCM, **Icecast**, a **listen-in-the-browser dashboard page**, Prometheus metrics, and **feeding the Airframes ATC network** (`xng atc login`), **transcripts** (local Parakeet/Moonshine via sherpa-onnx, local whisper.cpp, or a Whisper server) — see [AIRBAND.md](docs/notes/AIRBAND.md) | Synthetic AM/NFM IQ end to end; ATC feed verified against aggregator-atc |
+
+### Newer modes (wired to `--mode`; demod maturity varies)
+
+These are full runtime `--mode`s (IQ demod + decode + outputs, selectable on the
+CLI/TUI, scannable, on the dashboard). Their **decode cores** are oracle/spec
+anchored; **demod** validation ranges from live off-air to synthetic depending
+on what real IQ exists. UAT plots as aircraft (and merges with 1090 ADS-B by
+ICAO); radiosonde/ADS-L/SARSAT/DSC positions plot as map beacons.
+
+| Mode | `--mode` | Decodes | Demod validation | Notes |
+|---|---|---|---|---|
+| UAT 978 MHz (DO-282B) | `uat` | ADS-B downlink (state vector) + FIS-B uplink (DLAC products), RS-FEC | **live off-air** (879 CRC-OK frames, real GA aircraft) + dump978 vectors | [UAT.md](docs/notes/UAT.md) |
+| Radiosondes (RS41) | `sonde` | de-whiten + RS(255,231) + STATUS/PTU/GPS | **real off-air, CI-gated** (119/119 vs rs1729 `rs41mod`) | [SONDE.md](docs/notes/SONDE.md) |
+| NAVTEX (CCIR 476) | `navtex` | 4-of-7 + FEC-B time diversity + ZCZC framing | **real off-air, CI-gated** (decodes a real USCG message) | [NAVTEX.md](docs/notes/NAVTEX.md) |
+| COSPAS-SARSAT 406 | `sarsat` | first-gen beacon (C/S T.001) + BCH; ELT/EPIRB/PLB ID + position | oracle vectors; real EPIRB IQ vendored (full decode pending a carrier PLL) | [SARSAT.md](docs/notes/SARSAT.md) |
+| DSC (GMDSS, ITU-R M.493) | `dsc` | distress/all-ships/individual/area, DX/RX diversity + ECC | oracle vectors; demod synthetic (no public IQ) | [DSC.md](docs/notes/DSC.md) |
+| ADS-L (EASA SRD860) | `ads-l` | i-Conspicuity (CRC-24 + XXTEA) + variable-resolution fields | independent vectors; demod synthetic (no public IQ) | [ADSL.md](docs/notes/ADSL.md) |
+| ATCS (rail, AAR Spec-200) | `atcs` | HDLC/LAPB framer + Spec-200 address/header | spec-derived; demod synthetic (no public IQ) | [ATCS.md](docs/notes/ATCS.md) |
+| APRS / AX.25 | `aprs` | AFSK1200 (Bell 202) + AX.25 UI (callsign/SSID/digis, FCS) + APRS position/**Mic-E**/weather/message/status/object/item/bulletin/query/**telemetry (data + PARM/UNIT/EQNS/BITS definitions)** (uncompressed + Base-91 compressed course/speed/alt, PHG/DFS); **all-region 2m channel cluster** (NA 144.39 / EU 144.80 / AU / JP / … / **ISS 145.825**) in one window; **space-reception tagging + satellite ID** (digipeater callsign + TLE/overhead correlation with `receiver-pos`) | AX.25 2.2 + APRS 1.0.1 spec vectors; demod synthetic AWGN-BER (no public IQ) | [APRS.md](docs/notes/APRS.md) |
+| POCSAG paging | `pocsag` | 2-FSK 512/1200/2400 Bd + BCH(31,21) codewords + numeric/alpha/tone | ITU-R M.584-2 spec codewords + BCH-correction test; demod synthetic AWGN-BER | [POCSAG.md](docs/notes/POCSAG.md) |
+| FLEX paging | `flex` | **auto rate-detect** 1600 (2-FSK) / 3200 / 6400 (4-FSK) from the Sync-1 A-code + FIW/BIW + BCH(31,21) + alpha/numeric/tone | FLEX-spec words + synthetic AWGN-BER **and real off-air** (6400 4-level US paging capture: detects 6400, recovers real alpha pages) | [FLEX.md](docs/notes/FLEX.md) |
+| EOT/HOT (rail telemetry) | `eot` | Manchester-FSK + AAR S-9152 (brake-pipe pressure, motion, marker light, BCH) | documented frame layout; demod synthetic (no public IQ) | [EOT.md](docs/notes/EOT.md) |
+| VDES ASM | `vdes` | GMSK 9600 + ASM transport (AIS Msg 6/8 header, source/dest MMSI + DAC/FID) + **7 spec-cited application payloads** (DAC=1 FID 11/16/17/18/31 met-hydro/POB/VTS/clearance/weather, DAC=200 FID 10/55 Inland static-voyage/persons), raw fallback otherwise | DAC=200 vs **pyais** + gpsd field tables; demod synthetic AWGN-BER (sparse public spec) | [VDES.md](docs/notes/VDES.md) |
+| Meshtastic / MeshCore (LoRa mesh) | `meshtastic`, `meshcore` | Native LoRa receiver (SF7–12, 62.5–500 kHz, CR 4/5–4/8, LDRO, several SFs at once) + Meshtastic header/AES-CTR/protobuf (text, position, nodeinfo, telemetry, routing, traceroute, neighbor info, waypoints, map reports) + MeshCore packets (adverts with Ed25519 check, group text on Public and hashtag channels, path/ack/trace); default public keys only, `--meshtastic-key`/`--meshcore-channel` add your own | LoRa coding checked against gr-lora_sdr tables; LongFast hash 8, US LongFast 906.875 MHz and MeshCore Public hash 0x11 match published values; synthetic IQ down to −12 dB SNR (no real-RF capture yet) | [MESH.md](docs/notes/MESH.md) |
+| DME / TACAN (receive only) | `dme` | X/Y pulse pairs on 962–1213 MHz (matched filter, both pulses' energy in one decision), pair rate, **1350 pp/s Morse ident**, TACAN reference bursts, all 252 channels with the VOR/ILS pairing | synthetic (no capture yet); **beats gr-dme and OnAir**: 97 % of pairs at 8 dB (gr-dme 46 %, OnAir 0 %), ident down to 3 dB (OnAir never read it), 5.3× less CPU than gr-dme | [DME.md](docs/notes/DME.md) |
+| VOR / ILS (localizer, glideslope) | `vor`, `ils` | Coherent AM (PLL per carrier), VOR radial by maximum-likelihood reference phase, subcarrier frequency search, localizer/glideslope DDM and SDM (two-frequency systems per carrier), Morse ident with repetition folding, station status (normal / no ident / test), calibrated C/N0 | Synthetic Annex 10 IQ; benchmarked against vortrack, voracious and dumpils on identical 8-bit IQ (no real-RF capture yet) | [NAVAID.md](docs/notes/NAVAID.md) |
+
+All multi-channel modes decode any number of channels from one capture.
+Wrapped external decoders (`xng extern`) remain available as a
+second-class path — they get every xng output and the application layer.
+
+## Supported hardware
+
+| Device | `--sdr` | Backend | Notes |
+|---|---|---|---|
+| RTL-SDR | `driver=rtlsdr` | SoapySDR | The budget workhorse for VHF (ACARS, VDL2, AIS) and — with an L-band antenna + LNA — Aero, STD-C, Iridium, ADS-B |
+| Airspy R2 / Mini | `driver=airspy` | **native** (libairspy, `--features airspy`) | 24 MHz–1.75 GHz, 12-bit; `serial=…` (hex) selects a unit, `bias=1` powers an LNA. Validated live (Mini: off-air ACARS at 6 MS/s; R2: full-band Iridium at 10 MS/s) |
+| Airspy HF+ / Discovery | `driver=airspyhf` | **native** (libairspyhf, `--features airspyhf`) | The classic HFDL receiver; 768 kS/s divides cleanly into every xng HF/VHF channel rate |
+| SDRplay (RSP series) | `driver=sdrplay` | SoapySDR | The Soapy module wraps the proprietary API |
+| Anything else | per its Soapy module | SoapySDR | HackRF, LimeSDR, USRP, BladeRF, … |
+
+`--gain` is in dB everywhere, and omitting it selects hardware AGC. The
+native Airspy backends map dB sensibly onto the actual hardware controls
+(R2/Mini: 22-step linearity gain; HF+: attenuator/preamp, bigger = more
+gain). With a native backend compiled in, its driver name routes to it
+automatically; add `backend=soapy` to force SoapySDR instead. IQ-file
+input (`xng decode`) needs no hardware or SDR libraries at all.
+
+## Benchmarks
+
+Decode counts on shared off-air captures, against the strongest open
+decoder for each mode ([methodology, history, and every falsified
+hypothesis](docs/notes/BENCHMARKS.md); fenced in CI by
+[`bench/run.sh`](bench/)):
+
+| Mode | Reference decoder | Reference | xng | | xng-exclusive frames |
+|---|---|---:|---:|---|---:|
+| Iridium (IDA) † | gr-iridium | 573 | **758** | **132 %** | — |
+| VDL Mode 2 | dumpvdl2 | 41 | **44** | **107 %** | — |
+| Mode S @2.4 MS/s | readsb (`--no-fix`) | 167 | **164** | 98 % | 5 |
+| Mode S @2 MS/s | dump1090-fa (`--no-fix`) | 162 | **161** | 99 % | 7 |
+| HFDL | dumphfdl | 37 | **36** | 97 % | — |
+| AIS | AIS-catcher | 53 | **48** | 91 % | 0 |
+| Radiosonde (RS41) | rs1729 `rs41mod` | 119 | **119** | **100 %** | — |
+
+CI-gated fixtures also cover NAVTEX (decodes a real USCG message through the
+narrow-passband DDC) and the false-positive ceilings; UAT is validated on a
+live 978 MHz capture (879 CRC-OK frames) but the capture is not vendored.
+
+**†** CRC-OK IDA frames over a shared 300 s off-air capture (Airspy R2,
+1622 MHz, 10 MS/s). That capture is 11 GB — too large to vendor in CI,
+so unlike the rows above it is not count-gated; the Iridium demod core is
+fenced instead by bit-exact and field-exact oracle tests. xng decodes
+**758** CRC-OK IDA frames to gr-iridium's **573** on that capture (total
+IDA 1577 vs 1214), and even its **587 distinct-content** frames exceed
+gr-iridium's raw 573 — the gap was weak-burst frame *production*, closed
+by porting gr's peak-relative end-of-frame rule (xng had been truncating
+weak frames on the first faded symbol). See [Iridium notes](docs/notes/IRIDIUM.md).
+
+The HFDL and AIS gaps are characterized down to the burst: the missing
+frames are the weakest signals at the margin of one inland antenna —
+not protocol or decode defects (the AIS campaign that took 68 % → 91 %
+is documented falsification-by-falsification in the notes). Decode speed
+(Apple M-series; `bench/cpu.sh`): VDL2 85×, HFDL 283×, AIS 8.6×
+realtime; Mode S 16.6× at live effort / 5.3× at max — every mode
+runs real-time on Pi-class hardware via `--demod-effort`.
+
+## Installing
+
+Grab a [release](https://github.com/airframesio/xng/releases/latest) —
+tarballs for Linux x86_64/arm64/armhf and macOS Apple Silicon, `.deb`
+packages for Debian/Ubuntu/Raspberry Pi OS (which declare the runtime
+libraries), and `SHA256SUMS`. The Linux builds run on Ubuntu 22.04+, Debian
+12+ and Pi OS Bookworm; armhf is for 32-bit Pi OS on a Pi 2 or newer (no
+local speech-to-text there: use `--whisper-url`). The binaries need
+`libsoapysdr` at runtime (plus `libairspy`/`libairspyhf` for native Airspy):
+
+```bash
+sudo apt install ./xng-0.34.0-arm64.deb    # pulls runtime deps (armhf: -armhf.deb)
+# or
+tar xzf xng-v0.34.0-x86_64-unknown-linux-gnu.tar.gz && sudo cp xng-v0.34.0-x86_64-unknown-linux-gnu/xng /usr/local/bin/
+```
+
+On Windows, unzip the `x86_64-pc-windows-msvc` release. To use a radio,
+install [PothosSDR](https://downloads.myriadrf.org/builds/PothosSDR/), which
+provides SoapySDR and its RTL-SDR, Airspy, HackRF and SDRplay modules; xng
+finds it on `PATH`, in its default install folder, or under
+`SOAPY_SDR_ROOT`. An RTL-SDR also needs the WinUSB driver (Zadig). Without
+PothosSDR, `xng.exe` still runs and decodes IQ recordings.
+
+Multi-arch Docker images (amd64/arm64/armv7) are published per tag:
+
+```bash
+docker run --rm ghcr.io/airframesio/xng:latest --version
+```
+
+The amd64 and arm64 images include local airband transcription; downloaded
+models are kept in the `/var/cache/xng` volume (`-v xng-models:/var/cache/xng`
+keeps them across containers). The armv7 image has no local speech-to-text
+engine; use `--whisper-url` there.
+
+## Building
+
+Requirements: a stable [Rust](https://rustup.rs) toolchain, a **protobuf
+compiler**, **cmake** (builds the bundled Opus codec used by airband
+recordings, Icecast and the ATC feed; `--no-default-features --features soapy`
+skips it; the optional `whisper` feature for local airband transcription also
+needs **libclang**; the optional `sherpa` feature downloads a prebuilt
+sherpa-onnx library at build time), and (for live SDR use) **SoapySDR** with your vendor module.
+
+```bash
+# Debian / Ubuntu
+sudo apt install protobuf-compiler cmake libsoapysdr-dev soapysdr-module-all
+
+# macOS
+brew install protobuf cmake soapysdr
+
+# Windows: install PothosSDR and put its bin folder on PATH, then
+#   choco install protoc llvm cmake
+
+# Build (binary at ./target/release/xng)
+cargo build --release
+
+# Run the test suite (includes the vendored off-air captures)
+cargo test --workspace
+```
+
+Airspy owners can skip the SoapyAirspy shim: native backends for the
+R2/Mini (libairspy) and the HF+ / Discovery (libairspyhf) are built in
+with feature flags:
+
+```bash
+sudo apt install libairspy-dev libairspyhf-dev   # or: brew install airspy airspyhf
+cargo build --release --features airspy,airspyhf
+```
+
+No hardware? Everything works from IQ recordings (`xng decode`,
+`xng tui --file`), and `cargo build --no-default-features` skips SoapySDR
+entirely. A Dockerfile and a Debian packaging script are included.
+
+```bash
+docker build -t xng . && docker run --rm xng --version
+```
+
+## Quick start
+
+```bash
+xng devices                       # what SDRs are attached?
+xng selftest                      # end-to-end pipeline sanity check
+
+# No idea what's receivable at your site? Let the scanner find out:
+xng scan --sdr driver=rtlsdr --gain 28 --modes acars,vdl2,ais --dwell 120 --out scan.json
+# → prints verdicts per channel and ready-to-paste `xng listen` command lines.
+#   For HFDL it even learns new frequencies from the over-the-air system table.
+
+# Then qualify the site properly: a 15-minute soak across the whole ACARS
+# plan, with an empirical gain sweep first, ending in a per-channel report
+# (frames, CRC rate, levels) plus reception advice:
+xng survey --sdr driver=rtlsdr --mode acars --tune-gain --out survey.json
+```
+
+## Examples
+
+### Live decoding
+
+```bash
+# VDL Mode 2: four channels including the worldwide CSC
+xng listen --sdr driver=rtlsdr --mode vdl2 -r 2400000 -c 136.800M \
+    --channels 136.650,136.800,136.925,136.975
+
+# HFDL on an HF-capable SDR (channels per the public system table)
+xng listen --sdr driver=sdrplay --mode hfdl -r 768000 -c 10060.000k \
+    --channels 10027k,10060k,10063k,10081k,10084k,10087k
+
+# Same, on an Airspy HF+ Discovery via the native backend (no Soapy
+# module needed; build with --features airspyhf). Hardware AGC unless
+# --gain is given; add serial=... to pick among several units.
+xng listen --sdr driver=airspyhf --mode hfdl -r 768000 -c 10060.000k \
+    --channels 10027k,10060k,10063k,10081k,10084k,10087k
+
+# Inmarsat Aero L-band (patch antenna + LNA)
+xng listen --sdr driver=rtlsdr --mode aero -r 2400000 -c 1546.000M \
+    --channels 1545.880,1546.045
+
+# Inmarsat STD-C: maritime safety broadcasts in plain text
+xng listen --sdr driver=rtlsdr --mode std-c -r 2400000 -c 1537.500M \
+    --channels 1537.700,1537.100
+
+# Iridium, wideband: point at the band, get everything — bursts are
+# hunted across the whole capture (ring alerts, broadcasts, and the
+# duplex-hopping SBD/ACARS traffic). Triggered by --channels equal to
+# the capture center:
+xng listen --sdr driver=rtlsdr --mode iridium -r 2000000 -c 1626.000M \
+    --channels 1626.000
+
+# Full-band Iridium on an Airspy R2 (native): 10 MS/s spans the whole
+# 1616–1626.5 MHz downlink in one capture (ring alerts included). The
+# wideband FFT + per-burst demod parallelize across cores; --decode-threads
+# sets the worker count (default: auto = all available cores):
+xng listen --sdr driver=airspy --mode iridium -r 10000000 -c 1622.000M \
+    --channels 1622.000 --decode-threads 8
+
+# Iridium, fixed channels: just the simplex ring-alert/messaging
+# frequencies (cheaper; live satellite positions every few seconds)
+xng listen --sdr driver=rtlsdr --mode iridium -r 2000000 -c 1626.250M \
+    --channels 1626.271,1626.104
+
+# AIS: both channels from one capture
+xng listen --sdr driver=rtlsdr --mode ais -r 2400000 -c 162.000M \
+    --channels 161.975,162.025
+
+# AIS long-range channels C/D (message 27, the satellite AIS report)
+xng listen --sdr driver=rtlsdr --mode ais -r 2400000 -c 156.800M \
+    --channels 156.775,156.825
+
+# AIS channels A-D at once (needs 8 MS/s or more, e.g. an Airspy R2)
+xng listen --sdr driver=airspy --mode ais -r 10000000 -c 159.400M \
+    --channels 156.775,156.825,161.975,162.025
+
+# Mode S / ADS-B (consumes the whole capture; 2.4 MS/s — the
+# RTL-SDR's best rate — decodes natively via the fractional path)
+xng listen --sdr driver=rtlsdr --mode adsb -r 2400000 -c 1090.000M --channels 1090
+
+# Airband voice: three tower/ground/approach channels from one RTL-SDR,
+# a scanner stream, recordings, the browser listening page on :8080/airband,
+# and a feed to the Airframes ATC network (run `xng atc login` once first)
+xng listen --sdr driver=rtlsdr --mode airband -r 2400000 -c 121.15 \
+    --channels 120.5,120.9,121.8 \
+    --labels "120.5=SFO Tower,120.9=SFO Ground West,121.8=SFO Ground" \
+    --scan --scan-priority 120.5 --record-dir ~/airband --http 0.0.0.0:8080 \
+    --receiver-pos 37.62,-122.38 --atc-feed
+
+# Or let xng pick the ATC channels near you from the Airframes ATC catalog
+# (tower, approach, ground, ... that fit one dongle; preview with
+# `xng atc nearby --lat 37.62 --lon -122.38`)
+xng listen --sdr driver=rtlsdr --mode airband -r 2400000 --channels auto \
+    --receiver-pos 37.62,-122.38 --atc-feed
+
+# Several dongles: plan them all at once and run the station file it writes
+# (each SDR takes the busiest slice of the band the others left; without
+# --lat/--lon the position comes from a rough IP lookup)
+xng atc setup --lat 37.62 --lon -122.38 --station-name "SFO west ridge"
+xng station ~/.config/xng/atc-station.toml
+
+# ...and transcribe them. Release binaries, the .deb and the amd64/arm64
+# Docker images include sherpa-onnx: --transcribe runs the ATC-tuned
+# skycontrol-atc-110m model, downloaded once (137 MB) on first use.
+# (Source builds: add `--features sherpa`; or --whisper-url http://host:port
+# for a Whisper server.)
+xng listen --sdr driver=rtlsdr --mode airband -r 2400000 -c 121.15 \
+    --channels 120.5,121.8 --labels "120.5=SFO Tower,121.8=SFO Ground" \
+    --transcribe --receiver-pos 37.62,-122.38 --atc-feed
+```
+
+![Airband dashboard page](docs/screenshots/airband-dashboard.png?raw=true)
+
+### Site survey / soak test
+
+`xng survey` qualifies a site for one mode: it monitors every channel in
+the mode's plan (rotating capture windows when the plan exceeds the SDR
+bandwidth), prints interim tables as it goes, and ends with per-channel
+statistics — frames, CRC pass rate, frames/min, levels — plus reception
+advice and a ready-to-run `listen` command. Ctrl-C ends early but still
+reports.
+
+```bash
+# 15-minute ACARS soak over the full plan, gain picked empirically
+xng survey --sdr driver=rtlsdr --mode acars --tune-gain --out survey.json
+
+# Scan first, then soak only active channels — plus the mode's core
+# worldwide channels, which short scans routinely undersell
+xng survey --sdr driver=rtlsdr --gain 28 --mode vdl2 --scan --duration 1800
+
+# Specific channels, live message output, messages archived to JSONL
+xng survey --sdr driver=rtlsdr --gain 28 --mode acars --duration 3600 \
+    --channels 130.025,131.550,131.725 --show-messages --jsonl soak.jsonl
+```
+
+### Recordings
+
+```bash
+xng iq-info capture.cf32 -r 2000000 -c 131500000      # duration, power, spectral peaks
+xng decode capture.cf32 -r 2400000 -c 131.500M --channels 131.550,131.425
+xng decode vdl2.cf32 --mode vdl2 -r 50000 -c 136.975M --channels 136.975 --json
+```
+
+### Interactive TUI
+
+Live message browser with a detail pane (press `v` to flip between a
+human-readable rendering and raw JSON), per-channel statistics, spectrum
+with channel markers, and a waterfall — over a live SDR or a replayed
+file:
+
+```bash
+# Zero config: channels, center, and sample rate come from the mode's
+# built-in plan — as many channels as fit the capture width and CPU.
+# Native-backend devices are asked which rates they support (an Airspy
+# Mini gets 3 MS/s automatically, not the plan's 2.4):
+xng tui --sdr driver=rtlsdr
+xng tui --sdr driver=airspy --mode vdl2
+
+# Explicit tuning still works (and is required for --file replay)
+xng tui --sdr driver=rtlsdr -r 2400000 -c 131.500M --channels 131.550,131.125
+xng tui --file capture.cf32 -r 2400000 -c 131.500M --channels 131.550
+```
+
+### Whole-station mode
+
+One process can run the entire receive site — several modes on several
+SDRs, sharing one feed, one output set, and one metrics endpoint
+(something no single-mode decoder can do):
+
+```bash
+xng station station.toml
+```
+
+```toml
+station-id = "XX-KSEA-1"
+
+[outputs]
+feed-airframes = true
+metrics = "0.0.0.0:9090"
+
+[[session]]
+sdr = "driver=rtlsdr,serial=00000001"
+gain = 48
+mode = "acars"
+sample-rate = 2400000
+center = "131.000M"
+channels = ["130.025", "131.550", "131.725"]
+
+[[session]]
+sdr = "driver=airspy"   # rate/center/channels derive from the plan
+mode = "vdl2"
+```
+
+**Several modes on one SDR.** Sessions that name the same `sdr` share it:
+xng opens the radio once, at a rate and center that hold every session's
+channels, and hands each decoder the same samples. ACARS and VDL2 fit one
+Airspy R2 (10 MS/s holds 131.5 to 137 MHz); AIS and VDES, or ADS-L and
+Meshtastic in Europe, fit one RTL-SDR (Meshtastic needs its European
+channel listed, `channels = ["869.525M"]` for EU_868 LongFast, since its
+default is the US one). Sessions without `channels` take the mode plan's
+channels nearest the others, and xng stops with a clear message when they
+don't fit the radio (an RTL-SDR is held to 2.4 MS/s, where it stops dropping
+samples). ADS-B and UAT decode the whole capture and can't share. The
+sessions use one gain, and a `sample-rate` or `center` set on any of them is
+the radio's (sessions that set one must agree). A session that can't keep up misses samples
+without holding the others back.
+
+```toml
+[[session]]
+sdr = "driver=airspy"
+mode = "acars"
+channels = ["131.525", "131.725", "131.825"]
+
+[[session]]
+sdr = "driver=airspy"   # the same radio: one 10 MS/s capture
+mode = "vdl2"           # plan channels that fit beside ACARS
+```
+
+A full example config and a hardened systemd unit live in
+[`contrib/`](contrib/). Sessions can also replay IQ files (`file =`
+instead of `sdr =`) — useful for regression runs over recorded nights.
+
+Airframes feeding is per-decoder. `feed-airframes = true` keeps the
+classic behavior (ACARS to `feed.airframes.io:5550`); an optional
+`[outputs.airframes]` block adds finer control — set a per-mode station id
+(or `auto-suffix = true` to derive `…-ACARS` / `-VDL2` / `-HFDL` / `-AIS`
+from a base id, each routed to that mode's own Airframes ingest in its
+native format), disable feeding for one decoder with `feed = false` on its
+`[[session]]`, or override a decoder's id with `airframes-station-id`.
+Each mode goes to its own Airframes ingest in the format that ingest reads:
+
+| Mode | Ingest | Format |
+|---|---|---|
+| ACARS | UDP `:5550` | acarsdec JSON |
+| VDL2 | UDP `:5552` | dumpvdl2 `decoded:json` (`vdl2.station` set) |
+| HFDL | TCP `:5556` | dumphfdl `decoded:json` (ACARS and performance data) |
+| AIS | HTTP `:5599` | AIS-catcher JSON batches (every 5 s, gzip) |
+| Aero L-band / C-band | UDP `:5571` / `:5561` | JAERO JDUMP JSON |
+| Iridium | TCP `:5590` | iridium-toolkit ACARS JSON |
+| Radiosonde | UDP `:5573` | radiosonde_auto_rx payload summary JSON (one per frame with a GPS fix) |
+
+Each block (`[outputs.airframes.acars]`, `.vdl2`, `.hfdl`, `.ais`, `.aero`,
+`.iridium`, `.sonde`) takes `enabled`, `station-id`, `station-uuid`, `host` and `port`. Other modes
+(STD-C, ADS-B, UAT, ...) reach Airframes over asf-2.0. The multiplexed **asf-2.0**
+feed carries every mode separately under the canonical station id and is
+independent of this per-port path.
+
+**Station UUIDs.** The ACARS, VDL2, HFDL, JAERO (aero), Iridium and AIS feeds
+also carry a `station_uuid` (balloon summaries do not), and Airframes
+finds the station by it before the name. Renaming a station, on the website
+or with `station-id` here, keeps its feed, messages and stats on the same
+station. xng keeps one UUID per station in `station-uuids.json` (in
+`XNG_STATE_DIR`, else `~/.config/xng`); it starts as a UUID derived from the
+station id, so it is the same on every run even where nothing is saved. A
+station that already exists on Airframes has its own UUID: set it with
+`station-uuid` (top level, `[outputs.airframes]`, or a mode block; a session's
+`airframes-station-uuid`) or `XNG_STATION_UUID`. Airwaves OS sets it for you
+at sign-in. The ATC feed sends one too (HELLO `station.uuid`): by default the
+UUID Airframes already gave the feeder's ATC station, saved under the `atc`
+slot, so a new `atc.json` (new feeder id) keeps the station. Point it at
+another ATC station of your account with `station-uuid` in the ATC settings,
+`--atc-station-uuid` or `XNG_ATC_STATION_UUID`.
+
+**One connection for every feed (preview).** `transport = "quic"` in
+`[outputs.airframes]` (or `--airframes-transport quic`) sends every feed
+above except sondes as its own stream on one QUIC connection to the
+Airframes feed gateway (`feed.airframes.io:5580`, ALPN `airframes-feed/1`),
+with TLS over TCP on the same port when UDP is blocked. The gateway sees
+each feed's health and last message, measures the link's round trip (and
+each direction when the clock is NTP synced), and can ask xng read-only
+diagnostics (`status`, `clock`, `net`). Messages go to the per-port ingests
+while the connection is down or until the gateway accepts a feed, so
+nothing is lost by turning it on. `quic-only` and `tls` pin one transport;
+`quic-endpoint`, `quic-ca` and `quic-insecure` (lab only) point it at a
+self-hosted gateway. A saved `xng atc login` sign-in links the connection
+to your account; without one it connects anonymously. The gateway lists the
+modes it takes when xng connects, and xng sends every listed mode, in xng's
+own message format for modes with no native Airframes format (STD-C, SARSAT,
+NAVTEX, ...), so new modes start flowing as Airframes adds them, with no xng
+update. `xng airframes ingests` shows the list and how each mode would go. The protocol is in
+aggregation-server `gateway/docs/PROTOCOL.md`.
+
+**Dashboard basemap.** The web dashboard (`http =`) draws
+[OpenFreeMap](https://openfreemap.org) vector tiles by default: OpenStreetMap
+data, no API key or account, and self-hostable. Pick a style under
+`[outputs.map]` (dark, positron, bright, liberty, fiord), point `style-url` at
+any MapLibre style (a self-hosted OpenFreeMap, say), or set
+`format = "raster"` for OpenStreetMap raster tiles, which are also the
+fallback on browsers without WebGL.
+
+```toml
+[outputs.map]
+style = "positron"
+```
+
+`xng status` prints a live per-session table for a running station
+(querying its dashboard endpoint, default `127.0.0.1:8080`, or
+`--http host:port`):
+
+```text
+  KE-KSEA-1   up 3h12m   41 aircraft · 7 vessels
+  ┌────────┬────────┬─────────┬─────────────────────┬───────────────────────────────────┐
+  │ SDR    │ Serial │ Mode    │ Tuning              │ Status                            │
+  ├────────┼────────┼─────────┼─────────────────────┼───────────────────────────────────┤
+  │ rtlsdr │ 001    │ ACARS   │ 11 ch @ 130.940 MHz │ decoding · 4218 msgs · last now   │
+  │ rtlsdr │ 002    │ VDL2    │ 4 ch @ 136.850 MHz  │ decoding · 86 msgs · last 12s ago │
+  │ rtlsdr │ 003    │ AIS     │ 2 ch @ 162.000 MHz  │ decoding · 9304 msgs · last now   │
+  │ rtlsdr │ 004    │ ADSB    │ 1 ch @ 1090.000 MHz │ decoding · 51k msgs · last now    │
+  │ airspy │ —      │ IRIDIUM │ 1 ch @ 1624.000 MHz │ decoding · 240 msgs · last 4s ago │
+  └────────┴────────┴─────────┴─────────────────────┴───────────────────────────────────┘
+```
+
+### Web dashboard
+
+`--http 0.0.0.0:8080` (any command, or `http =` in the station config)
+serves a built-in live dashboard: a dark map of decoded **aircraft**
+(Mode S positions, callsigns, altitude/speed — merged across ADS-B / UAT /
+HFDL / ACARS by ICAO) and **vessels** (AIS) with altitude-colored icons, a
+**entity table** with per-type tabs, countries from the ICAO/MID
+allocation tables, registrations/types from an optional `--aircraft-db`
+CSV (tar1090/Mictronics format), and a streaming message panel with
+per-mode **filter chips and live rates**, text search, and
+click-to-expand full decoded JSON for any message — the tar1090 /
+AIS-catcher-viewer experience, for every mode at once, with zero extra
+software.
+
+The **entity table is tabbed by type** — **All** (everything, generic
+columns) plus a tab per present entity type (**✈️ Aircraft**, **🚢 Ships**,
+**🎈 Beacons**, **🚆 Trains**, **📟 Pagers**, **🛰 Sats**), each with its own
+columns (e.g. Pagers show capcode/function/baud/text; Trains show
+unit/pressure/motion/marker). Tabs appear only for types currently
+present, and the active tab is remembered. Rows expand:
+
+- an **aircraft** expands to a **per-source breakdown** — one indented row
+  per contributing carrier (ADS-B, UAT, HFDL, ACARS), so you can see which
+  modes a merged track is built from (shown on both the All and Aircraft
+  tabs);
+- a **pager** (FLEX / POCSAG) expands to its **message history** — past
+  pages as indented rows that line up under the table's columns. Clicking
+  any pager row (or one of its history rows) opens a **resizable detail
+  pane** below the table showing that message's full text plus a
+  responsive metadata grid (capcode, protocol, function, baud, received,
+  age).
+
+A **position trail** is drawn for the selected entity; a **"Show All
+Trails"** toggle reveals every entity's trail. The map's **layer control
+is mode-aware** — it lists only overlays relevant to the running modes
+(Flights, Ships, Beacons, and the Iridium satellite/spot-beam/
+beam-pattern/terminal layers only when Iridium is decoding). **Pause**
+freezes only the message list (the map, entity table and the open message
+details keep updating, and resuming catches the log up). The header shows
+the station id, the running **xng version**, and uptime, with a
+collapsible **SDR-status pane** — one compact row per receiver
+(rx · mode · frequency · channels · a live/stale/dead status dot for
+last-message age). The side-panel splits (table / detail pane / log) are
+drag-resizable and persisted. The page is embedded in the binary (CDN
+assets are SRI-pinned; RF-sourced strings are HTML-escaped).
+
+The same port also serves the **readsb/tar1090 data API** —
+`GET /data/aircraft.json` (every live aircraft in the readsb field schema:
+`hex`/`flight`/`alt_baro`/`gs`/`track`/`squawk`/`lat`/`lon`/`seen`/…, plus a
+provenance `type` per readsb's convention — `adsb_icao` / `tisb_icao` /
+`adsr_icao` / `mode_s` / …, merged across ADS-B / UAT / HFDL by ICAO) and
+`GET /data/receiver.json` (version + the `receiver-pos` location) — so xng
+is a drop-in source for **tar1090 / graphs1090 / VRS** with no extra
+software. `aircraft.json` accepts `?since=<unix>` for tar1090's incremental
+poll (only aircraft heard at/after that time). The dashboard's
+`GET /api/state` snapshot also carries a cross-mode **`alerts`** array — the
+distress/emergency surface aggregating ADS-B emergency/7500/7600/7700,
+AIS-SART/MOB/EPIRB, STD-C distress, DSC distress, and every COSPAS-SARSAT
+406 beacon, keyed `mode:entity`.
+
+Programs that embed xng can follow it cheaply: `GET /api/state?messages=0`
+returns the snapshot without the (large) message log, and
+`GET /api/messages?after=<id>&limit=<n>` returns only the log entries newer
+than `<id>`, oldest first (at most 500), with `last_id`, the per-mode
+`totals` and `started` (which changes when xng restarts and its ids start
+again). The Airwaves OS manager uses these to show xng's messages, aircraft
+and vessels.
+
+`GET /api/radios` reports each radio's health: samples delivered against its
+sample rate (`achieved_rate`, `dropped_samples`), USB `overflows`, read
+`timeouts` and `errors` (also over the last 60 s), the CPU each mode's
+decoders use on it (`modes[].cpu_percent`, percent of one core;
+`behind_samples` and, for the last few seconds, `behind_samples_recent` when a mode on a shared radio cannot keep up), and what it
+hears over the last 10 s (`signal`: `noise_floor_dbfs`, `peak_dbfs`,
+`signal_margin_db`, `wide_signals` 50 kHz or wider and 10 dB over the floor,
+`bursts_per_s` of short transmissions such as ADS-B or VDL2, and
+`clipped_percent` of samples at full scale). The same counters are on
+`/metrics` as `xng_radio_*`.
+
+The same data is exportable as geographic files —
+`GET /data/export.geojson` (RFC 7946), `GET /data/export.gpx` (GPX 1.1),
+and `GET /data/export.kml` (OGC KML 2.2) — each carrying the current fix
+plus a track for every positioned aircraft, vessel, beacon, and Iridium
+mobile-terminal position.
+
+For **Iridium** the map adds toggleable overlays (cf. the
+iridium-toolkit live map): satellite positions with ground tracks and
+resolved names, targeted spot-beam footprints, the reconstructed
+**48-beam pattern** drawn under each satellite over its full intended
+~4500 km coverage footprint (click a satellite to pin its pattern), and
+self-reported mobile-terminal positions — each its own layer, visibility
+persisted.
+
+Aircraft on the map are drawn with type-specific silhouettes from
+[PlaneWatch pw-silhouettes](https://github.com/plane-watch/pw-silhouettes)
+(CC BY-NC-SA 4.0, **used with permission** — thank you, Plane Watch!),
+resolved by the ICAO type designator from the aircraft database and
+colored by altitude. Aircraft without a known type fall back to a
+plain arrow. Vessels use a top-view hull marker (our own MIT artwork)
+rotated by course and tinted by AIS ship-type category — cargo,
+tanker, passenger, fishing, tug, sailing, high-speed, pilot/patrol —
+with the class shown in the entity table and popup.
+
+### Feeding and outputs
+
+Every mode and every command shares the same output options:
+
+```bash
+--feed-airframes --station-id XX-KSEA-ACARS1   # Airframes (feed.airframes.io)
+--udp host:5550                                # acarsdec-compatible JSON
+--json                                         # raw JSON to stdout
+--jsonl messages.jsonl                         # JSONL file
+--metrics 0.0.0.0:9090                         # Prometheus (frames, CRC, levels, per-label ACARS, FEC-corrected)
+--sbs 0.0.0.0:30003                            # SBS/BaseStation TCP (Mode S + UAT/HFDL positions)
+--beast 0.0.0.0:30005                          # Beast binary TCP (Mode S + synthesized UAT/HFDL)
+--nmea-tcp 0.0.0.0:10110                       # NMEA AIVDM TCP server (AIS)
+--nmea-udp host:10110                          # NMEA AIVDM UDP push (AIS)
+--nmea-tag-blocks                              # prefix NMEA with \s:<station>,c:<ts>*HH\
+--mqtt mqtt://user:pass@broker:1883            # MQTT (JSON to <prefix>/<mode>)
+--mqtt-topic xng                               # MQTT topic prefix
+--zmq tcp://0.0.0.0:5555                        # ZMQ PUB ([mode, json]; repeatable; connect: to connect)
+--asf2-grpc http://ingest:6001                 # asf-2.0 over gRPC
+--asf2-quic ingest:6011                        # asf-2.0 over QUIC (TLS verified)
+```
+
+ACARS traffic can be filtered by label before it reaches any output:
+`--filter-labels H1,Q0` passes only those labels; `--exclude-labels SQ`
+drops the listed ones. Non-ACARS messages always pass. VDL2 console
+lines can name ground stations via `--gs-file stations.json` (a JSON
+object mapping hex AVLC addresses to names).
+
+**asf-2.0** ([docs/ASF2.md](docs/ASF2.md)) is xng's multiplexed feeding
+protocol: one protobuf schema carrying every channel/SDR/mode over a
+single gRPC or QUIC connection, with reconnect and backpressure handling.
+`xng ingest` is the reference server:
+
+```bash
+xng ingest --grpc 0.0.0.0:6001 --quic 0.0.0.0:6011
+```
+
+### Wrapped external decoders
+
+Existing decoder deployments can join the xng bus (and get asf-2.0,
+Airframes feeding, and the application layer — ADS-C and CPDLC decode
+even from wrapped ACARS):
+
+```bash
+dumpvdl2 ... | xng extern --format dumpvdl2 --asf2-grpc http://ingest:6001
+xng extern --format dumphfdl --feed-airframes --station-id XX-... \
+    -- dumphfdl --soapysdr driver=sdrplay ...
+```
+
+## The application layer
+
+ACARS from any carrier flows through one application layer
+(`xng-acars`, ported from MIT libacars):
+
+- **ADS-C** (ARINC 622): full decode — positions, altitudes, contract
+  tags — conformance-tested against real off-air messages.
+- **CPDLC, both dialects**: FANS-1/A (over ACARS) and ATN-B1
+  (over VDL2/CLNP) rendered as readable text with decoded arguments —
+  `REQUEST CLIMB TO FL360`, `AT 14:32 EXPECT M0.84`, free text,
+  vertical rates, headings, multi-element messages, and **route
+  clearances** (`ASSIGNED ROUTE DEST KSFO, ROUTE J501 OAK`).
+- **MIAM** (ARINC 841): single-transfer CORE PDUs decompressed
+  (DEFLATE), file-transfer signalling decoded.
+- **OHMA**: Boeing aircraft-health JSON unwrapped (base64 + zlib) into
+  structured output.
+- **Multi-block reassembly**: long messages spanning ACARS blocks are
+  stitched back together (libacars-equivalent keying and timeouts), and
+  the application layer re-runs over the complete text.
+- Media advisory, H1 sublabel/MFI handling.
+
+## Workspace layout
+
+| Crate | Role |
+|---|---|
+| `xng-types` | Normalized message model shared by everything |
+| `xng-dsp` | Channelizer, DDC, FIR/NCO, Viterbi, Reed-Solomon, CRCs, scramblers |
+| `xng-sdr` | SoapySDR, native Airspy (libairspy/libairspyhf), and IQ-file sample sources |
+| `xng-acars` | ACARS application layer (ARINC 622, ADS-C, CPDLC, media advisory) |
+| `xng-proto` | asf-2.0 protobuf schema + conversions |
+| `xng-mode-*` | One decode core per mode, each with a spec-faithful modulator for loopback tests, vendored validation fixtures, and a `PROVENANCE.md` |
+
+Each core also ships `examples/` harnesses (`offair`, `dumpbits`, …) used
+for the validation campaigns — point them at your own captures.
+
+Architecture, per-mode implementation notes, and benchmark methodology
+live in [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md),
+[`docs/notes/`](docs/notes/), and [`bench/`](bench/).
+
+## License
+
+Dual-licensed under [MIT](LICENSE-MIT) or [Apache-2.0](LICENSE-APACHE), at
+your option. Decode cores are implemented clean-room from public standards
+(ICAO, ARINC, ITU-R, ETSI) or ported from permissively licensed projects
+(libacars, JAERO, iridium-toolkit — MIT/BSD) with attribution; GPL
+projects are used as *fact* references only, and the full sourcing record
+is in [`docs/REFERENCES.md`](docs/REFERENCES.md) plus per-crate
+`PROVENANCE.md` files.

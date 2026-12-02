@@ -129,8 +129,10 @@
 "Abre un audio o inicia la entrada elegida para medir nivel, saturación y formato. No se inicia el micrófono desde este diagnóstico." = "Abre un audio o inicia la entrada elegida para medir nivel, saturación y formato. No se inicia el micrófono desde este diagnóstico.";
 "Abrir" = "Abrir";
 "Abrir Ajustes: idioma, audio, apariencia y biblioteca." = "Abrir Ajustes: idioma, audio, apariencia y biblioteca.";
+"Abrir I/Q o SigMF…" = "Abrir I/Q o SigMF…";
 "Abrir SDRangel" = "Abrir SDRangel";
 "Abrir SUBTEL" = "Abrir SUBTEL";
+"Abrir WAV…" = "Abrir WAV…";
 "Abrir audio" = "Abrir audio";
 "Abrir audio…" = "Abrir audio…";
 "Abrir esta muestra en el taller" = "Abrir esta muestra en el taller";
@@ -138,6 +140,7 @@
 "Abrir y volver a decodificar" = "Abrir y volver a decodificar";
 "Absorción HF local · modelo NOAA D-RAP" = "Absorción HF local · modelo NOAA D-RAP";
 "Absorción local: el umbral de 1 dB alcanza %.1f MHz. Revisa las bandas inferiores en D-RAP." = "Absorción local: el umbral de 1 dB alcanza %.1f MHz. Revisa las bandas inferiores en D-RAP.";
+"Acceso rechazado; comprueba la contraseña o disponibilidad." = "Acceso rechazado; comprueba la contraseña o disponibilidad.";
 "Activa la entrada y envía una señal de prueba completa. Observa también las pausas: un bloque silencioso no demuestra un fallo de conexión." = "Activa la entrada y envía una señal de prueba completa. Observa también las pausas: un bloque silencioso no demuestra un fallo de conexión.";
 "Activa los avisos en Ajustes antes de programar una emisora." = "Activa los avisos en Ajustes antes de programar una emisora.";
 "Actividad DMR" = "Actividad DMR";
@@ -163,6 +166,7 @@
 "Actualizar satélites ahora" = "Actualizar satélites ahora";
 "Actualizar satélites automáticamente" = "Actualizar satélites automáticamente";
 "Aficionado por satélite" = "Aficionado por satélite";
+"Afirmación del motor externo; CRC no recalculado por RAZIEL." = "Afirmación del motor externo; CRC no recalculado por RAZIEL.";
 "Ajusta el texto base y la escala de lectura. Las etiquetas técnicas conservan su jerarquía visual." = "Ajusta el texto base y la escala de lectura. Las etiquetas técnicas conservan su jerarquía visual.";
 "Ajusta esos valores manualmente en el SDR. Desactiva de-emphasis, squelch, pasa-altos, reducción de ruido y filtros de voz. La voz ya decodificada y el I/Q no son esta entrada PCM." = "Ajusta esos valores manualmente en el SDR. Desactiva de-emphasis, squelch, pasa-altos, reducción de ruido y filtros de voz. La voz ya decodificada y el I/Q no son esta entrada PCM.";
 "Ajusta los parámetros o usa una fuente con tasa suficiente antes de repetir la decodificación." = "Ajusta los parámetros o usa una fuente con tasa suficiente antes de repetir la decodificación.";
@@ -319,7 +323,9 @@
 "Cambió un parámetro; vuelve a calcular la malla." = "Cambió un parámetro; vuelve a calcular la malla.";
 "Canal" = "Canal";
 "Canal %lld" = "Canal %lld";
+"Canal RF (Hz)" = "Canal RF (Hz)";
 "Canal RF completo de 12,5 kHz, no filtro de 6,25 kHz. Recepción del canal seleccionado; sin seguimiento automático de la red troncal." = "Canal RF completo de 12,5 kHz, no filtro de 6,25 kHz. Recepción del canal seleccionado; sin seguimiento automático de la red troncal.";
+"Canal WAV" = "Canal WAV";
 "Canal de 12,5 kHz. Este recorrido usa audio de discriminador; una señal LSM/CQPSK puede necesitar otro demodulador y captura I/Q." = "Canal de 12,5 kHz. Este recorrido usa audio de discriminador; una señal LSM/CQPSK puede necesitar otro demodulador y captura I/Q.";
 "Canal de audio" = "Canal de audio";
 "Canal de mi archivo" = "Canal de mi archivo";
@@ -332,6 +338,7 @@
 "Canal: mezcla. Si el origen es estéreo, comprueba que ambos canales contienen la misma señal y fase." = "Canal: mezcla. Si el origen es estéreo, comprueba que ambos canales contienen la misma señal y fase.";
 "Canales SigMF" = "Canales SigMF";
 "Cancelar" = "Cancelar";
+"Cancelar importación" = "Cancelar importación";
 "Capa del mapa" = "Capa del mapa";
 "Capcode" = "Capcode";
 "Captura RF/IQ apropiada; el audio de altavoz no conserva los pulsos originales." = "Captura RF/IQ apropiada; el audio de altavoz no conserva los pulsos originales.";
@@ -350,6 +357,7 @@
 "Centrar sitio" = "Centrar sitio";
 "Centro" = "Centro";
 "Centro 90° · borde 0°" = "Centro 90° · borde 0°";
+"Centro RF (Hz)" = "Centro RF (Hz)";
 "Centro RF MHz" = "Centro RF MHz";
 "Centro de audio" = "Centro de audio";
 "Centro de audio (Hz)" = "Centro de audio (Hz)";
@@ -377,6 +385,7 @@
 "Completa ambas coordenadas RX o déjalas vacías." = "Completa ambas coordenadas RX o déjalas vacías.";
 "Completa ambas coordenadas TX o déjalas vacías." = "Completa ambas coordenadas TX o déjalas vacías.";
 "Completa coordenadas válidas, alturas sobre el terreno, frecuencia 20 MHz–20 GHz, potencia, ganancias y umbral RX." = "Completa coordenadas válidas, alturas sobre el terreno, frecuencia 20 MHz–20 GHz, potencia, ganancias y umbral RX.";
+"Completa la URL KiwiSDR, frecuencia y límites del filtro de audio válidos." = "Completa la URL KiwiSDR, frecuencia y límites del filtro de audio válidos.";
 "Completa los parámetros de regreso B → A: potencia B, ganancia TX B, ganancia RX A, ancho/SNR y ruido RX A." = "Completa los parámetros de regreso B → A: potencia B, ganancia TX B, ganancia RX A, ancho/SNR y ruido RX A.";
 "Completa origen, alturas, frecuencia, potencia, ganancias y área de 5–200 km (latitudes ±80°)." = "Completa origen, alturas, frecuencia, potencia, ganancias y área de 5–200 km (latitudes ±80°).";
 "Completa ubicación RX y sitio remoto para distancia, rumbo e iluminación. La potencia no es necesaria para esta ficha." = "Completa ubicación RX y sitio remoto para distancia, rumbo e iluminación. La potencia no es necesaria para esta ficha.";
@@ -394,15 +403,20 @@
 "Conecta para consultar estaciones APRS cercanas por Internet." = "Conecta para consultar estaciones APRS cercanas por Internet.";
 "Conecta para recibir actividad CW/RTTY o FT8. La app filtra bandas y modos en este Mac." = "Conecta para recibir actividad CW/RTTY o FT8. La app filtra bandas y modos en este Mac.";
 "Conectado al servidor APRS-IS; iniciando filtro geográfico en modo solo recepción…" = "Conectado al servidor APRS-IS; iniciando filtro geográfico en modo solo recepción…";
+"Conectando al receptor remoto…" = "Conectando al receptor remoto…";
 "Conectando con el audio local…" = "Conectando con el audio local…";
+"Conectando con fldigi…" = "Conectando con fldigi…";
 "Conectar" = "Conectar";
+"Conectar en recepción" = "Conectar en recepción";
 "Conectar solo recepción" = "Conectar solo recepción";
 "Conexiones y diagnóstico" = "Conexiones y diagnóstico";
 "Conexión comprobada mediante lectura; no se enviaron ajustes." = "Conexión comprobada mediante lectura; no se enviaron ajustes.";
+"Conexión de recepción detenida." = "Conexión de recepción detenida.";
 "Conexión detenida. Los puntos recibidos se mantienen en esta sesión." = "Conexión detenida. Los puntos recibidos se mantienen en esta sesión.";
 "Confianza" = "Confianza";
 "Configura esos valores en SDR++. Para una salida de discriminador, conserva subaudio y niveles; los filtros de voz pueden eliminar datos. Comprueba que la salida llegue al dispositivo seleccionado aquí." = "Configura esos valores en SDR++. Para una salida de discriminador, conserva subaudio y niveles; los filtros de voz pueden eliminar datos. Comprueba que la salida llegue al dispositivo seleccionado aquí.";
 "Configuración inicial para este ejemplo" = "Configuración inicial para este ejemplo";
+"Confirmo que las alturas del GeoTIFF son metros AMSL" = "Confirmo que las alturas del GeoTIFF son metros AMSL";
 "Conozco la fecha de captura" = "Conozco la fecha de captura";
 "Conserva ambas componentes del teclado; evita que el squelch corte los tonos." = "Conserva ambas componentes del teclado; evita que el squelch corte los tonos.";
 "Conserva el canal RF de 12,5 kHz también en Digital Narrow; ese nombre no indica un filtro RF de 6,25 kHz." = "Conserva el canal RF de 12,5 kHz también en Digital Narrow; ese nombre no indica un filtro RF de 6,25 kHz.";
@@ -425,6 +439,7 @@
 "Continental subártico" = "Continental subártico";
 "Continental templado" = "Continental templado";
 "Continúa visible; LOS no resuelto" = "Continúa visible; LOS no resuelto";
+"Contraseña del receptor (opcional)" = "Contraseña del receptor (opcional)";
 "Conéctate y actualiza el catálogo de frecuencias y órbitas." = "Conéctate y actualiza el catálogo de frecuencias y órbitas.";
 "Conéctate y pulsa Actualizar, o importa una lista CSV de EiBi." = "Conéctate y pulsa Actualizar, o importa una lista CSV de EiBi.";
 "Coordenadas decimales: sur y oeste negativos. Se guardan en este Mac y sirven también para la guía de radios. Los cálculos y la consulta de la celda NOAA se hacen localmente." = "Coordenadas decimales: sur y oeste negativos. Se guardan en este Mac y sirven también para la guía de radios. Los cálculos y la consulta de la celda NOAA se hacen localmente.";
@@ -448,6 +463,8 @@
 "Copiar ubicación guardada al origen" = "Copiar ubicación guardada al origen";
 "Copias de seguridad y espacio" = "Copias de seguridad y espacio";
 "Corredor Fresnel 1 · 60%" = "Corredor Fresnel 1 · 60%";
+"Corte alto Hz" = "Corte alto Hz";
+"Corte bajo Hz" = "Corte bajo Hz";
 "Corte topográfico del enlace" = "Corte topográfico del enlace";
 "Creado por Sebastián Pastén F." = "Creado por Sebastián Pastén F.";
 "Crear copia de seguridad ZIP…" = "Crear copia de seguridad ZIP…";
@@ -458,8 +475,10 @@
 "Cálculo cancelado; no se muestra una malla incompleta." = "Cálculo cancelado; no se muestra una malla incompleta.";
 "Código" = "Código";
 "Código de color" = "Código de color";
+"Código fuente e instalación" = "Código fuente e instalación";
 "D-RAP sin datos disponibles. Actualizar vuelve a consultar NOAA." = "D-RAP sin datos disponibles. Actualizar vuelve a consultar NOAA.";
 "DEM global · Mapzen, USGS SRTM/GMTED y NOAA ETOPO1; otras atribuciones regionales en el enlace." = "DEM global · Mapzen, USGS SRTM/GMTED y NOAA ETOPO1; otras atribuciones regionales en el enlace.";
+"DEM local seleccionado. Las áreas sin HGT quedan sin datos; no se sustituyen por terreno plano." = "DEM local seleccionado. Las áreas sin HGT quedan sin datos; no se sustituyen por terreno plano.";
 "DETENIDO" = "DETENIDO";
 "DGPS %d bit/s · RTCM2 tipo %d · estación %d · Z %.1f s GPS/GLONASS · secuencia %d · salud %d · %d palabras · paridad válida" = "DGPS %d bit/s · RTCM2 tipo %d · estación %d · Z %.1f s GPS/GLONASS · secuencia %d · salud %d · %d palabras · paridad válida";
 "DGPS MSK a 100/200 bit/s: RTCM 2 con paridad encadenada, ID de estación, correcciones y posición ECEF cuando se recibe." = "DGPS MSK a 100/200 bit/s: RTCM 2 con paridad encadenada, ID de estación, correcciones y posición ECEF cuando se recibe.";
@@ -482,6 +501,7 @@
 "Datos y avisos" = "Datos y avisos";
 "Datos y cálculos: N0NBH / HamQSL" = "Datos y cálculos: N0NBH / HamQSL";
 "Decodificación A/B · %@" = "Decodificación A/B · %@";
+"Decodificación offline de audio, discriminador FM e I/Q con contratos de entrada explícitos." = "Decodificación offline de audio, discriminador FM e I/Q con contratos de entrada explícitos.";
 "Decodificado" = "Decodificado";
 "Decodificadores experimentales: verifica la sintonía y contrasta señales difíciles. CWKit estima tono y velocidad; el motor Manual conserva sus ajustes. PSK31 requiere frecuencia estable." = "Decodificadores experimentales: verifica la sintonía y contrasta señales difíciles. CWKit estima tono y velocidad; el motor Manual conserva sus ajustes. PSK31 requiere frecuencia estable.";
 "Decodificar muestra de laboratorio" = "Decodificar muestra de laboratorio";
@@ -530,6 +550,7 @@
 "Diagnóstico guardado; no contiene audio ni texto recibido." = "Diagnóstico guardado; no contiene audio ni texto recibido.";
 "Dial USB = portadora asignada − 1,9 kHz. Inicio manual; ajusta fase y reloj." = "Dial USB = portadora asignada − 1,9 kHz. Inicio manual; ajusta fase y reloj.";
 "Difracción" = "Difracción";
+"Dire Wolf atest: FCS válido, reparación de bits desactivada (-F 0); no recalculado aquí." = "Dire Wolf atest: FCS válido, reparación de bits desactivada (-F 0); no recalculado aquí.";
 "Dire Wolf · packet y APRS" = "Dire Wolf · packet y APRS";
 "Dirección local" = "Dirección local";
 "Discriminador FM plano; 2 o 4 niveles, sin filtros de voz" = "Discriminador FM plano; 2 o 4 niveles, sin filtros de voz";
@@ -590,6 +611,7 @@
 "El monitor de voz está preparado para la próxima recepción." = "El monitor de voz está preparado para la próxima recepción.";
 "El motor ITM no pudo calcular una pérdida válida para este perfil." = "El motor ITM no pudo calcular una pérdida válida para este perfil.";
 "El motor P.533 no pudo completar el cálculo. Comprueba sus datos." = "El motor P.533 no pudo completar el cálculo. Comprueba sus datos.";
+"El motor es fldigi externo. Configura allí el dispositivo de audio o reproduce su WAV; RAZIEL selecciona el modo y recoge el texto por XML-RPC local. USB, filtro RF inicial 3 kHz, centro 1500 Hz; conserva todo el ancho de la variante." = "El motor es fldigi externo. Configura allí el dispositivo de audio o reproduce su WAV; RAZIEL selecciona el modo y recoge el texto por XML-RPC local. USB, filtro RF inicial 3 kHz, centro 1500 Hz; conserva todo el ancho de la variante.";
 "El motor no terminó a tiempo." = "El motor no terminó a tiempo.";
 "El motor no terminó la decodificación; no se publicó una comparación parcial." = "El motor no terminó la decodificación; no se publicó una comparación parcial.";
 "El motor oficial DSD-neo requiere macOS 26." = "El motor oficial DSD-neo requiere macOS 26.";
@@ -597,6 +619,7 @@
 "El motor superó el tiempo de espera." = "El motor superó el tiempo de espera.";
 "El motor terminó inesperadamente." = "El motor terminó inesperadamente.";
 "El motor terminó: " = "El motor terminó: ";
+"El motor xng indica CRC/FCS válido; no recalculado aquí." = "El motor xng indica CRC/FCS válido; no recalculado aquí.";
 "El nivel se mide en audio digital. No estima potencia RF, SNR de radio ni porcentaje de mensajes perdidos. Sin sincronía no se puede conocer cuántos paquetes se transmitieron. La saturación y el DC describen solo el bloque visible; las muestras descartadas corresponden a la sesión." = "El nivel se mide en audio digital. No estima potencia RF, SNR de radio ni porcentaje de mensajes perdidos. Sin sincronía no se puede conocer cuántos paquetes se transmitieron. La saturación y el DC describen solo el bloque visible; las muestras descartadas corresponden a la sesión.";
 "El paquete no contiene el motor esperado." = "El paquete no contiene el motor esperado.";
 "El paquete oficial DSD-neo 2.10.0 requiere macOS 26." = "El paquete oficial DSD-neo 2.10.0 requiere macOS 26.";
@@ -610,13 +633,16 @@
 "El servicio de elevación devolvió un perfil incompleto o inválido." = "El servicio de elevación devolvió un perfil incompleto o inválido.";
 "El servidor APRS-IS" = "El servidor APRS-IS";
 "El servidor APRS-IS cerró la conexión." = "El servidor APRS-IS cerró la conexión.";
+"El servidor no aceptó PCM sin compresión. No se entrega ADPCM como audio." = "El servidor no aceptó PCM sin compresión. No se entrega ADPCM como audio.";
 "El sitio EiBi no es único o no tiene coordenadas: elige un sitio o completa el emisor remoto. " = "El sitio EiBi no es único o no tiene coordenadas: elige un sitio o completa el emisor remoto. ";
 "El texto decodificado aparecerá aquí." = "El texto decodificado aparecerá aquí.";
+"El trabajo superó el límite de 30 minutos." = "El trabajo superó el límite de 30 minutos.";
 "El trayecto debe medir al menos 10 km." = "El trayecto debe medir al menos 10 km.";
 "El área DEM debe estar entre 5 y 200 km y dentro de latitudes ±80°." = "El área DEM debe estar entre 5 y 200 km y dentro de latitudes ±80°.";
 "El índice I/Q no es válido. Se conservan sus archivos; no se sobrescribió el índice." = "El índice I/Q no es válido. Se conservan sus archivos; no se sobrescribió el índice.";
 "Elegir I/Q…" = "Elegir I/Q…";
 "Elegir SatDump.app…" = "Elegir SatDump.app…";
+"Elegir ejecutable…" = "Elegir ejecutable…";
 "Elegir mi audio…" = "Elegir mi audio…";
 "Elegir sitio / manual" = "Elegir sitio / manual";
 "Elementos GP · CelesTrak" = "Elementos GP · CelesTrak";
@@ -628,6 +654,7 @@
 "Elige el destino. Se copiarán las bibliotecas a una carpeta RAZIELLibrary nueva; la copia anterior se conserva." = "Elige el destino. Se copiarán las bibliotecas a una carpeta RAZIELLibrary nueva; la copia anterior se conserva.";
 "Elige el destino. Se copiarán las bibliotecas a una carpeta RadioWorkbenchLibrary nueva; la copia anterior se conserva." = "Elige el destino. Se copiarán las bibliotecas a una carpeta RadioWorkbenchLibrary nueva; la copia anterior se conserva.";
 "Elige la grabación que quieres comparar con la referencia." = "Elige la grabación que quieres comparar con la referencia.";
+"Elige la misma combinación de tonos y ancho del emisor. USB; sin squelch, reducción de ruido ni compresión. FEC e integración requieren una emisión suficientemente larga; no hay CRC de mensaje." = "Elige la misma combinación de tonos y ancho del emisor. USB; sin squelch, reducción de ruido ni compresión. FEC e integración requieren una emisión suficientemente larga; no hay CRC de mensaje.";
 "Elige una fila en la Guía de radios o pulsa Enviar al Planificador HF en su detalle." = "Elige una fila en la Guía de radios o pulsa Enviar al Planificador HF en su detalle.";
 "Elige una grabación propia como referencia de comparación." = "Elige una grabación propia como referencia de comparación.";
 "Eliminar perfil" = "Eliminar perfil";
@@ -654,6 +681,7 @@
 "Entrada" = "Entrada";
 "Entrada PCM mono 48 kHz recomendada. Elige el dispositivo y canal correctos; el motor remuestrea cuando corresponde. I/Q no es audio de entrada." = "Entrada PCM mono 48 kHz recomendada. Elige el dispositivo y canal correctos; el motor remuestrea cuando corresponde. I/Q no es audio de entrada.";
 "Entrada de audio" = "Entrada de audio";
+"Entrada incompatible: comprueba archivo, formato, tasa, canal y contrato del motor." = "Entrada incompatible: comprueba archivo, formato, tasa, canal y contrato del motor.";
 "Entrada manual · " = "Entrada manual · ";
 "Entrada predeterminada" = "Entrada predeterminada";
 "Entrada predeterminada del sistema" = "Entrada predeterminada del sistema";
@@ -667,6 +695,7 @@
 "Escribe un nombre de 1 a 80 caracteres." = "Escribe un nombre de 1 a 80 caracteres.";
 "Escucha" = "Escucha";
 "Escucha de emisoras · RX" = "Escucha de emisoras · RX";
+"Escucha por Internet desde otra antena. No representa el alcance ni las condiciones RF locales. El filtro Kiwi se aplica al conectar; los ajustes SDR++ son una guía independiente." = "Escucha por Internet desde otra antena. No representa el alcance ni las condiciones RF locales. El filtro Kiwi se aplica al conectar; los ajustes SDR++ son una guía independiente.";
 "Escucha y compara espectro y waterfall de audio. El catálogo incluye los 41 formatos SSTV y las variantes disponibles de los demás ejemplos." = "Escucha y compara espectro y waterfall de audio. El catálogo incluye los 41 formatos SSTV y las variantes disponibles de los demás ejemplos.";
 "Escucha, decodifica y explora señales de radio." = "Escucha, decodifica y explora señales de radio.";
 "Escuchada" = "Escuchada";
@@ -741,6 +770,7 @@
 "FSK multinivel desde discriminador FM plano. La tasa de símbolos y la cantidad de niveles determinan los bit/s; conserva las fases y los límites de fragmento. La muestra es 1600 bit/s, 2-FSK, fase A." = "FSK multinivel desde discriminador FM plano. La tasa de símbolos y la cantidad de niveles determinan los bit/s; conserva las fases y los límites de fragmento. La muestra es 1600 bit/s, 2-FSK, fase A.";
 "FT8/FT4 desde USB y audio/WAV: LDPC + CRC, ventanas de 15/7,5 s. Recepción sin transmisión." = "FT8/FT4 desde USB y audio/WAV: LDPC + CRC, ventanas de 15/7,5 s. Recepción sin transmisión.";
 "Falta el audio guardado de esta recepción. Su ficha se conserva; puedes volver a importar el original." = "Falta el audio guardado de esta recepción. Su ficha se conserva; puedes volver a importar el original.";
+"Falta el ejecutable de este motor. Selecciónalo o consulta su repositorio." = "Falta el ejecutable de este motor. Selecciónalo o consulta su repositorio.";
 "Falta potencia TX: introduce un dato conocido o un supuesto. Una coincidencia de frecuencia y horario HFCC no demuestra por sí sola el mismo transmisor." = "Falta potencia TX: introduce un dato conocido o un supuesto. Una coincidencia de frecuencia y horario HFCC no demuestra por sí sola el mismo transmisor.";
 "Falta relieve en el origen. No se asumirá terreno plano para sustituirlo." = "Falta relieve en el origen. No se asumirá terreno plano para sustituirlo.";
 "Falta ubicación para seleccionar la celda más cercana." = "Falta ubicación para seleccionar la celda más cercana.";
@@ -799,6 +829,8 @@
 "Ganancia TX remota · dBi" = "Ganancia TX remota · dBi";
 "Ganancia TX · dBi" = "Ganancia TX · dBi";
 "General e idioma" = "General e idioma";
+"GeoTIFF importado como DEM local. Calcula de nuevo el enlace o la malla." = "GeoTIFF importado como DEM local. Calcula de nuevo el enlace o la malla.";
+"GeoTIFF local · GDAL" = "GeoTIFF local · GDAL";
 "Geomagnética: %@" = "Geomagnética: %@";
 "Globe Wireless: no hay todavía un motor abierto verificado para esta implementación." = "Globe Wireless: no hay todavía un motor abierto verificado para esta implementación.";
 "Grabaciones y biblioteca I/Q" = "Grabaciones y biblioteca I/Q";
@@ -864,7 +896,14 @@
 "Horizontal" = "Horizontal";
 "Hz" = "Hz";
 "Hz · SDR++ a 48 kHz" = "Hz · SDR++ a 48 kHz";
+"I/Q complejo HF con canal de 3 kHz; tasa múltiplo de 12000 Hz. Indica frecuencia central y canal exacto." = "I/Q complejo HF con canal de 3 kHz; tasa múltiplo de 12000 Hz. Indica frecuencia central y canal exacto.";
+"I/Q complejo VHF AM de datos: canal VDL2 de 25 kHz; tasa múltiplo de 50000, 100000 o 105000 Hz (recomendado 2,52 MS/s). No WAV AM." = "I/Q complejo VHF AM de datos: canal VDL2 de 25 kHz; tasa múltiplo de 50000, 100000 o 105000 Hz (recomendado 2,52 MS/s). No WAV AM.";
+"I/Q complejo VHF D8PSK: canal VDL2 de 25 kHz; tasa múltiplo de 50000, 100000 o 105000 Hz (recomendado 2,52 MS/s). No WAV AM." = "I/Q complejo VHF D8PSK: canal VDL2 de 25 kHz; tasa múltiplo de 50000, 100000 o 105000 Hz (recomendado 2,52 MS/s). No WAV AM.";
+"I/Q complejo centrado en 1090 MHz, ≥2,4 MS/s. No audio FM/AM. Una posición requiere mensajes CPR suficientes." = "I/Q complejo centrado en 1090 MHz, ≥2,4 MS/s. No audio FM/AM. Una posición requiere mensajes CPR suficientes.";
+"I/Q complejo, normalmente 250 kS/s alrededor de 433,92 o 868 MHz. La tasa depende del dispositivo; no audio de altavoz." = "I/Q complejo, normalmente 250 kS/s alrededor de 433,92 o 868 MHz. La tasa depende del dispositivo; no audio de altavoz.";
+"I/Q complejo, ≥96 kS/s, centro 162,000 MHz para AIS A/B (161,975/162,025 MHz). Filtro RF ≥100 kHz. No audio NFM de voz." = "I/Q complejo, ≥96 kS/s, centro 162,000 MHz para AIS A/B (161,975/162,025 MHz). Filtro RF ≥100 kHz. No audio NFM de voz.";
 "I/Q crudo intercalado; una grabación WAV de audio de SDR++ no contiene LRPT." = "I/Q crudo intercalado; una grabación WAV de audio de SDR++ no contiene LRPT.";
+"I/Q de archivo" = "I/Q de archivo";
 "I/Q directo" = "I/Q directo";
 "I/Q · SigMF" = "I/Q · SigMF";
 "I/Q · integración pendiente" = "I/Q · integración pendiente";
@@ -882,6 +921,7 @@
 "Importado %@" = "Importado %@";
 "Importado en este Mac: %@" = "Importado en este Mac: %@";
 "Importar CSV…" = "Importar CSV…";
+"Importar GeoTIFF…" = "Importar GeoTIFF…";
 "Importar SigMF…" = "Importar SigMF…";
 "Importar audio…" = "Importar audio…";
 "Importar eventos…" = "Importar eventos…";
@@ -893,6 +933,7 @@
 "Indicativo o alias" = "Indicativo o alias";
 "Indicativos y licencias" = "Indicativos y licencias";
 "Iniciar entrada de audio" = "Iniciar entrada de audio";
+"Iniciar trabajo" = "Iniciar trabajo";
 "Inicio" = "Inicio";
 "Inicio (s)" = "Inicio (s)";
 "Inicio de primera ventana WAV (s)" = "Inicio de primera ventana WAV (s)";
@@ -915,6 +956,7 @@
 "Introduce una ubicación para ordenar las estaciones por distancia. La consulta de datos no transmite tus coordenadas." = "Introduce una ubicación para ordenar las estaciones por distancia. La consulta de datos no transmite tus coordenadas.";
 "Introduce una ubicación válida para ver el umbral de absorción local y calcular un enlace." = "Introduce una ubicación válida para ver el umbral de absorción local y calcular un enlace.";
 "Invertir" = "Invertir";
+"Invertir discriminador" = "Invertir discriminador";
 "Invertir imagen" = "Invertir imagen";
 "Invertir polaridad" = "Invertir polaridad";
 "Ionosondas GIRO" = "Ionosondas GIRO";
@@ -922,6 +964,9 @@
 "Irregularidad del terreno: %.0f m · avisos ITM: %lld" = "Irregularidad del terreno: %.0f m · avisos ITM: %lld";
 "Izquierdo / 1" = "Izquierdo / 1";
 "Izquierdo / canal 1" = "Izquierdo / canal 1";
+"KiwiSDR dejó de enviar audio durante 15 segundos." = "KiwiSDR dejó de enviar audio durante 15 segundos.";
+"KiwiSDR perdió la continuidad de paquetes. Se detuvo la recepción; vuelve a conectar." = "KiwiSDR perdió la continuidad de paquetes. Se detuvo la recepción; vuelve a conectar.";
+"KiwiSDR remoto" = "KiwiSDR remoto";
 "Kp estimado · global" = "Kp estimado · global";
 "Kp máx. %@" = "Kp máx. %@";
 "Kp resume actividad geomagnética; R estima probabilidad de apagón de radio por fulguraciones y S tormenta de radiación. Son previsiones NOAA, no disponibilidad asegurada de una banda ni alcance local." = "Kp resume actividad geomagnética; R estima probabilidad de apagón de radio por fulguraciones y S tormenta de radiación. Son previsiones NOAA, no disponibilidad asegurada de una banda ni alcance local.";
@@ -940,6 +985,8 @@
 "La búsqueda conserva solo indicativo, categoría, región y vencimiento; no guarda nombres." = "La búsqueda conserva solo indicativo, categoría, región y vencimiento; no guarda nombres.";
 "La cabecera identifica el formato; después el tono cambia con los colores y las líneas. El taller muestra los primeros 12 s, no toda la imagen." = "La cabecera identifica el formato; después el tono cambia con los colores y las líneas. El taller muestra los primeros 12 s, no toda la imagen.";
 "La carpeta de destino ya contiene una biblioteca. Elige una carpeta vacía." = "La carpeta de destino ya contiene una biblioteca. Elige una carpeta vacía.";
+"La carpeta del trabajo ya existe." = "La carpeta del trabajo ya existe.";
+"La carpeta supera el límite de 64 teselas HGT por trabajo." = "La carpeta supera el límite de 64 teselas HGT por trabajo.";
 "La conexión APRS-IS" = "La conexión APRS-IS";
 "La conexión TCP dejó de entregar audio. Revisa el emisor y vuelve a conectar." = "La conexión TCP dejó de entregar audio. Revisa el emisor y vuelve a conectar.";
 "La conexión de audio TCP terminó." = "La conexión de audio TCP terminó.";
@@ -1046,6 +1093,7 @@
 "Mejor muestra BCR de cada intervalo, con la potencia TX indicada y el mismo rumbo TX→RX: cercano ≤100 km, regional 101–1.000 km, lejano 1.001–5.000 km, DX >5.000 km. Son etiquetas orientativas de la app. La muestra cercana es 100 km; P.533 calcula onda ionosférica, sin onda de tierra ni enlace directo. No describe todos los puntos intermedios ni prueba contactos reales." = "Mejor muestra BCR de cada intervalo, con la potencia TX indicada y el mismo rumbo TX→RX: cercano ≤100 km, regional 101–1.000 km, lejano 1.001–5.000 km, DX >5.000 km. Son etiquetas orientativas de la app. La muestra cercana es 100 km; P.533 calcula onda ionosférica, sin onda de tierra ni enlace directo. No describe todos los puntos intermedios ni prueba contactos reales.";
 "Menor consumo limita FFT y refresco a 5 cuadros/s y reduce el historial visual. El audio y el decodificador conservan su tasa. Detén la recepción antes de cambiar estos controles." = "Menor consumo limita FFT y refresco a 5 cuadros/s y reduce el historial visual. El audio y el decodificador conservan su tasa. Detén la recepción antes de cambiar estos controles.";
 "Mensaje" = "Mensaje";
+"Metadatos SigMF importados. Confirma el canal de la señal antes de iniciar." = "Metadatos SigMF importados. Confirma el canal de la señal antes de iniciar.";
 "Mezcla" = "Mezcla";
 "Mezclar" = "Mezclar";
 "Mezclar canales" = "Mezclar canales";
@@ -1073,11 +1121,15 @@
 "Mostrar" = "Mostrar";
 "Mostrar carpeta" = "Mostrar carpeta";
 "Mostrar celdas bajo umbral" = "Mostrar celdas bajo umbral";
+"Mostrar voz WAV" = "Mostrar voz WAV";
+"Motor" = "Motor";
 "Motor CW" = "Motor CW";
+"Motor no instalado" = "Motor no instalado";
 "Motor pendiente" = "Motor pendiente";
 "Motor pendiente de integración" = "Motor pendiente de integración";
 "Motor, ejemplo y límites de recepción" = "Motor, ejemplo y límites de recepción";
 "Motores instalados" = "Motores instalados";
+"Motores y grabaciones" = "Motores y grabaciones";
 "Mover a papelera" = "Mover a papelera";
 "Muestra %llu · RF %@ · %@" = "Muestra %llu · RF %@ · %@";
 "Muestra de laboratorio. Sus ejes representan audio demodulado, no el espectro RF/IQ del SDR. Los ajustes de tu señal pueden diferir de los del WAV." = "Muestra de laboratorio. Sus ejes representan audio demodulado, no el espectro RF/IQ del SDR. Los ajustes de tu señal pueden diferir de los del WAV.";
@@ -1113,6 +1165,7 @@
 "No informado" = "No informado";
 "No instalado" = "No instalado";
 "No se asigna un ganador ni un porcentaje de acierto sin un mensaje de referencia. Los registros externos son los retenidos por el monitor, no el total transmitido. No se reproduce ni modifica el audio." = "No se asigna un ganador ni un porcentaje de acierto sin un mensaje de referencia. Los registros externos son los retenidos por el monitor, no el total transmitido. No se reproduce ni modifica el audio.";
+"No se completó el trabajo." = "No se completó el trabajo.";
 "No se encontraron los dos listados públicos de licencias en SUBTEL." = "No se encontraron los dos listados públicos de licencias en SUBTEL.";
 "No se encontró el ejemplo ADS-C." = "No se encontró el ejemplo ADS-C.";
 "No se encontró el ejemplo M17 de datos en el paquete." = "No se encontró el ejemplo M17 de datos en el paquete.";
@@ -1149,6 +1202,7 @@
 "Obstáculo" = "Obstáculo";
 "Ocultar referencia visual" = "Ocultar referencia visual";
 "Océano" = "Océano";
+"Olivia MFSK con FEC desde audio USB o WAV; selecciona tonos, ancho y centro. Sin CRC de mensaje." = "Olivia MFSK con FEC desde audio USB o WAV; selecciona tonos, ancho y centro. Sin CRC de mensaje.";
 "Operación cancelada. Las recepciones guardadas se conservan." = "Operación cancelada. Las recepciones guardadas se conservan.";
 "Operación cancelada; se conservan las grabaciones anteriores." = "Operación cancelada; se conservan las grabaciones anteriores.";
 "Origen" = "Origen";
@@ -1173,8 +1227,11 @@
 "Paleta de la aplicación" = "Paleta de la aplicación";
 "Papelera" = "Papelera";
 "Papelera (%lld)" = "Papelera (%lld)";
+"Paquete KiwiSDR inválido, estéreo/IQ o tasa incompatible." = "Paquete KiwiSDR inválido, estéreo/IQ o tasa incompatible.";
 "Paquete M17 sintético; no contiene una conversación DMR ni voz de referencia" = "Paquete M17 sintético; no contiene una conversación DMR ni voz de referencia";
 "Para DSC VHF selecciona FM y filtro RF inicial de 16 kHz (ampliable si hace falta). Deja squelch abierto y conserva la ráfaga completa. GMDSS abarca más que DSC." = "Para DSC VHF selecciona FM y filtro RF inicial de 16 kHz (ampliable si hace falta). Deja squelch abierto y conserva la ráfaga completa. GMDSS abarca más que DSC.";
+"Para KiwiSDR remoto usa un endpoint HTTPS/WSS con TLS. HTTP/WS solo está habilitado para localhost." = "Para KiwiSDR remoto usa un endpoint HTTPS/WSS con TLS. HTTP/WS solo está habilitado para localhost.";
+"Para enviar una contraseña a un KiwiSDR remoto usa HTTPS/WSS con TLS. Los receptores públicos sin contraseña admiten HTTP/WS." = "Para enviar una contraseña a un KiwiSDR remoto usa HTTPS/WSS con TLS. Los receptores públicos sin contraseña admiten HTTP/WS.";
 "Parámetros" = "Parámetros";
 "Parámetros fuera de rango o frecuencia por encima del límite de este archivo." = "Parámetros fuera de rango o frecuencia por encima del límite de este archivo.";
 "Parámetros importados de SigMF. Confirma que contiene LRPT y pulsa Iniciar para procesar." = "Parámetros importados de SigMF. Confirma que contiene LRPT y pulsa Iniciar para procesar.";
@@ -1253,6 +1310,7 @@
 "Probar ajustes con referencia propia" = "Probar ajustes con referencia propia";
 "Procedencia de los datos de llamada" = "Procedencia de los datos de llamada";
 "Procesamiento local de una grabación compleja. La salida de audio de SDR++ y APT no sustituyen I/Q para LRPT." = "Procesamiento local de una grabación compleja. La salida de audio de SDR++ y APT no sustituyen I/Q para LRPT.";
+"Procesando archivo; recepción offline." = "Procesando archivo; recepción offline.";
 "Procesando el canal seleccionado" = "Procesando el canal seleccionado";
 "Procesar I/Q offline" = "Procesar I/Q offline";
 "Pronóstico NOAA SWPC de tres días; se actualiza cada seis horas." = "Pronóstico NOAA SWPC de tres días; se actualiza cada seis horas.";
@@ -1297,6 +1355,10 @@
 "Radio · radiación · tormenta geomagnética" = "Radio · radiación · tormenta geomagnética";
 "RadioWorkbench" = "RadioWorkbench";
 "Radiodifusión" = "Radiodifusión";
+"Radiosonda DFM" = "Radiosonda DFM";
+"Radiosonda M10" = "Radiosonda M10";
+"Radiosonda M20" = "Radiosonda M20";
+"Radiosonda RS41" = "Radiosonda RS41";
 "Rango de transpondedor: el Doppler usa el centro %.6f MHz como referencia. Elige la señal concreta dentro del rango en tu SDR." = "Rango de transpondedor: el Doppler usa el centro %.6f MHz como referencia. Elige la señal concreta dentro del rango en tu SDR.";
 "Raster" = "Raster";
 "Raster visual, sin OCR ni cabecera. Ajusta inicio y reloj si el texto se inclina. X5 necesita ≈1750 Hz y X9 ≈3150 Hz ocupados: amplía RF y usa centro ≥2000 Hz para X9. No incluye FSK-Hell ni Hell 80." = "Raster visual, sin OCR ni cabecera. Ajusta inicio y reloj si el texto se inclina. X5 necesita ≈1750 Hz y X9 ≈3150 Hz ocupados: amplía RF y usa centro ≥2000 Hz para X9. No incluye FSK-Hell ni Hell 80.";
@@ -1343,6 +1405,7 @@
 "Registrar resultado de esta escucha en biblioteca…" = "Registrar resultado de esta escucha en biblioteca…";
 "Registro de procesamiento" = "Registro de procesamiento";
 "Registro del decodificador" = "Registro del decodificador";
+"Registro del motor" = "Registro del motor";
 "Registro original" = "Registro original";
 "Registros externos retenidos: %lld" = "Registros externos retenidos: %lld";
 "Región" = "Región";
@@ -1352,11 +1415,14 @@
 "Reloj (ppm)" = "Reloj (ppm)";
 "Repetidoras de Chile" = "Repetidoras de Chile";
 "Reporte de Internet; no confirma recepción RF local." = "Reporte de Internet; no confirma recepción RF local.";
+"Reporte rtl_433; integridad específica del protocolo indicada en el JSON." = "Reporte rtl_433; integridad específica del protocolo indicada en el JSON.";
 "Reportes AMSAT" = "Reportes AMSAT";
 "Reproduce a volumen moderado, especialmente las señales de discriminador. Nada suena hasta pulsar Escuchar." = "Reproduce a volumen moderado, especialmente las señales de discriminador. Nada suena hasta pulsar Escuchar.";
 "Reproducir WAV" = "Reproducir WAV";
+"Requiere gdalwarp y gdal_translate instalados." = "Requiere gdalwarp y gdal_translate instalados.";
 "Residencial" = "Residencial";
 "Respecto a 100 W: %+.1f dB de potencia TX. Duplicar potencia aporta aproximadamente 3 dB; no duplica la distancia." = "Respecto a 100 W: %+.1f dB de potencia TX. Duplicar potencia aporta aproximadamente 3 dB; no duplica la distancia.";
+"Respuesta XML-RPC inválida o demasiado grande." = "Respuesta XML-RPC inválida o demasiado grande.";
 "Restaurar" = "Restaurar";
 "Restaurar ajustes de la sesión" = "Restaurar ajustes de la sesión";
 "Restaurar escucha" = "Restaurar escucha";
@@ -1424,6 +1490,7 @@
 "Se consultan observaciones de estaciones ionosonda; la ubicación no se envía." = "Se consultan observaciones de estaciones ionosonda; la ubicación no se envía.";
 "Se creará una carpeta nueva con las muestras y sus metadatos SigMF." = "Se creará una carpeta nueva con las muestras y sus metadatos SigMF.";
 "Se guarda una copia local del archivo, hasta 1 GB. La fecha de importación se registra aparte: si no conoces cuándo se grabó, la captura queda sin fecha. Las entradas en vivo deben guardarse primero como archivo de audio." = "Se guarda una copia local del archivo, hasta 1 GB. La fecha de importación se registra aparte: si no conoces cuándo se grabó, la captura queda sin fecha. Las entradas en vivo deben guardarse primero como archivo de audio.";
+"Se importa la primera banda para el área seleccionada, hasta 16 teselas. La reproyección horizontal no convierte alturas elipsoidales ni unidades en pies." = "Se importa la primera banda para el área seleccionada, hasta 16 teselas. La reproyección horizontal no convierte alturas elipsoidales ni unidades en pies.";
 "Se perdieron %llu muestras; se reinició la sincronización." = "Se perdieron %llu muestras; se reinició la sincronización.";
 "Se recuperan modo, parámetros, entrada y canal. La captura, reproducción y las conexiones requieren una acción explícita." = "Se recuperan modo, parámetros, entrada y canal. La captura, reproducción y las conexiones requieren una acción explícita.";
 "Se requiere RAZIEL Events v1: un documento JSON con hasta 5.000 eventos y un máximo de 10 MB." = "Se requiere RAZIEL Events v1: un documento JSON con hasta 5.000 eventos y un máximo de 10 MB.";
@@ -1437,6 +1504,8 @@
 "Selecciona ZVEI/CCIR/EEA/EIA. Conserva la secuencia entera y deja squelch abierto. E/F pueden ser códigos especiales; se muestran tal como se recibieron." = "Selecciona ZVEI/CCIR/EEA/EIA. Conserva la secuencia entera y deja squelch abierto. E/F pueden ser códigos especiales; se muestran tal como se recibieron.";
 "Selecciona el mismo ancho y entrelazado del emisor. Audio (Hz) indica el centro. La adquisición y el entrelazado pueden tardar más de 20 s en 500 Hz/largo; las emisiones cortas pueden perder el inicio. Recepción experimental, sin CRC de mensaje." = "Selecciona el mismo ancho y entrelazado del emisor. Audio (Hz) indica el centro. La adquisición y el entrelazado pueden tardar más de 20 s en 500 Hz/largo; las emisiones cortas pueden perder el inicio. Recepción experimental, sin CRC de mensaje.";
 "Selecciona el protocolo. SDR++: de-emphasis, squelch y filtros de voz desactivados. NXDN48 puede necesitar RF 6,25 kHz. Un único canal sintonizado; sin seguimiento de trunking ni control del SDR." = "Selecciona el protocolo. SDR++: de-emphasis, squelch y filtros de voz desactivados. NXDN48 puede necesitar RF 6,25 kHz. Un único canal sintonizado; sin seguimiento de trunking ni control del SDR.";
+"Selecciona los mismos tonos y ancho del emisor. Conserva el inicio y espera la integración FEC. El texto no dispone de CRC de mensaje." = "Selecciona los mismos tonos y ancho del emisor. Conserva el inicio y espera la integración FEC. El texto no dispone de CRC de mensaje.";
+"Selecciona un motor y una grabación." = "Selecciona un motor y una grabación.";
 "Selecciona un perfil" = "Selecciona un perfil";
 "Selecciona una bajada publicada para obtener Doppler a su frecuencia; no hay una frecuencia de ejemplo aplicada." = "Selecciona una bajada publicada para obtener Doppler a su frecuencia; no hay una frecuencia de ejemplo aplicada.";
 "Selecciona una grabación I/Q y declara sus parámetros." = "Selecciona una grabación I/Q y declara sus parámetros.";
@@ -1445,6 +1514,7 @@
 "Selecciona una repetidora" = "Selecciona una repetidora";
 "Selecciona una ubicación guardada y un satélite para calcular sus pases." = "Selecciona una ubicación guardada y un satélite para calcular sus pases.";
 "Seleccionado: %@. Haz clic en el mapa para ubicarlo." = "Seleccionado: %@. Haz clic en el mapa para ubicarlo.";
+"Sensores · rtl_433" = "Sensores · rtl_433";
 "Serie" = "Serie";
 "Servidor" = "Servidor";
 "Sesión de voz de 30 minutos completada. Inicia otra sesión para continuar." = "Sesión de voz de 30 minutos completada. Inicia otra sesión para continuar.";
@@ -1466,6 +1536,7 @@
 "Sin análisis" = "Sin análisis";
 "Sin apertura reportada" = "Sin apertura reportada";
 "Sin aplicación" = "Sin aplicación";
+"Sin archivo" = "Sin archivo";
 "Sin audio adjunto" = "Sin audio adjunto";
 "Sin bajada publicada; compatibilidad desconocida" = "Sin bajada publicada; compatibilidad desconocida";
 "Sin coincidencia HFCC inequívoca: se conservan los datos EiBi y no se atribuye potencia TX." = "Sin coincidencia HFCC inequívoca: se conservan los datos EiBi y no se atribuye potencia TX.";
@@ -1545,6 +1616,7 @@
 "Tamaño de texto: %lld pt" = "Tamaño de texto: %lld pt";
 "Tasa" = "Tasa";
 "Tasa Hz" = "Tasa Hz";
+"Tasa I/Q (S/s)" = "Tasa I/Q (S/s)";
 "Tasa MSK" = "Tasa MSK";
 "Tasa efectiva: %@ Hz" = "Tasa efectiva: %@ Hz";
 "Tema" = "Tema";
@@ -1566,6 +1638,8 @@
 "Tormenta solar S1+: %@" = "Tormenta solar S1+: %@";
 "Tormenta solar S1+: %lld%%" = "Tormenta solar S1+: %lld%%";
 "Trabajo cancelado. Los archivos parciales se conservan en la carpeta del trabajo; no se presentan como productos completos." = "Trabajo cancelado. Los archivos parciales se conservan en la carpeta del trabajo; no se presentan como productos completos.";
+"Trabajo cancelado; los archivos parciales permanecen en la carpeta del trabajo." = "Trabajo cancelado; los archivos parciales permanecen en la carpeta del trabajo.";
+"Trabajo terminado. Revisa los mensajes y productos; código 0 no garantiza una recepción." = "Trabajo terminado. Revisa los mensajes y productos; código 0 no garantiza una recepción.";
 "Trama AX.25 UI con CRC verificado; hora de captura desconocida para archivos." = "Trama AX.25 UI con CRC verificado; hora de captura desconocida para archivos.";
 "Transmisor / baliza" = "Transmisor / baliza";
 "Transmisor · opcional" = "Transmisor · opcional";
@@ -1577,6 +1651,8 @@
 "Tu ubicación" = "Tu ubicación";
 "Tu ubicación:" = "Tu ubicación:";
 "Tu ubicación: latitud y longitud válidas." = "Tu ubicación: latitud y longitud válidas.";
+"URL KiwiSDR HTTP/HTTPS" = "URL KiwiSDR HTTP/HTTPS";
+"URL KiwiSDR HTTPS/WSS" = "URL KiwiSDR HTTPS/WSS";
 "USB en todas las bandas. Desactiva squelch y procesado de voz; reloj UTC sincronizado. FT8 15 s, FT4 7,5 s. En WAV indica el inicio de la primera ventana." = "USB en todas las bandas. Desactiva squelch y procesado de voz; reloj UTC sincronizado. FT8 15 s, FT4 7,5 s. En WAV indica el inicio de la primera ventana.";
 "USB o CW; filtro estrecho solo si conserva el tono seleccionado." = "USB o CW; filtro estrecho solo si conserva el tono seleccionado.";
 "USB; conserva todo el bloque multicarrier, sin squelch ni procesado de voz. A centro 1500 Hz: 1250–1750 / 1000–2000 / 500–2500 Hz según ancho. Espera la adquisición y el entrelazado antes del texto; no estima SNR ni incorpora CRC de mensaje." = "USB; conserva todo el bloque multicarrier, sin squelch ni procesado de voz. A centro 1500 Hz: 1250–1750 / 1000–2000 / 500–2500 Hz según ancho. Espera la adquisición y el entrelazado antes del texto; no estima SNR ni incorpora CRC de mensaje.";
@@ -1591,6 +1667,10 @@
 "Un canal RF · entrada de discriminador · DSD-neo" = "Un canal RF · entrada de discriminador · DSD-neo";
 "Un tono que se interrumpe. El punto dura 60 ms a 20 WPM; la raya dura tres puntos. Los espacios también codifican información." = "Un tono que se interrumpe. El punto dura 60 ms a 20 WPM; la raya dura tres puntos. Los espacios también codifican información.";
 "Usa 127.0.0.1 o ::1, un puerto válido, 4–384 kHz y 1–32 canales. El formato debe coincidir con el emisor." = "Usa 127.0.0.1 o ::1, un puerto válido, 4–384 kHz y 1–32 canales. El formato debe coincidir con el emisor.";
+"Usa XML-RPC local de fldigi: http://127.0.0.1:7362/RPC2." = "Usa XML-RPC local de fldigi: http://127.0.0.1:7362/RPC2.";
+"Usa la dirección del servicio KiwiSDR con TLS, sin ruta. HTTP/WS solo se admite en localhost. Contraseña solo en memoria; no se guarda en perfiles. Pulsa Escuchar para conectar y Detener para liberar el canal remoto." = "Usa la dirección del servicio KiwiSDR con TLS, sin ruta. HTTP/WS solo se admite en localhost. Contraseña solo en memoria; no se guarda en perfiles. Pulsa Escuchar para conectar y Detener para liberar el canal remoto.";
+"Usa la dirección del servicio KiwiSDR, sin ruta. Los receptores públicos admiten HTTP; para enviar una contraseña remota se exige HTTPS. Contraseña solo en memoria; no se guarda en perfiles. Pulsa Escuchar para conectar y Detener para liberar el canal remoto." = "Usa la dirección del servicio KiwiSDR, sin ruta. Los receptores públicos admiten HTTP; para enviar una contraseña remota se exige HTTPS. Contraseña solo en memoria; no se guarda en perfiles. Pulsa Escuchar para conectar y Detener para liberar el canal remoto.";
+"Usar DEM local HGT…" = "Usar DEM local HGT…";
 "Usar R12 ITU" = "Usar R12 ITU";
 "Usar como destino ITM" = "Usar como destino ITM";
 "Usar esta potencia como supuesto" = "Usar esta potencia como supuesto";
@@ -1615,6 +1695,7 @@
 "Variante" = "Variante";
 "Variante Hell" = "Variante Hell";
 "Variante MT63" = "Variante MT63";
+"Variante Olivia" = "Variante Olivia";
 "Variante de canal 12,5 kHz; selecciona NXDN 4800 para emisiones de 6,25 kHz." = "Variante de canal 12,5 kHz; selecciona NXDN 4800 para emisiones de 6,25 kHz.";
 "Variante de canal 6,25 kHz; no confundir con NXDN 9600. Afina la frecuencia RF si la señal queda descentrada." = "Variante de canal 6,25 kHz; no confundir con NXDN 9600. Afina la frecuencia RF si la señal queda descentrada.";
 "Variante por identificar · sin motor verificado" = "Variante por identificar · sin motor verificado";
@@ -1628,7 +1709,9 @@
 "Ver audio adjunto: %@" = "Ver audio adjunto: %@";
 "Ver candidato en GitHub" = "Ver candidato en GitHub";
 "Ver espectro y waterfall" = "Ver espectro y waterfall";
+"Ver mapa" = "Ver mapa";
 "Ver pase y bajada" = "Ver pase y bajada";
+"Ver productos" = "Ver productos";
 "Ver productos en Finder" = "Ver productos en Finder";
 "Verde: escuchada · gris: no escuchada · naranja: dudosa. Hasta 500 trayectos visibles." = "Verde: escuchada · gris: no escuchada · naranja: dudosa. Hasta 500 trayectos visibles.";
 "Versión registrada" = "Versión registrada";
@@ -1638,10 +1721,17 @@
 "Vista del mapa" = "Vista del mapa";
 "Volver a decodificar" = "Volver a decodificar";
 "Volver a procesar este archivo" = "Volver a procesar este archivo";
+"Volver al DEM en línea" = "Volver al DEM en línea";
 "Voz digital" = "Voz digital";
 "Voz digital / DSD" = "Voz digital / DSD";
 "Vuelo" = "Vuelo";
+"WAV con IF real de DRM HF alrededor de 12 kHz, mono 48 kHz; RF 12–20 kHz. No audio AM demodulado. Motor Dream de una pasada, AAC/SBR. xHE-AAC y DRM+ no incluidos." = "WAV con IF real de DRM HF alrededor de 12 kHz, mono 48 kHz; RF 12–20 kHz. No audio AM demodulado. Motor Dream de una pasada, AAC/SBR. xHE-AAC y DRM+ no incluidos.";
+"WAV de audio USB/LSB, 300 baud, shift 200 Hz (Bell 103: 1600/1800 Hz). RF inicial 2,4 kHz; canal seleccionado." = "WAV de audio USB/LSB, 300 baud, shift 200 Hz (Bell 103: 1600/1800 Hz). RF inicial 2,4 kHz; canal seleccionado.";
+"WAV de audio USB/LSB, 300–2700 Hz, RF inicial 3 kHz. Modo idéntico al emisor. El motor recibe PCM mono Int16 a 8 kHz y entrega voz WAV. Sin RADE/2020." = "WAV de audio USB/LSB, 300–2700 Hz, RF inicial 3 kHz. Modo idéntico al emisor. El motor recibe PCM mono Int16 a 8 kHz y entrega voz WAV. Sin RADE/2020.";
+"WAV de discriminador FM plano, mono ≥44,1 kHz, G3RUH 9600. RF 20–25 kHz; una salida de voz filtrada pierde datos." = "WAV de discriminador FM plano, mono ≥44,1 kHz, G3RUH 9600. RF 20–25 kHz; una salida de voz filtrada pierde datos.";
 "WAV de laboratorio generado con el transmisor de referencia fldigi; fuentes y licencia incluidas en la app." = "WAV de laboratorio generado con el transmisor de referencia fldigi; fuentes y licencia incluidas en la app.";
+"WAV del discriminador FM, mono ≥48 kHz. RF inicial 15–25 kHz; sin de-emphasis, squelch ni filtros de voz." = "WAV del discriminador FM, mono ≥48 kHz. RF inicial 15–25 kHz; sin de-emphasis, squelch ni filtros de voz.";
+"WAV del discriminador FM, mono ≥48 kHz. RF inicial 25–40 kHz; conservar ráfagas y transiciones." = "WAV del discriminador FM, mono ≥48 kHz. RF inicial 25–40 kHz; conservar ráfagas y transiciones.";
 "WPM" = "WPM";
 "Waterfall de audio · tiempo hacia abajo" = "Waterfall de audio · tiempo hacia abajo";
 "Waterfall y consumo" = "Waterfall y consumo";
@@ -1655,6 +1745,7 @@
 "adaptador externo; procedencia declarada" = "adaptador externo; procedencia declarada";
 "altura RX cerca de los límites del modelo" = "altura RX cerca de los límites del modelo";
 "altura TX cerca de los límites del modelo" = "altura TX cerca de los límites del modelo";
+"archivo I/Q" = "archivo I/Q";
 "archivo de audio" = "archivo de audio";
 "audio de red" = "audio de red";
 "bloques" = "bloques";
@@ -1698,6 +1789,7 @@
 "Última captura: %lld Hz · %lld canal(es). El motor recibe PCM mono remuestreado a 48 kHz." = "Última captura: %lld Hz · %lld canal(es). El motor recibe PCM mono remuestreado a 48 kHz.";
 "Última lectura" = "Última lectura";
 "Último bloque analizado: %lld muestras · %@ Hz · %@" = "Último bloque analizado: %lld muestras · %@ Hz · %@";
+"Últimos 500 eventos del trabajo; posiciones solo cuando las contiene el mensaje. Los archivos no prueban recepción RF actual ni alcance de la antena local." = "Últimos 500 eventos del trabajo; posiciones solo cuando las contiene el mensaje. Los archivos no prueban recepción RF actual ni alcance de la antena local.";
 "Últimos cambios · %@" = "Últimos cambios · %@";
 "Últimos datos de la sesión" = "Últimos datos de la sesión";
 "ángulo del horizonte RX elevado: aproximación angular limitada" = "ángulo del horizonte RX elevado: aproximación angular limitada";

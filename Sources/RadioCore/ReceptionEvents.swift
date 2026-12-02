@@ -1,7 +1,7 @@
 import Foundation
 
 public enum ReceptionEventSource: String, Codable, Sendable {
-    case audioFile, audioLive, networkAudio, internet, imported
+    case iqFile, audioFile, audioLive, networkAudio, internet, imported
 }
 
 public struct ReceptionEvent: Codable, Identifiable, Sendable {
@@ -79,7 +79,7 @@ public struct ReceptionEventDocument: Codable, Sendable {
 /// spurious line across the entire map at the antimeridian.
 public enum ReceptionTrace {
     public static func segments(_ events: [ReceptionEvent]) -> [[ReceptionEvent]] {
-        let grouped = Dictionary(grouping: events.filter { $0.location != nil && (($0.sourceKind != .audioFile && $0.sourceKind != .imported) || $0.observedAt != nil) }, by: \.trackID)
+        let grouped = Dictionary(grouping: events.filter { $0.location != nil && (($0.sourceKind != .audioFile && $0.sourceKind != .iqFile && $0.sourceKind != .imported) || $0.observedAt != nil) }, by: \.trackID)
         var result: [[ReceptionEvent]] = []
         for points in grouped.values {
             var segment: [ReceptionEvent] = []

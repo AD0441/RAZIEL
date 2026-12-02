@@ -53,10 +53,30 @@ strip_build_rpaths() {
 strip_build_rpaths "$APP_BINARY"
 SPARKLE_PUBLIC_KEY="$(cat "$ROOT_DIR/docs/updates/public-key.txt")"
 if [[ ${#SPARKLE_PUBLIC_KEY} != 44 ]]; then echo 'Invalid Sparkle public key' >&2; exit 2; fi
-for engine in mt63 ale dsc; do
+bash "$ROOT_DIR/script/build_file_engines.sh" "$BUILD_PATH/file-engines" "$APP_MACOS"
+bash "$ROOT_DIR/script/build_drm.sh" "$BUILD_PATH/file-engines/drm" "$APP_MACOS/dream-raziel"
+for tool in AIS-catcher freedv_rx rtl_433 atest xng dream-raziel; do codesign --force --sign - "$APP_MACOS/$tool"; done
+COPYFILE_DISABLE=1 tar -czf "$APP_BUNDLE/Contents/Resources/File-Engine-Sources.tar.gz" -C "$ROOT_DIR" Vendor/Codec2 Vendor/AISCatcher Vendor/RTL433 Vendor/DireWolf Vendor/XNG Vendor/Dream Vendor/FAAD2 Vendor/FFTW script/build_file_engines.sh script/build_drm.sh script/collect_rust_licenses.py
+cp "$ROOT_DIR/Vendor/Dream/COPYING" "$APP_BUNDLE/Contents/Resources/Dream-LICENSE.txt"
+cp "$ROOT_DIR/Vendor/FAAD2/COPYING" "$APP_BUNDLE/Contents/Resources/FAAD2-LICENSE.txt"
+cp "$ROOT_DIR/Vendor/FFTW/COPYING" "$APP_BUNDLE/Contents/Resources/FFTW-LICENSE.txt"
+cp "$ROOT_DIR/Vendor/Codec2/COPYING" "$APP_BUNDLE/Contents/Resources/Codec2-LICENSE.txt"
+cp "$ROOT_DIR/Vendor/AISCatcher/LICENSE" "$APP_BUNDLE/Contents/Resources/AISCatcher-LICENSE.txt"
+cp "$ROOT_DIR/Vendor/RTL433/COPYING" "$APP_BUNDLE/Contents/Resources/RTL433-LICENSE.txt"
+cp "$ROOT_DIR/Vendor/DireWolf/LICENSE" "$APP_BUNDLE/Contents/Resources/DireWolf-LICENSE.txt"
+cp "$ROOT_DIR/Vendor/XNG/LICENSE-MIT" "$APP_BUNDLE/Contents/Resources/XNG-MIT.txt"
+cp "$ROOT_DIR/Vendor/XNG/LICENSE-APACHE" "$APP_BUNDLE/Contents/Resources/XNG-APACHE.txt"
+cp "$ROOT_DIR/Vendor/XNG/XNG-DEPENDENCY-LICENSES.txt" "$APP_BUNDLE/Contents/Resources/XNG-DEPENDENCY-LICENSES.txt"
+bash "$ROOT_DIR/script/build_radiosondes.sh" "$APP_MACOS"
+for sonde in rs41mod m10mod m10m20mod dfm09mod; do codesign --force --sign - "$APP_MACOS/$sonde"; done
+COPYFILE_DISABLE=1 tar -czf "$APP_BUNDLE/Contents/Resources/Radiosondes-Sources.tar.gz" -C "$ROOT_DIR" Vendor/Radiosondes script/build_radiosondes.sh
+cp "$ROOT_DIR/Vendor/Radiosondes/COPYING" "$APP_BUNDLE/Contents/Resources/Radiosondes-LICENSE.txt"
+for engine in olivia mt63 ale dsc; do
   bash "$ROOT_DIR/script/build_${engine}.sh" "$APP_MACOS/${engine}-helper"
   codesign --force --sign - "$APP_MACOS/${engine}-helper"
 done
+COPYFILE_DISABLE=1 tar -czf "$APP_BUNDLE/Contents/Resources/Olivia-Sources.tar.gz" -C "$ROOT_DIR" Vendor/Olivia script/olivia-helper.cpp script/build_olivia.sh
+cp "$ROOT_DIR/Vendor/Olivia/COPYING" "$APP_BUNDLE/Contents/Resources/Olivia-LICENSE.txt"
 COPYFILE_DISABLE=1 tar -czf "$APP_BUNDLE/Contents/Resources/MT63-Sources.tar.gz" -C "$ROOT_DIR" Vendor/MT63 script/mt63-helper.cpp script/build_mt63.sh
 COPYFILE_DISABLE=1 tar -czf "$APP_BUNDLE/Contents/Resources/ALE2G-Sources.tar.gz" -C "$ROOT_DIR" Vendor/ALE2G script/ale-helper.cpp script/build_ale.sh
 COPYFILE_DISABLE=1 tar -czf "$APP_BUNDLE/Contents/Resources/DSC-Sources.tar.gz" -C "$ROOT_DIR" Vendor/DSC script/dsc-helper.cpp script/build_dsc.sh script/dsc-build-prototype.sh script/dsc-validate-prototype.py
@@ -64,7 +84,7 @@ cp "$ROOT_DIR/Vendor/DSC/COPYING" "$APP_BUNDLE/Contents/Resources/DSC-LICENSE.tx
 cp "$ROOT_DIR"/Tests/RadioCoreTests/Fixtures/dsc_*_48000_synthetic.wav "$APP_BUNDLE/Contents/Resources/Examples/"
 cp "$ROOT_DIR/Vendor/MT63/COPYING" "$APP_BUNDLE/Contents/Resources/MT63-License.txt"
 cp "$ROOT_DIR/Vendor/ALE2G/COPYING" "$APP_BUNDLE/Contents/Resources/ALE2G-License.txt"
-for example in "$ROOT_DIR"/Tests/RadioCoreTests/Fixtures/mt63_*_8000_clean.wav "$ROOT_DIR"/Tests/RadioCoreTests/Fixtures/ale2g_8000_synthetic.wav; do
+for example in "$ROOT_DIR"/Tests/RadioCoreTests/Fixtures/olivia_8_500_8000_synthetic.wav "$ROOT_DIR"/Tests/RadioCoreTests/Fixtures/mt63_*_8000_clean.wav "$ROOT_DIR"/Tests/RadioCoreTests/Fixtures/ale2g_8000_synthetic.wav; do
   cp "$example" "$APP_BUNDLE/Contents/Resources/Examples/"
 done
 cp "$ROOT_DIR/docs/INTEGRATIONS-0.10.md" "$APP_BUNDLE/Contents/Resources/Modos-0.10.md"
@@ -74,6 +94,7 @@ cp "$ROOT_DIR/docs/RELEASE-0.14.0.md" "$APP_BUNDLE/Contents/Resources/Mejoras-0.
 cp "$ROOT_DIR/docs/RELEASE-0.15.0.md" "$APP_BUNDLE/Contents/Resources/Mejoras-0.15.md"
 cp "$ROOT_DIR/docs/RELEASE-0.16.0.md" "$APP_BUNDLE/Contents/Resources/Mejoras-0.16.md"
 cp "$ROOT_DIR/docs/RELEASE-0.17.0.md" "$APP_BUNDLE/Contents/Resources/Mejoras-0.17.md"
+cp "$ROOT_DIR/docs/INTEGRATIONS-0.18.md" "$APP_BUNDLE/Contents/Resources/Mejoras-0.18.md"
 cp "$ROOT_DIR/docs/DMR-0.12.md" "$APP_BUNDLE/Contents/Resources/DMR.md"
 cp "$ROOT_DIR/docs/FORMATO-EVENTOS.md" "$APP_BUNDLE/Contents/Resources/Formato-eventos.md"
 bash "$ROOT_DIR/script/build_acars.sh" "$APP_MACOS/acars-helper"
@@ -144,8 +165,8 @@ cat >"$APP_BUNDLE/Contents/Info.plist" <<PLIST
 <key>CFBundleDisplayName</key><string>RAZIEL</string>
 <key>CFBundleIconFile</key><string>RAZIEL.icns</string>
 <key>NSHumanReadableCopyright</key><string>Creado por Sebastián Pastén F.</string>
-<key>CFBundleShortVersionString</key><string>0.17.0</string>
-<key>CFBundleVersion</key><string>33</string>
+<key>CFBundleShortVersionString</key><string>0.18.0</string>
+<key>CFBundleVersion</key><string>34</string>
 <key>CFBundlePackageType</key><string>APPL</string>
 <key>LSMinimumSystemVersion</key><string>14.0</string>
 <key>SUFeedURL</key><string>https://raw.githubusercontent.com/AD0441/RAZIEL/updates/docs/updates/appcast.xml</string>
@@ -158,7 +179,7 @@ cat >"$APP_BUNDLE/Contents/Info.plist" <<PLIST
 <key>CFBundleLocalizations</key><array><string>es</string><string>en</string></array>
 <key>NSPrincipalClass</key><string>NSApplication</string>
 <key>NSMicrophoneUsageDescription</key><string>Decodificar audio del receptor seleccionado al pulsar Escuchar.</string>
-<key>NSAppTransportSecurity</key><dict><key>NSExceptionDomains</key><dict>
+<key>NSAppTransportSecurity</key><dict><key>NSAllowsLocalNetworking</key><true/><key>NSExceptionDomains</key><dict>
 <key>eibispace.de</key><dict><key>NSIncludesSubdomains</key><true/><key>NSExceptionAllowsInsecureHTTPLoads</key><true/></dict>
 </dict></dict>
 </dict></plist>

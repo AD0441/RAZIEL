@@ -1,0 +1,177 @@
+[workspace]
+members = ["crates/*"]
+# desktop/ is its own workspace (Tauri app): keeps webkit2gtk & co. out of
+# `cargo test --workspace` and the CLI's lockfile.
+exclude = ["legacy", "desktop"]
+resolver = "2"
+
+[workspace.package]
+version = "0.34.0"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/airframesio/xng"
+authors = ["Kevin Elliott", "xng contributors"]
+
+[workspace.dependencies]
+anyhow = "1"
+rumqttc = { version = "0.25", default-features = false }
+chrono = { version = "0.4", features = ["serde"] }
+crc = "3"
+crossbeam-channel = "0.8"
+num-complex = "0.4"
+rayon = "1"
+rustfft = "6"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "time", "io-util", "net", "signal", "sync", "fs", "process", "io-std"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+uuid = { version = "1", features = ["v4", "v5", "serde"] }
+
+xng-types = { path = "crates/xng-types" }
+xng-dsp = { path = "crates/xng-dsp" }
+xng-sdr = { path = "crates/xng-sdr" }
+xng-mode-acars = { path = "crates/xng-mode-acars" }
+xng-mode-ais = { path = "crates/xng-mode-ais" }
+xng-mode-adsb = { path = "crates/xng-mode-adsb" }
+xng-proto = { path = "crates/xng-proto" }
+xng-acars = { path = "crates/xng-acars" }
+xng-mode-vdl2 = { path = "crates/xng-mode-vdl2" }
+xng-mode-aero = { path = "crates/xng-mode-aero" }
+xng-mode-stdc = { path = "crates/xng-mode-stdc" }
+xng-mode-hfdl = { path = "crates/xng-mode-hfdl" }
+xng-mode-iridium = { path = "crates/xng-mode-iridium" }
+xng-mode-uat = { path = "crates/xng-mode-uat" }
+xng-mode-sarsat = { path = "crates/xng-mode-sarsat" }
+xng-mode-dsc = { path = "crates/xng-mode-dsc" }
+xng-mode-navtex = { path = "crates/xng-mode-navtex" }
+xng-mode-sonde = { path = "crates/xng-mode-sonde" }
+xng-mode-adsl = { path = "crates/xng-mode-adsl" }
+xng-mode-atcs = { path = "crates/xng-mode-atcs" }
+xng-mode-aprs = { path = "crates/xng-mode-aprs" }
+xng-mode-pocsag = { path = "crates/xng-mode-pocsag" }
+xng-mode-eot = { path = "crates/xng-mode-eot" }
+xng-mode-flex = { path = "crates/xng-mode-flex" }
+xng-mode-vdes = { path = "crates/xng-mode-vdes" }
+xng-mode-time = { path = "crates/xng-mode-time" }
+xng-mode-airband = { path = "crates/xng-mode-airband" }
+xng-mode-lora = { path = "crates/xng-mode-lora" }
+xng-mode-dme = { path = "crates/xng-mode-dme" }
+xng-mode-navaid = { path = "crates/xng-mode-navaid" }
+prost = "0.13"
+tonic = "0.12"
+quinn = "0.11"
+rustls = { version = "0.23", default-features = false, features = ["ring", "std"] }
+ratatui = "0.30"
+rcgen = "0.13"
+rustls-pemfile = "2"
+tokio-stream = "0.1"
+webpki-roots = "0.26"
+zeromq = { version = "0.6.0", default-features = false, features = ["tokio-runtime", "tcp-transport", "ipc-transport"] }
+
+# DSP loopback tests are too slow unoptimized.
+[profile.test]
+opt-level = 2
+
+[package]
+name = "xng"
+description = "Next-generation multi-mode SDR decoder for ACARS, VDL2, HFDL, satcom, AIS, and more"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+
+[features]
+default = ["soapy", "opus"]
+# Opus encoding (libopus, built from source when no system library is found)
+# for the Airframes ATC feeder, Icecast and Ogg/Opus airband recordings.
+opus = ["dep:opus"]
+# Local speech-to-text for airband transcripts (whisper.cpp, built from
+# source; needs cmake and libclang). Without it, transcripts can still come
+# from a Whisper HTTP server (--whisper-url).
+whisper = ["dep:whisper-rs", "whisper-rs/tracing_backend"]
+# GPU back ends for the local Whisper model.
+whisper-metal = ["whisper", "whisper-rs/metal"]
+whisper-cuda = ["whisper", "whisper-rs/cuda"]
+whisper-vulkan = ["whisper", "whisper-rs/vulkan"]
+# Local speech-to-text with sherpa-onnx (Moonshine, NVIDIA Parakeet,
+# SenseVoice on ONNX Runtime): a fraction of Whisper's CPU per transmission.
+# Links a prebuilt static sherpa-onnx library that the build downloads from
+# GitHub (or set SHERPA_ONNX_ARCHIVE_DIR / SHERPA_ONNX_LIB_DIR to build
+# offline). Linux x86_64/aarch64, macOS and Windows.
+sherpa = ["dep:sherpa-onnx", "dep:tar", "dep:bzip2", "dep:sha2"]
+soapy = ["xng-sdr/soapy"]
+# Native Airspy R2/Mini support (libairspy) — no SoapyAirspy module needed.
+airspy = ["xng-sdr/airspy"]
+# Native Airspy HF+ / Discovery support (libairspyhf).
+airspyhf = ["xng-sdr/airspyhf"]
+
+[dependencies]
+anyhow.workspace = true
+rayon.workspace = true
+rumqttc.workspace = true
+toml = "0.8"
+sgp4 = "2"
+ureq = { version = "2", features = ["brotli"] }  # gzip is on by default
+flate2 = "1"
+chrono.workspace = true
+clap = { version = "4", features = ["derive"] }
+num-complex.workspace = true
+rustfft.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+uuid.workspace = true
+xng-types.workspace = true
+xng-dsp.workspace = true
+xng-sdr.workspace = true
+xng-mode-acars.workspace = true
+xng-mode-ais.workspace = true
+xng-mode-adsb.workspace = true
+xng-proto.workspace = true
+xng-acars.workspace = true
+xng-mode-vdl2.workspace = true
+xng-mode-aero.workspace = true
+xng-mode-stdc.workspace = true
+xng-mode-hfdl.workspace = true
+xng-mode-iridium.workspace = true
+xng-mode-uat.workspace = true
+xng-mode-sarsat.workspace = true
+xng-mode-dsc.workspace = true
+xng-mode-navtex.workspace = true
+xng-mode-sonde.workspace = true
+xng-mode-adsl.workspace = true
+xng-mode-atcs.workspace = true
+xng-mode-aprs.workspace = true
+xng-mode-pocsag.workspace = true
+xng-mode-eot.workspace = true
+xng-mode-flex.workspace = true
+xng-mode-vdes.workspace = true
+xng-mode-time.workspace = true
+xng-mode-lora.workspace = true
+xng-mode-dme.workspace = true
+xng-mode-navaid.workspace = true
+xng-mode-airband.workspace = true
+prost.workspace = true
+tonic.workspace = true
+quinn.workspace = true
+rustls.workspace = true
+ratatui.workspace = true
+rcgen.workspace = true
+rustls-pemfile.workspace = true
+tokio-stream.workspace = true
+webpki-roots.workspace = true
+zeromq.workspace = true
+opus = { version = "0.3", optional = true }
+whisper-rs = { version = "0.16", optional = true }
+sherpa-onnx = { version = "2.0.2", optional = true }
+tar = { version = "0.4", optional = true, default-features = false }
+bzip2 = { version = "0.6", optional = true }
+sha2 = { version = "0.10", optional = true }
+base64 = "0.22"
+bytes = "1"
+tokio-rustls = { version = "0.26", default-features = false, features = ["ring", "tls12"] }

@@ -1,0 +1,44 @@
+[
+  {
+    "package": "alloc-stdlib",
+    "version": "0.2.4",
+    "file": "alloc-stdlib-0.2.4-LICENSE.txt",
+    "url": "https://raw.githubusercontent.com/dropbox/rust-alloc-no-stdlib/ae42d22078b98549e987d2f03d12df7b984fde47/LICENSE",
+    "sha256": "c0c56f26d9c051cac4d200c34c84e7ae9aaa853e01a982a1df08b09931e518ae"
+  },
+  {
+    "package": "rumqttc",
+    "version": "0.25.1",
+    "file": "rumqttc-0.25.1-LICENSE.txt",
+    "url": "https://raw.githubusercontent.com/bytebeamio/rumqtt/f1e9e8d558783f942993046679cdf3c8c3a3d36b/LICENSE",
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+  },
+  {
+    "package": "vtparse",
+    "version": "0.6.2",
+    "file": "vtparse-0.6.2-LICENSE.md.txt",
+    "url": "https://raw.githubusercontent.com/wezterm/wezterm/edeae72b5fc55c7fa4aa1d08bbefd08c5493f757/LICENSE.md",
+    "sha256": "37db33bbbd7348969eda397b89a16f252d56c1ca7481b6ccaf56ccdcbab5dcca"
+  },
+  {
+    "package": "wezterm-input-types",
+    "version": "0.1.0",
+    "file": "wezterm-input-types-0.1.0-LICENSE.md.txt",
+    "url": "https://raw.githubusercontent.com/wezterm/wezterm/d5ca5509b95edc31291ba29bd1fcbf3f0b12c92d/LICENSE.md",
+    "sha256": "37db33bbbd7348969eda397b89a16f252d56c1ca7481b6ccaf56ccdcbab5dcca"
+  },
+  {
+    "package": "yasna",
+    "version": "0.5.2",
+    "file": "yasna-0.5.2-LICENSE-APACHE.txt",
+    "url": "https://raw.githubusercontent.com/qnighy/yasna.rs/b7e65f9a4c317494cce2d18ea02b3d6eaaea7985/LICENSE-APACHE",
+    "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+  },
+  {
+    "package": "yasna",
+    "version": "0.5.2",
+    "file": "yasna-0.5.2-LICENSE-MIT.txt",
+    "url": "https://raw.githubusercontent.com/qnighy/yasna.rs/b7e65f9a4c317494cce2d18ea02b3d6eaaea7985/LICENSE-MIT",
+    "sha256": "2a7df90e60fd5512b8bca35d3ce90e068f21c52d962855053fd1d9e2e7ca0f16"
+  }
+]

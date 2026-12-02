@@ -5,17 +5,21 @@ import RadioCore
 import UniformTypeIdentifiers
 
 enum ReceiverInputSource: String, CaseIterable, Identifiable {
-    case device = "Dispositivo de audio", tcp = "Audio TCP local"
+    case device = "Dispositivo de audio", tcp = "Audio TCP local", kiwi = "KiwiSDR remoto"
     var id: String { rawValue }
 }
 @MainActor @Observable
 final class ReceiverStore {
+    let decoderTools = DecoderToolsStore()
     let rigctl = RigctlStore()
     let signalWorkshop = SignalWorkshopStore()
     let satDumpOffline = SatDumpOfflineStore()
     let receptionLibrary = ReceptionLibraryStore()
     let receptionEvents = ReceptionEventStore()
     var inputSource: ReceiverInputSource = .device
+    var kiwiConfiguration = KiwiConfiguration()
+    @ObservationIgnored let kiwiInput = KiwiAudioInput()
+    @ObservationIgnored private var kiwiToken = UUID()
     var networkPCM = NetworkPCMConfiguration()
     var networkNotice = ""
     @ObservationIgnored let tcpInput = TCPAudioInput()
@@ -61,6 +65,7 @@ final class ReceiverStore {
     var captureSampleRate = 0.0
     var samplesReceived: UInt64 = 0
     var availableChannelCount: Int {
+        if inputSource == .kiwi { return 1 }
         if inputSource == .tcp { return max(1, min(32, networkPCM.channels)) }
         let deviceID = selectedDeviceID == 0 ? AudioInputDevices.defaultID() : selectedDeviceID
         return max(1, sourceChannelCount > 0 ? sourceChannelCount : devices.first(where: { $0.id == deviceID })?.channels ?? 1)
@@ -175,6 +180,15 @@ final class ReceiverStore {
         if value == .mt63 { applyMT63Variant() }
         receivedImage = nil; imageCaption = ""
     }
+    func applyOliviaVariant() {
+        guard mode == .olivia else { return }
+        let profile = mode.receptionProfile(settings: settings)
+        settings.frequency = profile.center; rfModulation = .usb; rfBandwidth = profile.rfBandwidth
+    }
+    func updateOliviaBandwidth() {
+        guard mode == .olivia else { return }
+        rfBandwidth = mode.receptionProfile(settings: settings).rfBandwidth
+    }
     func applyDSCVariant() {
         if settings.dscVariant == .vhf { settings.frequency = 1700; rfModulation = .fm; rfBandwidth = 16000 }
         else { settings.frequency = 1700; rfModulation = .usb; rfBandwidth = 2400 }
@@ -214,6 +228,7 @@ final class ReceiverStore {
             error = ExternalAudioEngine.dsdSupported ? "Descarga DSD-neo antes de iniciar la entrada." : "El motor oficial DSD-neo requiere macOS 26."; return
         }
         if mode == .morse && settings.cwEngine != .manual && !CWEngine.isSupported { error = "CWKit requiere macOS 15. Selecciona Manual."; return }
+        if inputSource == .kiwi { startKiwi(); return }
         if inputSource == .tcp { startTCP(); return }
         voicePlayer?.stop()
         stop(); text = ""; error = nil; busy = true; live = true
@@ -239,6 +254,35 @@ final class ReceiverStore {
                 await worker.configureVisualization(maximumFPS: visualFPS)
                 try await worker.decodeLive(ring: stream.ring, sampleRate: stream.sampleRate, mode: mode, settings: settings, source: inputName, voiceOutput: voiceOutput, visualize: visualize) { [weak self] value in
                     await self?.apply(value, token: token)
+                }
+            } catch is CancellationError { }
+            catch { if session == token { self.error = error.localizedDescription; stop() } }
+        }
+    }
+    private func startKiwi() {
+        stop(); text = ""; error = nil; busy = true; live = true; lastURL = nil
+        acarsMessages = []; multimonRecords = []; dgpsReceptions = []; engineRecords = []; integrity = nil; clearVoice()
+        visualization.reset(); receivedImage = nil; imageCaption = ""; dropped = 0; samplesReceived = 0
+        let token = session, connectionToken = UUID(), configuration = kiwiConfiguration, mode = mode, settings = settings
+        kiwiToken = connectionToken
+        let host = URLComponents(string: configuration.endpoint)?.host ?? "KiwiSDR"
+        let name = "KiwiSDR · " + host + " · " + String(configuration.frequencyKHz) + " kHz"
+        source = name; detail = "Conectando al receptor remoto…"; networkNotice = ""
+        task = Task { [self] in
+            do {
+                let stream = try await kiwiInput.start(configuration: configuration, token: connectionToken) { [weak self] message in
+                    await MainActor.run { guard let self, self.session == token else { return }; self.networkNotice = message }
+                }
+                guard session == token, !Task.isCancelled else { await kiwiInput.stop(token: connectionToken); return }
+                try settings.validated(sampleRate: stream.sampleRate, mode: mode)
+                sourceChannelCount = 1; captureSampleRate = stream.sampleRate
+                let visualize = visualization.startLive()
+                await worker.configureVisualization(maximumFPS: visualFPS)
+                try await worker.decodeLive(ring: stream.ring, sampleRate: stream.sampleRate, mode: mode, settings: settings, source: name,
+                    voiceOutput: nil, visualize: visualize) { [weak self] value in await self?.apply(value, token: token) }
+                if session == token {
+                    await kiwiInput.stop(token: connectionToken); busy = false; live = false
+                    if !networkNotice.isEmpty { detail += " · " + networkNotice }
                 }
             } catch is CancellationError { }
             catch { if session == token { self.error = error.localizedDescription; stop() } }
@@ -342,6 +386,8 @@ final class ReceiverStore {
         session = UUID(); let token = session
         voiceOutputDropped = dmrVoiceMonitor?.snapshot.dropped ?? voiceOutputDropped
         dmrVoiceMonitor?.stop(); dmrVoiceMonitor = nil
+        let connectionToken = kiwiToken
+        Task { await kiwiInput.stop(token: connectionToken) }
         task?.cancel(); task = nil; input.stop(); tcpInput.stop(); busy = false; live = false
         if previous != nil && voiceURL != nil {
             voiceFinalizing = true
@@ -358,7 +404,7 @@ final class ReceiverStore {
         if text != newText { text = newText }
         if progress != value.progress { progress = value.progress }
         if source != value.source { source = value.source }
-        let kind: ReceptionEventSource = live ? (inputSource == .tcp ? .networkAudio : .audioLive) : .audioFile
+        let kind: ReceptionEventSource = live ? (inputSource == .kiwi ? .internet : inputSource == .tcp ? .networkAudio : .audioLive) : .audioFile
         for packet in value.packetReceptions {
             if let point = packet.position {
                 receptionEvents.ingest(ReceptionEvent(id: "packet|" + packet.id.uuidString, source: value.source, sourceKind: kind,
@@ -430,6 +476,7 @@ final class ReceiverStore {
         case .digitalVoice: "m17_packet_48000_synthetic"
         case .ft8: "ft8_12000_cq_clean"
         case .ft4: "ft4_12000_cq_clean"
+        case .olivia: "olivia_8_500_8000_synthetic"
         case .mt63: settings.mt63Variant.fixtureName
         case .ale: "ale2g_8000_synthetic"
         case .gmdss: settings.dscVariant == .vhf ? "dsc_vhf_48000_synthetic" : "dsc_mf_hf_48000_synthetic"
@@ -454,6 +501,7 @@ final class ReceiverStore {
         }
         let url = Bundle.main.url(forResource: name, withExtension: "wav", subdirectory: "Examples")
         guard let url else { error = "No se encontró la grabación de ejemplo en el paquete."; return }
+        if mode == .olivia { settings.oliviaVariant = .t8b500; settings.frequency = 1500 }
         if mode == .wefax { settings.imageStartSeconds = 0.5 }
         if mode == .gmdss { settings.frequency = 1700; settings.inverted = false; settings.dscDeemphasized = false }
         settings.audioChannel = .mix

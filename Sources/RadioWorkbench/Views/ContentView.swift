@@ -12,7 +12,7 @@ struct ContentView: View {
     private var selection: Binding<WorkbenchDestination> {
         Binding(get: { receiver.destination }, set: { destination in
             switch destination {
-            case .broadcasts, .propagation, .consultations, .library, .externalEvents, .satDump, .rigctl, .workshop: receiver.stop(); receiver.destination = destination
+            case .decoderTools, .broadcasts, .propagation, .consultations, .library, .externalEvents, .satDump, .rigctl, .workshop: receiver.stop(); receiver.destination = destination
             case .receptionMap: receiver.destination = destination
             case .decoder(let mode):
                 if receiver.busy && receiver.mode == mode { receiver.destination = destination }
@@ -31,6 +31,7 @@ struct ContentView: View {
                     Label("Mapa de recepciones", systemImage: "map").tag(WorkbenchDestination.receptionMap)
                     Label("LRPT · SatDump offline", systemImage: "antenna.radiowaves.left.and.right").tag(WorkbenchDestination.satDump)
                     Label("Sintonía optativa · Rigctl", systemImage: "dial.low").tag(WorkbenchDestination.rigctl)
+                    Label("Motores y grabaciones", systemImage: "cpu").tag(WorkbenchDestination.decoderTools)
                     Label("Eventos externos", systemImage: "tray.and.arrow.down").tag(WorkbenchDestination.externalEvents)
                     Label("Taller de señales", systemImage: "graduationcap").tag(WorkbenchDestination.workshop)
                 }
@@ -78,6 +79,7 @@ struct ContentView: View {
             }
             else if receiver.destination == .satDump { SatDumpOfflineView(store: receiver.satDumpOffline) }
             else if receiver.destination == .receptionMap { receptionMap }
+            else if receiver.destination == .decoderTools { DecoderToolsView(store: receiver.decoderTools, events: receiver.receptionEvents) { receiver.destination = .receptionMap } }
             else if receiver.destination == .externalEvents { ReceptionEventsView(store: receiver.receptionEvents, showMap: false) }
             else { decoderPanel }
         }

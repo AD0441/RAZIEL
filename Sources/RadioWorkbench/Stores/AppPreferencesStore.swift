@@ -52,7 +52,7 @@ import RadioCore
         return try? JSONDecoder().decode(WorkbenchDestination.self, from: data)
     }
     func recordSession(_ receiver: ReceiverStore) {
-        guard values.restoreSession, (try? receiver.settings.validated(sampleRate: 384000, mode: receiver.mode)) != nil, receiver.rfBandwidth.isFinite, (100...200000).contains(receiver.rfBandwidth), receiver.networkPCM.isValid else { return }
+        guard receiver.inputSource != .kiwi, values.restoreSession, (try? receiver.settings.validated(sampleRate: 384000, mode: receiver.mode)) != nil, receiver.rfBandwidth.isFinite, (100...200000).contains(receiver.rfBandwidth), receiver.networkPCM.isValid else { return }
         let snapshot = ReceiverSessionSnapshot(mode: receiver.mode, settings: receiver.settings, deviceUID: receiver.selectedDeviceID == 0 ? nil : receiver.selectedInput?.uid, source: receiver.inputSource == .tcp ? "tcp" : "device", modulation: receiver.rfModulation, bandwidth: receiver.rfBandwidth, network: receiver.networkPCM)
         sessionSave?.cancel()
         sessionSave = Task { [defaults] in
@@ -106,14 +106,16 @@ import RadioCore
     func exportDiagnostic(receiver: ReceiverStore) {
         let panel = NSSavePanel(); panel.allowedContentTypes = [.json]; panel.nameFieldStringValue = "RadioWorkbench-diagnostic.json"
         guard panel.runModal() == .OK, let url = panel.url else { return }
-        let report: [String: Any] = ["version": Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "development", "language": values.language, "mode": receiver.mode.rawValue, "sampleRate": receiver.captureSampleRate, "receivedSamples": receiver.samplesReceived, "droppedSamples": receiver.dropped, "voiceDroppedSamples": receiver.voiceOutputDropped, "input": receiver.inputSource == .tcp ? "local-tcp" : "audio-device", "engines": engineInventory, "note": "No audio, decoded messages, coordinates, file paths or callsigns included."]
+        let report: [String: Any] = ["version": Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "development", "language": values.language, "mode": receiver.mode.rawValue, "sampleRate": receiver.captureSampleRate, "receivedSamples": receiver.samplesReceived, "droppedSamples": receiver.dropped, "voiceDroppedSamples": receiver.voiceOutputDropped, "input": receiver.inputSource == .kiwi ? "internet-kiwi" : receiver.inputSource == .tcp ? "local-tcp" : "audio-device", "engines": engineInventory, "note": "No audio, decoded messages, coordinates, file paths or callsigns included."]
         do { try JSONSerialization.data(withJSONObject: report, options: [.prettyPrinted,.sortedKeys]).write(to: url, options: .atomic); status = "Diagnóstico guardado localmente." } catch { status = error.localizedDescription }
     }
     var engineInventory: [String: Bool] {
         var found: [String: Bool] = [:]
-        for engine in ["acars", "multimon", "ftx", "cw", "mt63", "ale", "dsc", "itm", "propagation"] {
+        for engine in ["acars", "multimon", "ftx", "cw", "mt63", "ale", "dsc", "itm", "propagation", "olivia"] {
             found[engine] = FileManager.default.isExecutableFile(atPath: Bundle.main.bundleURL.appendingPathComponent("Contents/MacOS/\(engine)-helper").path)
         }
+        for tool in DecoderTool.allCases { found[tool.executableName] = tool.installedURL() != nil }
+        found["GDAL"] = GDALTerrainImporter.executable != nil
         found["DSD-neo"] = ExternalAudioEngine.dsdInstalledURL != nil
         return found
     }

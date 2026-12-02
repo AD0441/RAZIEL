@@ -1,5 +1,7 @@
 # Decodificadores adicionales para RadioWorkbench
 
+> **Actualización 0.18:** Olivia, motores de archivos AIS/rtl_433/radiosondas/Packet/FreeDV/xng/DRM, HGT offline y enlaces KiwiSDR/fldigi ya tienen implementación experimental. Las tablas históricas no describen su validación actual. Consulta [uso, evidencia y límites ES/EN](INTEGRATIONS-0.18.md).
+
 > Actualización 0.14.0: FLEX ya recibe audio/WAV, junto con SITOR-A y DGPS. Las tablas siguientes son investigación histórica; el alcance vigente se describe en [RELEASE-0.14.0.md](RELEASE-0.14.0.md).
 **Actualización 0.9.0:** SatelliteKit, ft8_lib, CWKit y libacars están integrados; DSD-neo dispone de descarga oficial verificada y recepción PCM. Requisitos, validación y límites en [INTEGRATIONS-0.9.md](INTEGRATIONS-0.9.md). La investigación histórica de otros motores se conserva abajo.
 

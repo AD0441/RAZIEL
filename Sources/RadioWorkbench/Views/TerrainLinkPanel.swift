@@ -14,7 +14,7 @@ struct TerrainLinkPanel: View {
     var body: some View {
         GroupBox("VHF/UHF · enlace punto a punto con relieve") {
             VStack(alignment: .leading, spacing: 12) {
-                endpointFields.disabled(store.terrainBusy || store.terrainCoverageBusy)
+                endpointFields.disabled(store.terrainBusy || store.terrainCoverageBusy || store.terrainRasterImportBusy)
 
                 HStack(spacing: 12) {
                     Button { store.copyLocationToTerrainOrigin(defaultOrigin) } label: {
@@ -44,7 +44,7 @@ struct TerrainLinkPanel: View {
                         Text("Vertical").tag(true); Text("Horizontal").tag(false)
                     }.frame(width: 145)
                     Link("NTIA ITM / Longley–Rice", destination: URL(string: "https://github.com/NTIA/itm")!)
-                }.disabled(store.terrainBusy || store.terrainCoverageBusy)
+                }.disabled(store.terrainBusy || store.terrainCoverageBusy || store.terrainRasterImportBusy)
 
                 HStack(spacing: 12) {
                     Button {
@@ -52,7 +52,7 @@ struct TerrainLinkPanel: View {
                     } label: {
                         if store.terrainBusy { ProgressView().controlSize(.small) }
                         else { Label("Calcular relieve y enlace", systemImage: "mountain.2") }
-                    }.buttonStyle(.borderedProminent).disabled(store.terrainBusy || store.terrainCoverageBusy)
+                    }.buttonStyle(.borderedProminent).disabled(store.terrainBusy || store.terrainCoverageBusy || store.terrainRasterImportBusy)
                     Text(AppLocalization.text(store.terrainStatus)).font(.caption).foregroundStyle(.secondary).textSelection(.enabled)
                 }
 
@@ -75,6 +75,25 @@ struct TerrainLinkPanel: View {
                     }
                 }
                 Text(AppLocalization.text(store.terrainCoverageStatus)).font(.caption).foregroundStyle(.secondary).textSelection(.enabled)
+                HStack {
+                    Button("Usar DEM local HGT…") { store.chooseLocalTerrain() }
+                    if let directory = store.localTerrainDirectory {
+                        Text(directory.lastPathComponent).font(.caption)
+                        Button("Volver al DEM en línea") { store.useOnlineTerrain() }
+                    }
+                }.disabled(store.terrainBusy || store.terrainCoverageBusy || store.terrainRasterImportBusy)
+                DisclosureGroup("GeoTIFF local · GDAL") {
+                    VStack(alignment: .leading, spacing: 8) {
+                        Toggle("Confirmo que las alturas del GeoTIFF son metros AMSL", isOn: $store.terrainRasterMetresConfirmed)
+                        Text("Se importa la primera banda para el área seleccionada, hasta 16 teselas. La reproyección horizontal no convierte alturas elipsoidales ni unidades en pies.").font(.caption).foregroundStyle(.secondary)
+                        HStack {
+                            Button("Importar GeoTIFF…") { store.importTerrainRaster() }
+                                .disabled(!store.terrainGDALAvailable || !store.terrainRasterMetresConfirmed || store.terrainBusy || store.terrainCoverageBusy || store.terrainRasterImportBusy)
+                            if store.terrainRasterImportBusy { Button("Cancelar importación") { store.cancelTerrainRasterImport() } }
+                            if !store.terrainGDALAvailable { Text("Requiere gdalwarp y gdal_translate instalados.").font(.caption) }
+                        }
+                    }
+                }
                 Text("Cada celda evalúa su propio enlace ITM con el relieve completo; se conservan sombras y recuperaciones en cumbres. La malla cubre un área de análisis de 5–200 km, con paso visible y DEM de teselas Mapzen/SRTM. No se rellena hasta el punto más lejano.")
                     .font(.caption2).foregroundStyle(.secondary)
 

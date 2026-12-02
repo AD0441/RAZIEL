@@ -1,3 +1,4 @@
+import AppKit
 import Foundation
 import Observation
 import RadioCore
@@ -167,6 +168,46 @@ import RadioCore
     private let engine = HFPropagationEngine()
     private let terrainEngine = TerrainITMEngine()
     private let terrainDEMService = TerrainDEMService()
+    var terrainRasterMetresConfirmed = false
+    var terrainRasterImportBusy = false
+    var terrainGDALAvailable: Bool { GDALTerrainImporter.executable != nil }
+    @ObservationIgnored private var terrainRasterImport: Task<Void, Never>?
+    func importTerrainRaster() {
+        guard terrainRasterMetresConfirmed, !terrainBusy, !terrainCoverageBusy, !terrainRasterImportBusy,
+            let warp = GDALTerrainImporter.executable, let origin = terrainOrigin,
+            let radius = number(terrainCoverageMaximumKm) else { return }
+        let panel = NSOpenPanel(); panel.allowsMultipleSelection = false; panel.allowedContentTypes = [.tiff]
+        guard panel.runModal() == .OK, let url = panel.url else { return }
+        let directory = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
+            .appendingPathComponent("RadioWorkbench/LocalDEM/" + UUID().uuidString)
+        terrainRasterImportBusy = true
+        terrainRasterImport = Task { [self] in
+            defer { terrainRasterImportBusy = false; terrainRasterImport = nil }
+            do {
+                try await GDALTerrainImporter.run(input: url, origin: origin, radiusKm: radius,
+                    directory: directory, warp: warp) { [weak self] completed, total in
+                    await MainActor.run { self?.terrainStatus = "GDAL · \(completed)/\(total) teselas HGT" }
+                }
+                localTerrainDirectory = directory; terrainCoverageReport = nil; terrainProfile = nil; terrainResult = nil
+                terrainStatus = "GeoTIFF importado como DEM local. Calcula de nuevo el enlace o la malla."
+            } catch { terrainStatus = error.localizedDescription }
+        }
+    }
+    func cancelTerrainRasterImport() { terrainRasterImport?.cancel() }
+    var localTerrainDirectory: URL?
+    func chooseLocalTerrain() {
+        guard !terrainBusy, !terrainCoverageBusy, !terrainRasterImportBusy else { return }
+        let panel = NSOpenPanel(); panel.canChooseFiles = false; panel.canChooseDirectories = true
+        guard panel.runModal() == .OK, let url = panel.url else { return }
+        localTerrainDirectory = url; terrainCoverageReport = nil; terrainProfile = nil; terrainResult = nil
+        terrainStatus = "DEM local seleccionado. Las áreas sin HGT quedan sin datos; no se sustituyen por terreno plano."
+
+    }
+    func useOnlineTerrain() {
+        guard !terrainBusy, !terrainCoverageBusy, !terrainRasterImportBusy else { return }
+        localTerrainDirectory = nil; terrainCoverageReport = nil; terrainProfile = nil; terrainResult = nil
+
+    }
     private var terrainCoverageTask: Task<TerrainCoverageReport, Error>?
     private var terrainCoverageGeneration = UUID()
     private var terrainLinkGeneration = UUID()
@@ -439,7 +480,7 @@ import RadioCore
         generation = UUID(); calculationTask?.cancel(); calculationTask = nil; calculationBusy = false
     }
     func calculateTerrain() async {
-        guard !terrainBusy, !terrainCoverageBusy else { return }
+        guard !terrainBusy, !terrainCoverageBusy, !terrainRasterImportBusy else { return }
         guard let origin = terrainOrigin, let target = terrainTarget,
               let txHeight = number(txHeight), let rxHeight = number(rxHeight),
               let frequency = number(terrainFrequencyMHz), let watts = number(terrainWatts),
@@ -461,10 +502,11 @@ import RadioCore
             let source: String
             if let coverage = terrainCoverageReport, coverage.layout.origin == origin,
                let cached = try? coverage.mosaic.profile(from: origin, to: target) {
-                profile = cached; source = "Mapzen Terrain Tiles · DEM de la malla"
+                profile = cached; source = coverage.mosaic.sourceLabel + " · DEM de la malla"
             } else {
+                await terrainDEMService.useLocalDirectory(localTerrainDirectory)
                 profile = try await terrainDEMService.profile(from: origin, to: target)
-                source = "Mapzen Terrain Tiles · DEM del trayecto"
+                source = localTerrainDirectory.map { "SRTM HGT · " + $0.lastPathComponent } ?? "Mapzen Terrain Tiles · DEM del trayecto"
             }
             guard token == terrainLinkGeneration else { return }
             terrainProfile = profile; terrainProfileSource = source
@@ -482,7 +524,7 @@ import RadioCore
         }
     }
     func calculateTerrainCoverage() async {
-        guard !terrainBusy, !terrainCoverageBusy else { return }
+        guard !terrainBusy, !terrainCoverageBusy, !terrainRasterImportBusy else { return }
         guard let origin = terrainOrigin, let tx = number(txHeight), let rx = number(rxHeight),
               let frequency = number(terrainFrequencyMHz), let watts = number(terrainWatts),
               let txGain = number(terrainTxGain), let rxGain = number(terrainRxGain),
@@ -501,6 +543,7 @@ import RadioCore
         terrainCoverageOriginElevationMeters = nil
         terrainCoverageStatus = "Cargando teselas DEM para cada trayecto de la malla…"
         let service = terrainDEMService
+        await service.useLocalDirectory(localTerrainDirectory)
         let job = Task { [weak self] in
             let mosaic = try await service.load(keys: layout.suitableTileKeys) { [weak self] completed, total in
                 await MainActor.run {

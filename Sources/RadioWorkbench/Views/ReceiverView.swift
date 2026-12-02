@@ -153,7 +153,7 @@ struct DecoderControls: View {
                 Toggle("Invertir", isOn: $receiver.settings.inverted).toggleStyle(.checkbox).padding(.bottom, 5)
             }
             Spacer(minLength: 0)
-            if receiver.mode != .acars && !receiver.mode.isMultimon && ![.ft8, .ft4, .digitalVoice, .ale, .mt63, .gmdss].contains(receiver.mode) && !(receiver.mode == .morse && receiver.settings.cwEngine != .manual) { VStack(alignment: .leading, spacing: 6) {
+            if receiver.mode != .acars && !receiver.mode.isMultimon && ![.olivia, .ft8, .ft4, .digitalVoice, .ale, .mt63, .gmdss].contains(receiver.mode) && !(receiver.mode == .morse && receiver.settings.cwEngine != .manual) { VStack(alignment: .leading, spacing: 6) {
                 Text("Umbral \((receiver.settings.threshold * 100).formatted(.number.precision(.fractionLength(0...1)))) %").font(.caption).foregroundStyle(.secondary)
                 Slider(value: $receiver.settings.threshold, in: 0.001...0.5).frame(width: 150)
             } }

@@ -144,6 +144,7 @@ extension RadioWorker {
         if mode == .ft8 || mode == .ft4 { return "ft8_lib · LDPC + CRC · puntuación de sincronía; SNR no estimado" }
         if mode == .digitalVoice { return "DSD-neo · \(settings.digitalVoiceProtocol.rawValue)" + (settings.digitalVoiceProtocol == .dmr ? " · \(settings.dmrSlotSelection.title)" : "") + " · voz WAV disponible al detener · solo canal sintonizado" }
         if mode == .gmdss { return "DSC · \(settings.dscVariant.title) · tramas con ECC válido · interpretación parcial" }
+        if mode == .olivia { return "Olivia · \(settings.oliviaVariant.title) · PCM 8000 Hz · FEC, sin CRC de mensaje" }
         if mode == .mt63 { return "MT63 · \(settings.mt63Variant.title) · PCM 8000 Hz · " + (snapshot?.records.last?.locked == true ? "sincronizado" : "buscando sincronía") }
         if mode == .ale { return "ALE 2G · PCM 8000 Hz · sondeos / llamadas / AMD · sin ALE 3G" }
         if let latest = snapshot?.records.last { return String(format: "%@ · tono %.0f Hz · %.1f WPM · SNR %.1f dB", settings.cwEngine.rawValue, latest.toneHz ?? 0, latest.wpm ?? 0, latest.snrDB ?? 0) }

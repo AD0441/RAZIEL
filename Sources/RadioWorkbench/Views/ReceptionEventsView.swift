@@ -77,6 +77,7 @@ struct ReceptionEventsView: View {
     private func age(_ event: ReceptionEvent, at date: Date) -> TimeInterval { max(0, date.timeIntervalSince(event.observedAt ?? event.receivedAt)) }
     private func sourceName(_ source: ReceptionEventSource) -> String {
         switch source {
+        case .iqFile: "archivo I/Q"
         case .audioFile: "archivo de audio"
         case .audioLive: "entrada de audio en vivo"
         case .networkAudio: "audio de red"

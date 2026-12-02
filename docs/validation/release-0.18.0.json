@@ -1,0 +1,361 @@
+{
+  "product": "RAZIEL",
+  "version": "0.18.0",
+  "build": 34,
+  "date": "2026-12-02",
+  "status": "installed-verified-publication-pending",
+  "tests": {
+    "registered": 318,
+    "passed": 310,
+    "skipped": 8,
+    "skippedNames": [
+      "liveVisualizationBenchmark()",
+      "integratedDSDReceivesM17PacketThroughPCMAndRejectsSilence()",
+      "terrainRealSantiagoBenchmark()",
+      "dmrIndependentReferenceMatchesKnownCallAndSlotSynthesis(_:)",
+      "integratedDSDVoiceProducesPlayableWAV()",
+      "dmrLiveWorkerCancellationFinalizesVoiceWithoutAnInputEOF()",
+      "satelliteLiveDownloadFromOfficialProviders()",
+      "dmrLiveWorkerDrainsPCMAndPublishesKnownCallAtNetworkEOF()"
+    ],
+    "failures": 0,
+    "seconds": 12.383,
+    "hfCChecks": 21,
+    "independentAppRunnerCases": [
+      "RS41",
+      "VDL2",
+      "HFDL",
+      "DRM"
+    ],
+    "physicalRFTest": false
+  },
+  "package": {
+    "version": "0.18.0",
+    "build": "34",
+    "sha256": "4c63a23dee16b73966d2b364f2076e20117b9b4a8fb9f8c6f78e13b1cc907943",
+    "bytes": 239311780,
+    "machO": [
+      {
+        "path": "Contents/MacOS/dfm09mod",
+        "arch": "arm64",
+        "minimumOS": [
+          "14.0"
+        ]
+      },
+      {
+        "path": "Contents/MacOS/RAZIEL",
+        "arch": "arm64",
+        "minimumOS": [
+          "14.0"
+        ]
+      },
+      {
+        "path": "Contents/MacOS/mt63-helper",
+        "arch": "arm64",
+        "minimumOS": [
+          "14.0"
+        ]
+      },
+      {
+        "path": "Contents/MacOS/dsc-helper",
+        "arch": "arm64",
+        "minimumOS": [
+          "14.0"
+        ]
+      },
+      {
+        "path": "Contents/MacOS/freedv_rx",
+        "arch": "arm64",
+        "minimumOS": [
+          "14.0"
+        ]
+      },
+      {
+        "path": "Contents/MacOS/libp372.dylib",
+        "arch": "arm64",
+        "minimumOS": [
+          "14.0"
+        ]
+      },
+      {
+        "path": "Contents/MacOS/olivia-helper",
+        "arch": "arm64",
+        "minimumOS": [
+          "14.0"
+        ]
+      },
+      {
+        "path": "Contents/MacOS/rs41mod",
+        "arch": "arm64",
+        "minimumOS": [
+          "14.0"
+        ]
+      },
+      {
+        "path": "Contents/MacOS/m10mod",
+        "arch": "arm64",
+        "minimumOS": [
+          "14.0"
+        ]
+      },
+      {
+        "path": "Contents/MacOS/propagation-helper",
+        "arch": "arm64",
+        "minimumOS": [
+          "14.0"
+        ]
+      },
+      {
+        "path": "Contents/MacOS/multimon-helper",
+        "arch": "arm64",
+        "minimumOS": [
+          "14.0"
+        ]
+      },
+      {
+        "path": "Contents/MacOS/libitm.dylib",
+        "arch": "arm64",
+        "minimumOS": [
+          "14.0"
+        ]
+      },
+      {
+        "path": "Contents/MacOS/ale-helper",
+        "arch": "arm64",
+        "minimumOS": [
+          "14.0"
+        ]
+      },
+      {
+        "path": "Contents/MacOS/itm-helper",
+        "arch": "arm64",
+        "minimumOS": [
+          "14.0"
+        ]
+      },
+      {
+        "path": "Contents/MacOS/dream-raziel",
+        "arch": "arm64",
+        "minimumOS": [
+          "14.0"
+        ]
+      },
+      {
+        "path": "Contents/MacOS/AIS-catcher",
+        "arch": "arm64",
+        "minimumOS": [
+          "14.0"
+        ]
+      },
+      {
+        "path": "Contents/MacOS/atest",
+        "arch": "arm64",
+        "minimumOS": [
+          "14.0"
+        ]
+      },
+      {
+        "path": "Contents/MacOS/ftx-helper",
+        "arch": "arm64",
+        "minimumOS": [
+          "14.0"
+        ]
+      },
+      {
+        "path": "Contents/MacOS/libp533.dylib",
+        "arch": "arm64",
+        "minimumOS": [
+          "14.0"
+        ]
+      },
+      {
+        "path": "Contents/MacOS/acars-helper",
+        "arch": "arm64",
+        "minimumOS": [
+          "14.0"
+        ]
+      },
+      {
+        "path": "Contents/MacOS/rtl_433",
+        "arch": "arm64",
+        "minimumOS": [
+          "14.0"
+        ]
+      },
+      {
+        "path": "Contents/MacOS/cw-helper",
+        "arch": "arm64",
+        "minimumOS": [
+          "15.0"
+        ]
+      },
+      {
+        "path": "Contents/MacOS/xng",
+        "arch": "arm64",
+        "minimumOS": [
+          "14.0"
+        ]
+      },
+      {
+        "path": "Contents/MacOS/m10m20mod",
+        "arch": "arm64",
+        "minimumOS": [
+          "14.0"
+        ]
+      },
+      {
+        "path": "Contents/Frameworks/Sparkle.framework/Versions/B/Autoupdate",
+        "arch": "x86_64 arm64",
+        "minimumOS": [
+          "12.0"
+        ]
+      },
+      {
+        "path": "Contents/Frameworks/Sparkle.framework/Versions/B/Sparkle",
+        "arch": "x86_64 arm64",
+        "minimumOS": [
+          "12.0"
+        ]
+      },
+      {
+        "path": "Contents/Frameworks/Sparkle.framework/Versions/B/Updater.app/Contents/MacOS/Updater",
+        "arch": "x86_64 arm64",
+        "minimumOS": [
+          "12.0"
+        ]
+      },
+      {
+        "path": "Contents/Frameworks/Sparkle.framework/Versions/B/XPCServices/Downloader.xpc/Contents/MacOS/Downloader",
+        "arch": "x86_64 arm64",
+        "minimumOS": [
+          "12.0"
+        ]
+      },
+      {
+        "path": "Contents/Frameworks/Sparkle.framework/Versions/B/XPCServices/Installer.xpc/Contents/MacOS/Installer",
+        "arch": "x86_64 arm64",
+        "minimumOS": [
+          "12.0"
+        ]
+      }
+    ],
+    "examples": 79,
+    "signature": "ad-hoc; deep strict verified",
+    "zipIntegrity": true,
+    "resourcesMatchSource": true
+  },
+  "installation": {
+    "path": "/Applications/RAZIEL.app",
+    "version": "0.18.0",
+    "build": 34,
+    "filesIdenticalToExtractedPackage": true,
+    "signatureVerified": true,
+    "libraryFilesPreserved": 3417,
+    "preferencesUnchangedDuringCopy": true
+  },
+  "independentDRM": {
+    "exit": 0,
+    "rate": 48000,
+    "channels": 2,
+    "frames": 2841600,
+    "duration": 59.2,
+    "summary": [
+      "RAZIEL_DRM_RESULT FAC=1 SDC=1 steps=6344 codec=0 snr=17.4 label=Voice Of Nigeria"
+    ],
+    "sampleSHA256": "03d0b3b4fe1ee15326adf5e18a1f336cbb6ea0981574add932bec99b8ee8f0da"
+  },
+  "independentXNG": [
+    {
+      "mode": "hfdl",
+      "file": "hfdl_48k.cs16",
+      "sha256": "5169b04b0f858ca022017889c932b7f4a139c48a76129c96944059cd6ff63b00",
+      "exit": 0,
+      "records": 42,
+      "crcOK": 42,
+      "bodyKeys": [
+        "type",
+        "kind",
+        "details"
+      ]
+    },
+    {
+      "mode": "vdl2",
+      "file": "vdl2_opflasher_105k.cs16",
+      "sha256": "cb264918fc4571d0166212d5f06d5dbab23ae3185910955635fea668b2451b66",
+      "exit": 0,
+      "records": 10,
+      "crcOK": 10,
+      "bodyKeys": [
+        "type",
+        "mode",
+        "tail",
+        "label",
+        "block_id",
+        "ack",
+        "flight",
+        "msg_num",
+        "text",
+        "more_to_come",
+        "assstat"
+      ]
+    }
+  ],
+  "DFMnegativeAttempt": {
+    "source": "rs1729/RS/iq/dfmIQ.wav",
+    "sha256": "98aa8e59c8cdd6ef891f1f0db121a98148bf4b461e3d02efccf1b87b140a5e8d",
+    "duration": 20.0,
+    "processing": "atan2(q[n]*i[n-1]-i[n]*q[n-1], i[n]*i[n-1]+q[n]*q[n-1]); remove mean phase; PCM16 mono 100k",
+    "results": [
+      {
+        "inverted": false,
+        "exit": 0,
+        "jsonRecords": 0
+      },
+      {
+        "inverted": true,
+        "exit": 0,
+        "jsonRecords": 0
+      }
+    ]
+  },
+  "extractedEngineChecks": [
+    {
+      "mode": "ais",
+      "exit": 0,
+      "jsonRecords": 12
+    },
+    {
+      "mode": "sensors",
+      "exit": 0,
+      "jsonRecords": 3
+    },
+    {
+      "mode": "hfdl",
+      "exit": 0,
+      "jsonRecords": 42
+    }
+  ],
+  "visualReview": {
+    "status": "pending",
+    "reason": "Codex screen-control runtime could not start because its execution sandbox rejected a symlinked writable root."
+  },
+  "limits": [
+    "M10/M20/DFM need positive recordings",
+    "Olivia variants beyond 8/500 need independent corpus",
+    "Remote Kiwi, actual fldigi reception and GDAL conversion not tested",
+    "No direct SDR hardware drivers",
+    "Sparkle stays at 0.17.0; no Developer ID or notarization"
+  ],
+  "dependencyNotices": {
+    "resolvedCargoPackages": 357,
+    "originalNoticeFallbacks": 6,
+    "unidentifiedRFRecordingsRedistributed": false
+  },
+  "cleanup": {
+    "status": "pending",
+    "keepVersions": [
+      "0.18.0",
+      "0.17.0"
+    ]
+  }
+}

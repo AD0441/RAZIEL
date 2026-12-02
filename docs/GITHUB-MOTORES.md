@@ -1,5 +1,7 @@
 # Motores y complementos encontrados en GitHub
 
+> **Actualización 0.18:** Olivia, motores de archivos AIS/rtl_433/radiosondas/Packet/FreeDV/xng/DRM, HGT offline y enlaces KiwiSDR/fldigi ya tienen implementación experimental. Las tablas históricas no describen su validación actual. Consulta [uso, evidencia y límites ES/EN](INTEGRATIONS-0.18.md).
+
 > Estado 0.14.0: SITOR-A y DGPS tienen motores propios basados en normas; FLEX usa el multimon-ng incluido. Las comparaciones históricas no sustituyen las [pruebas y límites actuales](RELEASE-0.14.0.md).
 **Actualización 0.10.0:** se incorporan MT63 en seis variantes mediante el DSP de fldigi y ALE 2G mediante el decodificador standalone de KiwiSDR. [Uso, revisiones fijadas y límites](INTEGRATIONS-0.10.md). Se revisaron las cinco copias locales indicadas con REA: [hallazgos y mejoras propuestas](REVISION-APPS-0.10.md). Las tablas históricas de candidatos de abajo no sustituyen el estado de la integración actual.
 

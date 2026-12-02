@@ -1,11 +1,12 @@
 import Foundation
 
 public enum RadioMode: String, CaseIterable, Identifiable, Codable, Sendable {
-    case morse, ft8, ft4, digitalVoice, rtty, psk31, dtmf, bitAnalysis, pocsag, flex, fiveTones
+    case olivia, morse, ft8, ft4, digitalVoice, rtty, psk31, dtmf, bitAnalysis, pocsag, flex, fiveTones
     case wefax, satelliteAPT, sstv, sitorA, navtex, acars, packet, ale, hell, mt63, gmdss, dgps, loran, globeWireless, selectiveTones
     public var id: String { rawValue }
     public var title: String {
         switch self {
+        case .olivia: "Olivia"
         case .morse: "Morse / CW"
         case .ft8: "FT8"
         case .ft4: "FT4"
@@ -37,14 +38,14 @@ public enum RadioMode: String, CaseIterable, Identifiable, Codable, Sendable {
     public var isNative: Bool { [.morse, .rtty, .psk31, .dtmf, .bitAnalysis, .sstv, .wefax, .satelliteAPT, .sitorA, .navtex, .dgps, .packet, .selectiveTones, .hell].contains(self) }
     public var isImage: Bool { [.sstv, .wefax, .satelliteAPT, .hell].contains(self) }
     public var isMultimon: Bool { [.pocsag, .flex, .fiveTones].contains(self) }
-    public var isAudioAvailable: Bool { isNative || self == .acars || isMultimon || [.ft8, .ft4, .digitalVoice, .mt63, .ale, .gmdss].contains(self) }
+    public var isAudioAvailable: Bool { isNative || self == .acars || isMultimon || [.olivia, .ft8, .ft4, .digitalVoice, .mt63, .ale, .gmdss].contains(self) }
     public func usesAdditionalAudioEngine(settings: DecoderSettings) -> Bool {
-        [.ft8, .ft4, .digitalVoice, .mt63, .ale, .gmdss].contains(self) || (self == .morse && settings.cwEngine != .manual)
+        [.olivia, .ft8, .ft4, .digitalVoice, .mt63, .ale, .gmdss].contains(self) || (self == .morse && settings.cwEngine != .manual)
     }
-    public var engineSampleRate: Double { self == .digitalVoice || self == .gmdss ? 48000 : self == .mt63 || self == .ale ? 8000 : 12000 }
+    public var engineSampleRate: Double { self == .digitalVoice || self == .gmdss ? 48000 : self == .mt63 || self == .ale || self == .olivia ? 8000 : 12000 }
     public var family: String {
         switch self {
-        case .morse, .ft8, .ft4, .rtty, .psk31, .dtmf, .bitAnalysis: "Audio · disponible"
+        case .olivia, .morse, .ft8, .ft4, .rtty, .psk31, .dtmf, .bitAnalysis: "Audio · disponible"
         case .wefax, .satelliteAPT, .sstv: "Imágenes"
         case .sitorA, .navtex, .gmdss, .dgps, .loran, .globeWireless: "Marítimo y navegación"
         default: "Otros modos"
@@ -65,6 +66,7 @@ public enum RadioMode: String, CaseIterable, Identifiable, Codable, Sendable {
     }
     public var summary: String {
         switch self {
+        case .olivia: "Olivia MFSK con FEC desde audio USB o WAV; selecciona tonos, ancho y centro. Sin CRC de mensaje."
         case .morse: "CW manual o CWKit automático/neuronal (macOS 15+), con tono y velocidad estimados."
         case .ft8, .ft4: "FT8/FT4 desde USB y audio/WAV: LDPC + CRC, ventanas de 15/7,5 s. Recepción sin transmisión."
         case .digitalVoice: "DSD-neo para voz digital desde discriminador NFM; descarga verificada del motor arm64."
@@ -94,6 +96,7 @@ public enum RadioMode: String, CaseIterable, Identifiable, Codable, Sendable {
     }
     public var sourceURL: URL? {
         let source: String? = switch self {
+        case .olivia: "https://github.com/jfrancis42/olivia-modem"
         case .wefax, .sstv, .navtex, .hell, .mt63: "https://github.com/w1hkj/fldigi"
         case .sitorA: "https://www.itu.int/rec/R-REC-M.476/en"
         case .dgps: "https://www.itu.int/rec/R-REC-M.823/en"
@@ -150,6 +153,7 @@ public struct DecoderSettings: Codable, Equatable, Sendable {
     public var digitalVoiceProtocol: DigitalVoiceProtocol = .dmr
     public var dmrSlotSelection: DMRSlotSelection = .both
     public var dmrMonitorVoice = false
+    public var oliviaVariant: OliviaVariant = .t8b500
     public var mt63Variant: MT63Variant = .b1000Long
     public var dscVariant: DSCVariant = .mfHF
     public var dscDeemphasized = false
@@ -175,6 +179,7 @@ public struct DecoderSettings: Codable, Equatable, Sendable {
         if mode == .digitalVoice && sampleRate < 48000 { throw RadioError.invalidSettings }
         if mode == .gmdss && (sampleRate < 8000 || (dscVariant == .mfHF && (frequency < 100 || frequency + 85 >= sampleRate / 2))) { throw RadioError.invalidSettings }
         if mode == .ale && sampleRate < 8000 { throw RadioError.invalidSettings }
+        if mode == .olivia && (sampleRate < 8000 || frequency - Double(oliviaVariant.bandwidth) / 2 < 100 || frequency + Double(oliviaVariant.bandwidth) / 2 > 3800) { throw RadioError.invalidSettings }
         if mode == .mt63 && (sampleRate < 8000 || !(1000...2500).contains(frequency) || frequency - Double(mt63Variant.bandwidth) / 2 <= 0 || frequency + Double(mt63Variant.bandwidth) / 2 >= 4000) { throw RadioError.invalidSettings }
         if mode == .packet && (sampleRate < 8000 || frequency - 500 <= 0 || frequency + 500 >= sampleRate / 2) { throw RadioError.invalidSettings }
         if mode == .dgps && (frequency < 400 || frequency + 400 >= sampleRate / 2) { throw RadioError.invalidSettings }
@@ -185,7 +190,7 @@ public struct DecoderSettings: Codable, Equatable, Sendable {
     private enum CodingKeys: String, CodingKey {
         case frequency, wordsPerMinute, baud, shift, threshold, inverted, audioChannel, sstvFormat, sstvColorRange,
             sstvRobot36Compatibility, sstvAutoCalibrate, sstvNoiseReduction, imageAutoSync, imageStartSeconds,
-            imageClockPPM, faxLinesPerMinute, faxIOC, pagerRate, pagerCorrectionBits, pagerShowEmpty, dgpsRate, fiveToneStandard, rttyEncoding, hellVariant, cwEngine, ftxStartSeconds, digitalVoiceProtocol, dmrSlotSelection, dmrMonitorVoice, mt63Variant, dscVariant, dscDeemphasized
+            imageClockPPM, faxLinesPerMinute, faxIOC, pagerRate, pagerCorrectionBits, pagerShowEmpty, dgpsRate, fiveToneStandard, rttyEncoding, hellVariant, cwEngine, ftxStartSeconds, digitalVoiceProtocol, dmrSlotSelection, dmrMonitorVoice, oliviaVariant, mt63Variant, dscVariant, dscDeemphasized
     }
     public init(from decoder: Decoder) throws {
         self.init()
@@ -219,6 +224,7 @@ public struct DecoderSettings: Codable, Equatable, Sendable {
         digitalVoiceProtocol = try c.decodeIfPresent(DigitalVoiceProtocol.self, forKey: .digitalVoiceProtocol) ?? .dmr
         dmrSlotSelection = try c.decodeIfPresent(DMRSlotSelection.self, forKey: .dmrSlotSelection) ?? .both
         dmrMonitorVoice = try c.decodeIfPresent(Bool.self, forKey: .dmrMonitorVoice) ?? false
+        oliviaVariant = try c.decodeIfPresent(OliviaVariant.self, forKey: .oliviaVariant) ?? .t8b500
         mt63Variant = try c.decodeIfPresent(MT63Variant.self, forKey: .mt63Variant) ?? .b1000Long
         dscVariant = try c.decodeIfPresent(DSCVariant.self, forKey: .dscVariant) ?? .mfHF
         dscDeemphasized = try c.decodeIfPresent(Bool.self, forKey: .dscDeemphasized) ?? false

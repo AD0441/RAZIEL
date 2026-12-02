@@ -6,9 +6,9 @@
   <p>
     <img alt="macOS 14 o posterior" src="https://img.shields.io/badge/macOS-14%2B-183B4A?style=flat-square&amp;logo=apple&amp;logoColor=white">
     <img alt="Apple Silicon" src="https://img.shields.io/badge/Apple_Silicon-arm64-365D72?style=flat-square">
-    <img alt="Versión 0.17.0" src="https://img.shields.io/badge/versi%C3%B3n-0.17.0-58616B?style=flat-square">
+    <img alt="Versión 0.18.0" src="https://img.shields.io/badge/versi%C3%B3n-0.18.0-58616B?style=flat-square">
   </p>
-  <p><a href="https://github.com/AD0441/RAZIEL/releases/tag/v0.17.0">Descargar 0.17.0</a> · <a href="#qué-nos-diferencia">Ventajas</a> · <a href="#funciones-y-límites">En uso</a> · <a href="#descargar">Empezar</a> · <a href="docs/VALIDACION.md">Alcance</a> · <a href="#es">Español</a> · <a href="#en">English</a> · <a href="https://ko-fi.com/C0C51WQ1T0">Apoyar</a></p>
+  <p><a href="https://github.com/AD0441/RAZIEL/releases/tag/v0.18.0">Descargar 0.18.0</a> · <a href="#qué-nos-diferencia">Ventajas</a> · <a href="#funciones-y-límites">En uso</a> · <a href="#descargar">Empezar</a> · <a href="docs/VALIDACION.md">Alcance</a> · <a href="#es">Español</a> · <a href="#en">English</a> · <a href="https://ko-fi.com/C0C51WQ1T0">Apoyar</a></p>
 </div>
 
 ![RAZIEL: aplicación en su entorno de trabajo, logo sobre el nombre y eslogan. Simplicidad con impacto.](docs/assets/promo/photographic-cover.png)
@@ -17,7 +17,7 @@
 
 **Creado por Sebastián Pastén F.** RAZIEL es el nuevo nombre de RadioWorkbench. El repositorio ahora es **AD0441/RAZIEL**; la dirección anterior redirige al proyecto actual. El identificador interno se conserva para mantener datos y perfiles. / RAZIEL is the new name of RadioWorkbench. The repository is now **AD0441/RAZIEL**; the former address redirects to the current project. The internal identifier remains unchanged to preserve data and profiles.
 
-[Español](#es) · [English](#en) · [Historial / Changelog](https://github.com/AD0441/RAZIEL/blob/main/docs/HISTORIAL.md) · [Validación / Validation](https://github.com/AD0441/RAZIEL/blob/main/docs/VALIDACION.md)
+[Español](#es) · [English](#en) · [Historial / Changelog](https://github.com/AD0441/RAZIEL/blob/main/docs/HISTORIAL.md) · [Validación / Validation](https://github.com/AD0441/RAZIEL/blob/main/docs/VALIDACION.md) · [Requisitos y ruta 1.0 / Requirements and 1.0 roadmap](docs/REQUIREMENTS.md)
 
 [![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/C0C51WQ1T0)
 
@@ -48,16 +48,26 @@ Usa SwiftUI, CoreAudio/AVFoundation, Accelerate y MapKit. MultiMode Cocoa se uti
 
 - Aplicación experimental. Bundle mínimo **macOS 14**, ejecutable **arm64 para M1 y posteriores**, probado en un MacBook Pro M1 con macOS 27.2. No se ha verificado físicamente cada versión intermedia de macOS.
 - CWKit requiere macOS 15; el runtime opcional DSD-neo requiere macOS 26 y descarga separada. La app no se distribuye para Intel, iOS, Windows o Linux. Sparkle conserva los componentes universales arm64/x86_64 de su distribución oficial.
-- **0.17.0 · estabilización (build 33):** versión experimental para macOS y Apple Silicon. La estabilidad depende del modo, el runtime y la señal; consulta las limitaciones indicadas abajo y en la documentación de cada función.
+- **0.18.0 · integración experimental (build 34):** versión experimental para macOS y Apple Silicon. La estabilidad depende del modo, el runtime y la señal; consulta las limitaciones indicadas abajo y en la documentación de cada función.
 - Firma local **ad hoc**, sin Developer ID ni notarización. [Procedimiento de Apple para la primera apertura](https://support.apple.com/es-cl/102445).
 
 ### Descargar
 
-[RAZIEL 0.17.0 para macOS arm64](https://github.com/AD0441/RAZIEL/releases/download/v0.17.0/RAZIEL-0.17.0-macos-arm64.zip) · [SHA-256](https://github.com/AD0441/RAZIEL/releases/download/v0.17.0/SHA256SUMS) · [Publicación 0.17.0](https://github.com/AD0441/RAZIEL/releases/tag/v0.17.0).
+[RAZIEL 0.18.0 experimental para macOS arm64](https://github.com/AD0441/RAZIEL/releases/download/v0.18.0/RAZIEL-0.18.0-macos-arm64.zip) · [SHA-256](https://github.com/AD0441/RAZIEL/releases/download/v0.18.0/SHA256SUMS) · [Versión anterior 0.17.0](https://github.com/AD0441/RAZIEL/releases/tag/v0.17.0).
 
 Extrae el ZIP y mueve `RAZIEL.app` a Aplicaciones. La publicación 0.16.0 conserva el nombre anterior `RadioWorkbench.app`. macOS pide permiso de micrófono al iniciar la captura, incluso con un cable virtual. En RAZIEL, abre Ajustes desde el pie inferior izquierdo, donde también aparece el crédito del autor. Elige Español/English en **General** y configura allí las preferencias de audio, biblioteca y datos en sus apartados.
 
-### Novedades 0.17.0
+### Novedades 0.18.0
+
+- **Olivia** en el receptor de audio/WAV y **KiwiSDR** como entrada remota, identificada como otra antena.
+- **Decodificadores de archivos:** AIS, sensores rtl_433, RS41/M10/M20/DFM, Packet 300/9600, FreeDV 1600/700C/700D/700E, VDL2/HFDL/ADS-B y DRM HF. Cada motor especifica audio, discriminador o I/Q; no son entradas intercambiables.
+- **Relieve offline HGT** para perfiles y áreas ITM; importador GeoTIFF con GDAL externo. Conserva AGL + AMSL, montañas y datos faltantes.
+- **Enlace local con fldigi** para THOR/MFSK/DominoEX; requiere fldigi y su propia entrada de audio. Guarda voz WAV sin reproducirla automáticamente.
+- Correcciones de EOF/PCM/AAC en Dream, cierre de procesos, procedencia de eventos y ayudas ES/EN. VDL2/HFDL/RS41/DRM contrastados con grabaciones independientes; M10/M20/DFM siguen pendientes de vector positivo.
+
+[Uso, fuentes y límites de 0.18 ES/EN](docs/INTEGRATIONS-0.18.md). El canal Sparkle continúa en 0.17.0 mientras se amplía la validación de estas integraciones.
+
+### Identidad de 0.17.0
 
 - **RAZIEL:** nombre, icono monocromo, portada y crédito «Creado por Sebastián Pastén F.». Se conservan identidad de datos, perfiles y clave de actualizaciones.
 - **Cuatro paletas:** Grafito, Petróleo, Bosque y Ámbar; acentos adaptados a claro/oscuro y persistencia compatible con los ajustes anteriores. El icono permanece monocromo.
@@ -84,7 +94,7 @@ Extrae el ZIP y mueve `RAZIEL.app` a Aplicaciones. La publicación 0.16.0 conser
 |---|---|---|
 | <img src="docs/assets/brand/signal.svg" width="22" alt=""> Texto | Morse/CW manual y CWKit, RTTY ITA2/ASCII 7/8, BPSK31, FT8/FT4, MT63 500/1000/2000 corto/largo | ASCII sin alfabetos nacionales; MT63 sin CRC global ni SNR calibrado |
 | Tonos | DTMF, 51 CTCSS, ocho familias Selcall, análisis FSK | DCS y CHU pendientes |
-| Mensajes | DSC MF/HF/VHF con ECC, ALE 2G, POCSAG 512/1200/2400, FLEX 1600/3200/6400, SITOR-A, DGPS MSK/RTCM 2, NAVTEX/SITOR-B, AX.25/APRS AFSK1200, ACARS/ADS-C/CPDLC por AM | Interpretación DSC parcial; sin ALE 3G, ReFLEX, VDL2 ni HFDL; SITOR-A es RX pasivo y DGPS no calcula una solución de navegación |
+| Mensajes | DSC MF/HF/VHF con ECC, ALE 2G, POCSAG 512/1200/2400, FLEX 1600/3200/6400, SITOR-A, DGPS MSK/RTCM 2, NAVTEX/SITOR-B, AX.25/APRS AFSK1200, ACARS/ADS-C/CPDLC por AM | Interpretación DSC parcial; sin ALE 3G ni ReFLEX; VDL2/HFDL están en motores I/Q de archivos; SITOR-A es RX pasivo y DGPS no calcula una solución de navegación |
 | Voz digital | DSD-neo opcional: DMR con escucha durante recepción, TS1/TS2; P25 I/II, NXDN, D-STAR, YSF, M17 y dPMR | Un canal RF; disponibilidad sujeta al runtime y al sistema |
 | <img src="docs/assets/brand/images.svg" width="22" alt=""> Imágenes | 41 SSTV, WEFAX HF, APT y cinco Hell por pulsos | WEFAX con inicio manual; APT sin calibración radiométrica/georreferenciación; Hell sin OCR/FSK Hell/Hell 80 |
 | Entrada y biblioteca | Micrófono/USB/cable virtual, PCM TCP local, canal explícito, escuchas anotadas con audio opcional, SigMF y taller con 77 referencias | Audio no equivale a I/Q; SigMF admite un subconjunto de muestras crudas 1.0–1.2, no tar/colecciones |
@@ -93,7 +103,7 @@ Extrae el ZIP y mueve `RAZIEL.app` a Aplicaciones. La publicación 0.16.0 conser
 
 SSTV incluye Martin M1–M4, Scottie S1–S4/DX, PD50–PD290, Robot 36/72, Pasokon P3/P5/P7, Wraase SC2-180 y extensiones MMSSTV MP/MR/ML/MP-N/MC-N; VIS clásico, 16 bits y N-VIS de 24 bits. Calibración centro/reloj, control de ruido, ppm y rango de color. Sin cabecera, elegir formato e inicio manual. Las 41 variantes tienen pruebas matemáticas; se completó una prueba acústica Robot36C con el micrófono del Mac, sin validar con ello todos los transmisores en RF. [Catálogo SSTV](https://github.com/AD0441/RAZIEL/blob/main/docs/SSTV-MODOS.md) · [Prueba acústica](https://github.com/AD0441/RAZIEL/blob/main/docs/MICROFONO.md).
 
-APT sirve para archivos históricos: no se anuncian las emisiones NOAA 15/18/19 como un servicio actual. DRM, WSPR/otros WSJT-X, AIS, RDS, DAB, LORAN-C y Globe Wireless siguen como candidatos o no disponibles. [Estado de los modos](https://github.com/AD0441/RAZIEL/blob/main/docs/DECODIFICADORES-EXTRA.md) · [Motores](https://github.com/AD0441/RAZIEL/blob/main/docs/GITHUB-MOTORES.md) · [SITOR-A/DGPS/FLEX](https://github.com/AD0441/RAZIEL/blob/main/docs/RELEASE-0.14.0.md) · [MT63/ALE](https://github.com/AD0441/RAZIEL/blob/main/docs/INTEGRATIONS-0.10.md).
+APT sirve para archivos históricos: no se anuncian las emisiones NOAA 15/18/19 como un servicio actual. WSPR/otros WSJT-X, RDS, DAB, LORAN-C y Globe Wireless siguen como candidatos o no disponibles. AIS y DRM HF tienen motores experimentales de archivo en 0.18. [Estado de los modos](https://github.com/AD0441/RAZIEL/blob/main/docs/DECODIFICADORES-EXTRA.md) · [Motores](https://github.com/AD0441/RAZIEL/blob/main/docs/GITHUB-MOTORES.md) · [SITOR-A/DGPS/FLEX](https://github.com/AD0441/RAZIEL/blob/main/docs/RELEASE-0.14.0.md) · [MT63/ALE](https://github.com/AD0441/RAZIEL/blob/main/docs/INTEGRATIONS-0.10.md).
 
 ### Audio desde SDR++
 
@@ -129,7 +139,7 @@ El audio se procesa localmente. DSD guarda un WAV temporal hasta la siguiente se
 
 ### Compilar y verificar
 
-Toolchain probado: **Swift 6.4, SDK macOS 27.0, arm64**, CMake y herramientas C/C++. Las fuentes usan APIs del SDK 27 con rutas anteriores protegidas por disponibilidad; el mínimo del bundle no significa que un SDK 14 pueda compilar el proyecto.
+Toolchain probado: **Swift 6.4, SDK macOS 27.0, arm64**, CMake, Rust/Cargo, Protobuf (`protoc`), Qt (`qmake`, sin dependencia Qt en ejecución) y herramientas C/C++. [Requisitos de motores](docs/INTEGRATIONS-0.18.md#compilación--building). Las fuentes usan APIs del SDK 27 con rutas anteriores protegidas por disponibilidad; el mínimo del bundle no significa que un SDK 14 pueda compilar el proyecto.
 
 ```sh
 git clone https://github.com/AD0441/RAZIEL.git
@@ -176,16 +186,26 @@ MultiMode Cocoa is a documented functional reference. The [reviewed 6.9.1b1 bina
 
 - Experimental application. The bundle requires **macOS 14 or later**, with an **arm64 executable for M1 and later**, tested on an M1 MacBook Pro running macOS 27.2. Every intermediate macOS version has not been physically tested.
 - CWKit requires macOS 15; the optional DSD-neo runtime requires macOS 26 and a separate download. The app is not distributed for Intel Macs, iOS, Windows or Linux. Sparkle retains the universal arm64/x86_64 components of its official distribution.
-- **0.17.0 · stabilization (build 33):** experimental release for macOS and Apple Silicon. Stability depends on the mode, runtime and signal; see the limits below and the documentation for each feature.
+- **0.18.0 · experimental integration (build 34):** experimental release for macOS and Apple Silicon. Stability depends on the mode, runtime and signal; see the limits below and the documentation for each feature.
 - **Ad hoc local signature**, without Developer ID signing or notarization. [Apple's first-launch instructions](https://support.apple.com/102445).
 
 ### Download
 
-[RAZIEL 0.17.0 for macOS arm64](https://github.com/AD0441/RAZIEL/releases/download/v0.17.0/RAZIEL-0.17.0-macos-arm64.zip) · [SHA-256](https://github.com/AD0441/RAZIEL/releases/download/v0.17.0/SHA256SUMS) · [0.17.0 release](https://github.com/AD0441/RAZIEL/releases/tag/v0.17.0).
+[RAZIEL 0.18.0 experimental for macOS arm64](https://github.com/AD0441/RAZIEL/releases/download/v0.18.0/RAZIEL-0.18.0-macos-arm64.zip) · [SHA-256](https://github.com/AD0441/RAZIEL/releases/download/v0.18.0/SHA256SUMS) · [Previous 0.17.0 release](https://github.com/AD0441/RAZIEL/releases/tag/v0.17.0).
 
 Extract the ZIP and move `RAZIEL.app` to Applications. Release 0.16.0 retains the former name `RadioWorkbench.app`. macOS requests microphone permission when capture starts, including with virtual audio devices. In RAZIEL, open Settings from the lower-left footer, where the creator credit also appears. Choose Español/English under **General**, then configure audio, library and data in their respective sections.
 
-### What's new in 0.17.0
+### What's new in 0.18.0
+
+- **Olivia** in the audio/WAV receiver and **KiwiSDR** as a remote audio input, identified as a separate antenna.
+- **File decoders:** AIS, rtl_433 sensors, RS41/M10/M20/DFM, Packet 300/9600, FreeDV 1600/700C/700D/700E, VDL2/HFDL/ADS-B and HF DRM. Every engine specifies audio, discriminator or I/Q; these inputs are not interchangeable.
+- **Offline HGT terrain** for ITM profiles and areas; GeoTIFF import through external GDAL. Preserves AGL + AMSL, mountain obstructions and missing data.
+- **Local fldigi link** for THOR/MFSK/DominoEX, requiring fldigi and its own audio input. Voice WAV is saved without automatic playback.
+- Dream EOF/PCM/AAC fixes, process cleanup, event provenance and ES/EN guidance. VDL2/HFDL/RS41/DRM were checked against independent recordings; M10/M20/DFM still need positive vectors.
+
+[0.18 usage, sources and limitations ES/EN](docs/INTEGRATIONS-0.18.md). The Sparkle channel remains on 0.17.0 while validation of these integrations expands.
+
+### Identity from 0.17.0
 
 - **RAZIEL:** new name, monochrome icon, cover and creator credit. Existing data identity, profiles and update signing key are preserved.
 - **Four palettes:** Graphite, Petroleum, Forest and Amber; light/dark control accents with persistence compatible with earlier settings. The icon stays monochrome.
@@ -212,7 +232,7 @@ Extract the ZIP and move `RAZIEL.app` to Applications. Release 0.16.0 retains th
 |---|---|---|
 | <img src="docs/assets/brand/signal.svg" width="22" alt=""> Text | Manual Morse/CW and CWKit, RTTY ITA2/7-bit and 8-bit ASCII, BPSK31, FT8/FT4, MT63 500/1000/2000 short/long | ASCII without national alphabets; MT63 has no message-wide CRC or calibrated SNR |
 | Tones | DTMF, 51 CTCSS tones, eight Selcall families, FSK analysis | DCS and CHU pending |
-| Messages | MF/HF/VHF DSC with ECC, ALE 2G, POCSAG 512/1200/2400, FLEX 1600/3200/6400, SITOR-A, MSK/RTCM 2 DGPS, NAVTEX/SITOR-B, AX.25/APRS AFSK1200, ACARS/ADS-C/CPDLC through AM audio | Partial DSC interpretation; no ALE 3G, ReFLEX, VDL2 or HFDL; SITOR-A is passive RX and DGPS does not compute a navigation solution |
+| Messages | MF/HF/VHF DSC with ECC, ALE 2G, POCSAG 512/1200/2400, FLEX 1600/3200/6400, SITOR-A, MSK/RTCM 2 DGPS, NAVTEX/SITOR-B, AX.25/APRS AFSK1200, ACARS/ADS-C/CPDLC through AM audio | Partial DSC interpretation; no ALE 3G or ReFLEX; VDL2/HFDL use file I/Q engines; SITOR-A is passive RX and DGPS does not compute a navigation solution |
 | Digital voice | Optional DSD-neo: live DMR voice monitoring, TS1/TS2; P25 I/II, NXDN, D-STAR, YSF, M17 and dPMR | One RF channel; runtime and OS requirements apply |
 | <img src="docs/assets/brand/images.svg" width="22" alt=""> Images | 41 SSTV formats, HF WEFAX, APT and five pulsed Hell variants | Manual WEFAX start; no APT radiometric calibration/georeferencing; no OCR, FSK Hell or Hell 80 |
 | Input and library | Microphone/USB/virtual cable, local TCP PCM, explicit channel, listening logs with optional audio, SigMF and 77 workshop references | Audio is not I/Q; SigMF supports a raw-sample subset of 1.0–1.2, without tar archives/collections |
@@ -221,7 +241,7 @@ Extract the ZIP and move `RAZIEL.app` to Applications. Release 0.16.0 retains th
 
 SSTV includes Martin M1–M4, Scottie S1–S4/DX, PD50–PD290, Robot 36/72, Pasokon P3/P5/P7, Wraase SC2-180 and MMSSTV MP/MR/ML/MP-N/MC-N extensions; classic, 16-bit and 24-bit N-VIS headers. Center/clock calibration, noise controls, ppm and color-range adjustment are available. Without a header, choose the format and start position manually. All 41 variants have mathematical tests; a Robot36C acoustic reception was completed using the Mac microphone, which does not validate every transmitter over RF. [SSTV catalog](https://github.com/AD0441/RAZIEL/blob/main/docs/SSTV-MODOS.md) · [Acoustic test](https://github.com/AD0441/RAZIEL/blob/main/docs/MICROFONO.md).
 
-APT is useful for historical recordings: NOAA 15/18/19 transmissions are not advertised as a current service. DRM, WSPR/other WSJT-X modes, AIS, RDS, DAB, LORAN-C and Globe Wireless remain candidates or unavailable. [Mode status](https://github.com/AD0441/RAZIEL/blob/main/docs/DECODIFICADORES-EXTRA.md) · [Engines](https://github.com/AD0441/RAZIEL/blob/main/docs/GITHUB-MOTORES.md) · [SITOR-A/DGPS/FLEX](https://github.com/AD0441/RAZIEL/blob/main/docs/RELEASE-0.14.0.md) · [MT63/ALE](https://github.com/AD0441/RAZIEL/blob/main/docs/INTEGRATIONS-0.10.md).
+APT is useful for historical recordings: NOAA 15/18/19 transmissions are not advertised as a current service. WSPR/other WSJT-X modes, RDS, DAB, LORAN-C and Globe Wireless remain candidates or unavailable. AIS and HF DRM have experimental file engines in 0.18. [Mode status](https://github.com/AD0441/RAZIEL/blob/main/docs/DECODIFICADORES-EXTRA.md) · [Engines](https://github.com/AD0441/RAZIEL/blob/main/docs/GITHUB-MOTORES.md) · [SITOR-A/DGPS/FLEX](https://github.com/AD0441/RAZIEL/blob/main/docs/RELEASE-0.14.0.md) · [MT63/ALE](https://github.com/AD0441/RAZIEL/blob/main/docs/INTEGRATIONS-0.10.md).
 
 ### Audio from SDR++
 
@@ -257,7 +277,7 @@ Audio is processed locally. DSD keeps a temporary WAV until the next session; di
 
 ### Build and verify
 
-Verified toolchain: **Swift 6.4, macOS 27.0 SDK, arm64**, CMake and C/C++ tools. Source uses SDK 27 APIs with availability-guarded older execution paths; the bundle minimum does not mean an SDK 14 toolchain can build it.
+Verified toolchain: **Swift 6.4, macOS 27.0 SDK, arm64**, CMake, Rust/Cargo, Protobuf (`protoc`), Qt (`qmake`, no Qt runtime dependency) and C/C++ tools. [Engine build requirements](docs/INTEGRATIONS-0.18.md#compilación--building). Source uses SDK 27 APIs with availability-guarded older execution paths; the bundle minimum does not mean an SDK 14 toolchain can build it.
 
 ```sh
 git clone https://github.com/AD0441/RAZIEL.git

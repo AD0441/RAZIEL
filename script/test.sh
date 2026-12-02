@@ -14,6 +14,10 @@ if [[ -f "$TESTING_PLUGIN" && -d "$TESTING_FRAMEWORKS/Testing.framework" ]]; the
   TESTING_FLAGS=(-Xswiftc -F -Xswiftc "$TESTING_FRAMEWORKS" -Xswiftc -load-plugin-library -Xswiftc "$TESTING_PLUGIN" -Xlinker -rpath -Xlinker "$TESTING_FRAMEWORKS")
 fi
 cd "$ROOT_DIR"
+bash "$ROOT_DIR/script/build_olivia.sh" "$BUILD_PATH/olivia-helper"
+export OLIVIA_HELPER_PATH="$BUILD_PATH/olivia-helper"
+bash "$ROOT_DIR/script/prepare_file_engine_tests.sh" "$BUILD_PATH"
+export RADIO_FILE_ENGINE_TEST_ROOT="$BUILD_PATH"
 bash "$ROOT_DIR/script/build_dsc.sh" "$BUILD_PATH/dsc-helper"
 export DSC_HELPER_PATH="$BUILD_PATH/dsc-helper"
 bash "$ROOT_DIR/script/build_mt63.sh" "$BUILD_PATH/mt63-helper"

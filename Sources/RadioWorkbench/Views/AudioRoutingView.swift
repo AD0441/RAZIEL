@@ -12,6 +12,7 @@ struct AudioRoutingView: View {
             }.frame(width: 400).disabled(receiver.busy)
                 .onChange(of: receiver.inputSource) { receiver.inputSelectionChanged() }
             if receiver.inputSource == .tcp { TCPAudioControls(receiver: receiver) }
+            else if receiver.inputSource == .kiwi { KiwiAudioControls(receiver: receiver) }
             else {
             HStack {
                 Picker("Entrada de audio", selection: $receiver.selectedDeviceID) {
@@ -52,7 +53,7 @@ struct AudioRoutingView: View {
                 Text("Narrow: cabecera 1900/2100 Hz; vídeo 2044–2300 Hz. Conserva la cabecera completa; en USB, reducir solo el ancho del filtro puede eliminar estos tonos.")
                     .font(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
             }
-            Text(receiver.inputSource == .tcp ? "Brown: Network Sink → TCP → 127.0.0.1:7355, PCM 16 bits, mono y 48000 Hz. Elige aquí exactamente el formato configurado. Para DMR usa discriminador NFM; la voz ya decodificada no conserva los datos DMR."
+            Text(receiver.inputSource == .kiwi ? "Escucha por Internet desde otra antena. No representa el alcance ni las condiciones RF locales. El filtro Kiwi se aplica al conectar; los ajustes SDR++ son una guía independiente." : receiver.inputSource == .tcp ? "Brown: Network Sink → TCP → 127.0.0.1:7355, PCM 16 bits, mono y 48000 Hz. Elige aquí exactamente el formato configurado. Para DMR usa discriminador NFM; la voz ya decodificada no conserva los datos DMR."
                  : receiver.selectedInput?.isBuiltIn == true
                  ? "Micrófono del Mac: pulsa Escuchar antes de emitir desde el celular. Debajo se muestra la tasa efectiva de captura. Los ajustes RF son una guía para SDR++."
                  : "En SDR++: Audio / New Audio → VB-Cable → 48000 Hz. Aquí selecciona VB-Cable y pulsa Escuchar. Estos ajustes RF se aplican en SDR++, no automáticamente.")

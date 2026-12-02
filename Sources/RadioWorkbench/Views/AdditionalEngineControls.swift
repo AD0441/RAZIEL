@@ -31,6 +31,16 @@ struct AdditionalEngineControls: View {
                 }.font(.caption).padding(6)
             }
         }
+        if receiver.mode == .olivia {
+            VStack(alignment: .leading, spacing: 6) {
+                Picker("Variante Olivia", selection: $receiver.settings.oliviaVariant) {
+                    ForEach(OliviaVariant.allCases) { Text($0.title).tag($0) }
+                }.frame(width: 320).disabled(receiver.busy).onChange(of: receiver.settings.oliviaVariant) { receiver.applyOliviaVariant() }
+                Text("Selecciona los mismos tonos y ancho del emisor. Conserva el inicio y espera la integración FEC. El texto no dispone de CRC de mensaje.")
+                    .font(.caption).foregroundStyle(.secondary).onChange(of: receiver.settings.frequency) { receiver.updateOliviaBandwidth() }
+                Button("Guardar registros JSON…") { receiver.exportEngineJSON() }.disabled(receiver.engineRecords.isEmpty)
+            }
+        }
         if receiver.mode == .mt63 {
             VStack(alignment: .leading, spacing: 6) {
                 Picker("Variante MT63", selection: $receiver.settings.mt63Variant) {

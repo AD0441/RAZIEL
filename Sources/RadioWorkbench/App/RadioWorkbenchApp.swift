@@ -35,6 +35,10 @@ struct RadioWorkbenchApp: App {
                 .onChange(of: receiver.rfModulation) { preferences.recordSession(receiver) }
                 .onChange(of: receiver.rfBandwidth) { preferences.recordSession(receiver) }
                 .onChange(of: receiver.destination) { preferences.recordDestination(receiver.destination); preferences.recordSession(receiver) }
+                .onReceive(NotificationCenter.default.publisher(for: NSApplication.willTerminateNotification)) { _ in
+                    receiver.stop(); receiver.decoderTools.cancel(); receiver.satDumpOffline.cancel()
+                    propagation.cancelTerrainRasterImport(); propagation.cancelTerrainCoverage(); propagation.cancelCalculation(); aprs.stop()
+                }
                 .task {
                     applyPreferences()
                     updates.activateIfRequested()

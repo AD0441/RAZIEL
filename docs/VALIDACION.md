@@ -1,3 +1,13 @@
+# RAZIEL 0.18.0 · integración experimental
+
+**Suite Release arm64: 318 funciones registradas, 310 aprobadas, ocho opcionales omitidas, cero fallos**, 12,383 s tras compilar; además, 21 controles C HF. RS41, VDL2, HFDL y DRM se probaron con grabaciones independientes por el ejecutor normal de archivos; Olivia con WAV y entrada abierta antes de EOF, Kiwi con un servidor WS local. Los casos sintéticos cubren AIS, rtl_433, ADS-B, Packet 300/9600 y cuatro FreeDV. Ocho omisiones: corpus/integraciones DMR/DSD no configurados, dos servicios de red y benchmark visual opcional. El último cambio de ayuda aclaró D8PSK en VDL2 y se comprobaron los placeholders de los 1.807 textos revisados; no cambió DSP después de la suite.
+
+El ZIP extraído pasa integridad y firma estricta: **29 objetos Mach-O con arm64**, dependencias del sistema o del bundle, **79 WAV idénticos a sus fixtures**, catálogos ES/EN, fuentes y licencias. Los helpers nuevos tienen mínimo macOS 14; CWKit conserva su mínimo 15. Se incluyen avisos de los 357 paquetes Cargo resueltos y se excluyen dos grabaciones RF upstream ajenas del archivo de fuentes. Motores extraídos AIS, rtl_433 y HFDL producen los resultados esperados.
+
+La copia en `/Applications/RAZIEL.app` coincide con el paquete y conserva biblioteca/preferencias durante la instalación. **Revisión visual pendiente:** el controlador de Codex no pudo iniciar por una ruta con enlace simbólico en su configuración. No se presenta el proceso activo como evidencia de pantalla. Sin nueva prueba física de RF, micrófono, reproducción ni transmisión.
+
+Continúan pendientes vectores positivos M10/M20/DFM, más corpus Olivia y ensayos externos de Kiwi remoto, fldigi y GDAL. El canal Sparkle conserva 0.17.0. Esta entrega experimental no certifica 1.0. Hash, tamaño, resultados y límites en el [registro único 0.18](validation/release-0.18.0.json) y [uso ES/EN](INTEGRATIONS-0.18.md).
+
 # RAZIEL 0.17.0 · estabilización
 
 La revisión aplicó las skills de SwiftUI, Swift Testing, Swift moderno, Apple Silicon, diseño de Emil Kowalski, Impeccable y calidad de RadioWorkbench. La identidad elegida es RAZIEL, con icono monocromo siguiendo la familia de METATRON. La redacción sencilla de README/BRAND se delegó explícitamente a un modelo ligero; el código y la verificación técnica permanecieron en el modelo principal.

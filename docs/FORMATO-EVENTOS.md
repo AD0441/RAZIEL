@@ -28,7 +28,7 @@ inválido rechaza el lote completo. Ejemplo mínimo:
 |---|---|
 | id | Texto no vacío, hasta 256 bytes UTF-8; único dentro del lote. |
 | source | Adaptador, versión y origen comprensibles; hasta 300 bytes. No se interpreta como URL. |
-| sourceKind | audioFile, audioLive, networkAudio, internet o imported. Al importar se reemplaza por imported, conservando la fuente declarada. |
+| sourceKind | audioFile, iqFile (desde RAZIEL 0.18), audioLive, networkAudio, internet o imported. Al importar se reemplaza por imported, conservando la fuente declarada. |
 | protocolName | Texto no vacío de hasta 40 bytes. No habilita código ni selecciona un ejecutable. |
 | entityID | Identidad declarada, hasta 128 bytes; no implica autenticación. |
 | receivedAt | ISO 8601 UTC, fecha de recepción según el productor; año 1900 o posterior y como máximo 5 min en el futuro. |

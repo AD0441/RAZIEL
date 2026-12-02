@@ -83,11 +83,14 @@ public struct TerrainDEMMosaic: Sendable {
     public let missingTiles: Int
     public let cachedTiles: Int
     public let fetchedAt: Date
-    public init(zoom: Int, tiles: [TerrainTileKey: TerrainElevationTile], missingTiles: Int = 0, cachedTiles: Int = 0, fetchedAt: Date = Date()) {
+    public let sourceLabel: String
+    public let minimumResolutionMeters: Double
+    public init(zoom: Int, tiles: [TerrainTileKey: TerrainElevationTile], missingTiles: Int = 0, cachedTiles: Int = 0, fetchedAt: Date = Date(), sourceLabel: String = "Mapzen Terrain Tiles", minimumResolutionMeters: Double = 0) {
+        self.sourceLabel = sourceLabel; self.minimumResolutionMeters = minimumResolutionMeters
         self.zoom = zoom; self.tiles = tiles; self.missingTiles = missingTiles; self.cachedTiles = cachedTiles; self.fetchedAt = fetchedAt
     }
     public func resolutionMeters(at location: RadioLocation) -> Double {
-        TerrainMercator.circumferenceMeters * cos(location.latitude * .pi / 180) / Double((1 << zoom) * 256)
+        max(minimumResolutionMeters, TerrainMercator.circumferenceMeters * cos(location.latitude * .pi / 180) / Double((1 << zoom) * 256))
     }
     public func elevation(at location: RadioLocation) -> Double? {
         let p = TerrainMercator.point(location), worldPixels = (1 << zoom) * 256
@@ -126,6 +129,8 @@ public struct TerrainDEMMosaic: Sendable {
 public actor TerrainDEMService {
     public typealias Transport = @Sendable (URLRequest) async throws -> (Data, HTTPURLResponse)
     public static let endpoint = URL(string: "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/")!
+    private var localDirectory: URL?
+    public func useLocalDirectory(_ directory: URL?) { localDirectory = directory }
     private let cacheURL: URL
     private let transport: Transport
     public init(cacheURL: URL? = nil, transport: @escaping Transport = { request in
@@ -167,6 +172,10 @@ public actor TerrainDEMService {
     public func load(keys: [TerrainTileKey], progress: @escaping @Sendable (Int, Int) async -> Void = { _, _ in }) async throws -> TerrainDEMMosaic {
         guard let zoom = keys.first?.zoom, (0...15).contains(zoom), keys.count <= 512,
               keys.allSatisfy({ $0.zoom == zoom && (0..<(1 << zoom)).contains($0.y) }) else { throw TerrainDEMError.unsupportedArea }
+        if let localDirectory {
+            var srtm = SRTMDirectory(directory: localDirectory)
+            return try await srtm.mosaic(keys: keys, progress: progress)
+        }
         var tiles: [TerrainTileKey: TerrainElevationTile] = [:], cached = 0, missing = 0
         for start in stride(from: 0, to: keys.count, by: 4) {
             try Task.checkCancellation()

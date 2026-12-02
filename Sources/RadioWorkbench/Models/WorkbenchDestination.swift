@@ -9,6 +9,7 @@ enum WorkbenchDestination: Hashable, Codable {
     case rigctl
     case workshop
     case satDump
+    case decoderTools
     case externalEvents
     case decoder(RadioMode)
 }

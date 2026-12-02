@@ -52,3 +52,11 @@ public enum DSCVariant: String, CaseIterable, Codable, Sendable, Identifiable {
     public var id: String { rawValue }
     public var title: String { self == .mfHF ? "MF/HF · 100 baud · 170 Hz" : "VHF · 1200 baud · 1300/2100 Hz" }
 }
+
+public enum OliviaVariant: String, CaseIterable, Codable, Sendable, Identifiable {
+    case t4b125, t4b250, t8b250, t8b500, t16b500, t16b1000, t32b1000, t32b2000, t64b2000
+    public var id: String { rawValue }
+    public var tones: Int { Int(rawValue.dropFirst().split(separator: "b")[0])! }
+    public var bandwidth: Int { Int(rawValue.split(separator: "b")[1])! }
+    public var title: String { "\(tones)/\(bandwidth)" }
+}

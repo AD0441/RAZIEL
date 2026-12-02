@@ -85,6 +85,11 @@ public final class ExternalAudioEngine: @unchecked Sendable {
             name = "dsc-helper"; override = "DSC_HELPER_PATH"
             args = ["--variant", settings.dscVariant.rawValue, "--rate", "48000", "--center-hz", String(settings.frequency)] + (settings.inverted ? ["--inverted"] : []) + (settings.dscDeemphasized ? ["--deemphasized"] : [])
         }
+        else if mode == .olivia {
+            try settings.validated(sampleRate: 8000, mode: mode)
+            name = "olivia-helper"; override = "OLIVIA_HELPER_PATH"
+            args = ["--tones", String(settings.oliviaVariant.tones), "--bandwidth", String(settings.oliviaVariant.bandwidth), "--center-hz", String(settings.frequency)]
+        }
         else if mode == .mt63 {
             try settings.validated(sampleRate: 8000, mode: mode)
             name = "mt63-helper"; override = "MT63_HELPER_PATH"
