@@ -16,5 +16,6 @@
   "physicalAudioTest": false,
   "fullOutput": "release-0.10.0-tests.txt",
   "MT63NativeValidation": "Vendor/MT63/validation-summary.json",
-  "ALENativeValidation": "docs/validation/ale2g-0.10.json"
+  "ALENativeValidation": "docs/validation/ale2g-0.10.json",
+  "rawLogRetention": "Raw log removed from the working tree on 2026-12-05; available in Git history. Summary and results retained."
 }

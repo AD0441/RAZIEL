@@ -2,17 +2,6 @@
 dist/
 .DS_Store
 *.log
-!docs/validation/release-tests.log
-!docs/validation/release-build.log
-!docs/validation/release-0.4-tests.log
-!docs/validation/release-0.4-build.log
-!docs/validation/release-0.5-tests.log
-!docs/validation/release-0.5-build.log
-!docs/validation/acars-tests.log
-!docs/validation/propagation-tests.log
-!docs/validation/propagation-build.log
-!docs/validation/release-0.7-tests.log
-!docs/validation/release-0.8.1-source-tests.log
 __pycache__/
 *.pyc
 docs/apk-evidence/extracted/
@@ -35,3 +24,7 @@ docs/validation/modes-0.10-swift-initial.txt
 docs/validation/library-quality-0.10-tests.txt
 docs/validation/library-quality-tcp-0.10-tests.txt
 docs/validation/release-next-tests.txt
+
+# Generated test/build transcripts; keep compact validation summaries.
+docs/validation/*-tests.txt
+docs/validation/*-build.txt

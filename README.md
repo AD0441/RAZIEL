@@ -149,7 +149,7 @@ bash script/build_and_run.sh --build-only
 open dist/RAZIEL.app
 ```
 
-SwiftPM descarga Sparkle 2.10.0, fijado en `Package.resolved`. `RADIO_BUILD_PATH` permite una caché temporal y `RADIO_OUTPUT_APP_BUNDLE` elige el bundle de salida. `dist/` está excluido de Git. Conservar la entrega actual y la anterior; retirar cachés y extracciones regenerables tras validar. El callback de audio copia al ring preasignado; DSP, archivos y helpers trabajan fuera de él. Texto y waterfall tienen límites; falta una comparación medida con MultiMode bajo Rosetta.
+SwiftPM descarga Sparkle 2.10.0, fijado en `Package.resolved`. `RADIO_BUILD_PATH` permite una caché temporal y `RADIO_OUTPUT_APP_BUNDLE` elige el bundle de salida. `dist/` está excluido de Git. Conservar solo los ZIP de la entrega actual y la anterior en `dist/`; las copias `.app` descomprimidas se pueden regenerar desde esos ZIP. La app instalada permanece en Aplicaciones. Retirar cachés y extracciones regenerables tras validar. El callback de audio copia al ring preasignado; DSP, archivos y helpers trabajan fuera de él. Texto y waterfall tienen límites; falta una comparación medida con MultiMode bajo Rosetta.
 
 [Resultados y omisiones de las pruebas](https://github.com/AD0441/RAZIEL/blob/main/docs/VALIDACION.md) · [Evidencia 0.17.0](https://github.com/AD0441/RAZIEL/blob/main/docs/validation/release-0.17.0.json). Las pruebas sintéticas y unitarias no garantizan recepción física con cualquier equipo o señal.
 
@@ -287,7 +287,7 @@ bash script/build_and_run.sh --build-only
 open dist/RAZIEL.app
 ```
 
-SwiftPM downloads Sparkle 2.10.0, pinned in `Package.resolved`. `RADIO_BUILD_PATH` selects a temporary cache and `RADIO_OUTPUT_APP_BUNDLE` chooses the output bundle. `dist/` is excluded from Git. Retain the current and previous deliveries; remove regenerable caches/extractions after validation. The audio callback copies into a preallocated ring; DSP, files and helpers run outside it. Text/waterfall histories are bounded; there is no measured comparison against MultiMode under Rosetta yet.
+SwiftPM downloads Sparkle 2.10.0, pinned in `Package.resolved`. `RADIO_BUILD_PATH` selects a temporary cache and `RADIO_OUTPUT_APP_BUNDLE` chooses the output bundle. `dist/` is excluded from Git. Keep only the current and previous ZIP archives in `dist/`; unpacked `.app` copies can be restored from them. The installed app stays in Applications. Remove regenerable caches/extractions after validation. The audio callback copies into a preallocated ring; DSP, files and helpers run outside it. Text/waterfall histories are bounded; there is no measured comparison against MultiMode under Rosetta yet.
 
 [Test results and skipped checks](https://github.com/AD0441/RAZIEL/blob/main/docs/VALIDACION.md) · [0.17.0 evidence](https://github.com/AD0441/RAZIEL/blob/main/docs/validation/release-0.17.0.json). Synthetic/unit tests do not guarantee physical reception with arbitrary equipment or signals.
 

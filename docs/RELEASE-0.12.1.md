@@ -45,8 +45,7 @@ micrófono, altavoces ni sintonía física.
 
 [Mediciones](validation/visualization-0.12.1.json) ·
 [Raster](validation/waterfall-0.12.1.json) ·
-[Suite](validation/release-0.12.1-tests.txt) ·
-[Resumen](validation/tests-0.12.1-summary.json).
+[Resumen de validación](validation/tests-0.12.1-summary.json).
 
 Para repetir la medición: habilitar `RWB_VISUALIZATION_BENCHMARK=1` y establecer
 `DSD_NEO_PATH` al runtime oficial instalado antes de ejecutar

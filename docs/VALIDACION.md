@@ -1,5 +1,7 @@
 # RAZIEL 0.18.0 · integración experimental
 
+**Limpieza del proyecto · 5 de diciembre de 2026:** `dist/` conserva únicamente los ZIP 0.18.0 y 0.17.0 y el checksum actual; las copias `.app` duplicadas se retiraron tras contrastar todos sus archivos con sus ZIP. La app instalada, las fuentes, los fixtures y los resúmenes de validación se conservan. Se retiraron 25 transcripciones antiguas de compilación/pruebas; los originales siguen en el historial Git y los enlaces vigentes apuntan a los resúmenes.
+
 **Suite Release arm64: 318 funciones registradas, 310 aprobadas, ocho opcionales omitidas, cero fallos**, 12,383 s tras compilar; además, 21 controles C HF. RS41, VDL2, HFDL y DRM se probaron con grabaciones independientes por el ejecutor normal de archivos; Olivia con WAV y entrada abierta antes de EOF, Kiwi con un servidor WS local. Los casos sintéticos cubren AIS, rtl_433, ADS-B, Packet 300/9600 y cuatro FreeDV. Ocho omisiones: corpus/integraciones DMR/DSD no configurados, dos servicios de red y benchmark visual opcional. El último cambio de ayuda aclaró D8PSK en VDL2 y se comprobaron los placeholders de los 1.807 textos revisados; no cambió DSP después de la suite.
 
 El ZIP extraído pasa integridad y firma estricta: **29 objetos Mach-O con arm64**, dependencias del sistema o del bundle, **79 WAV idénticos a sus fixtures**, catálogos ES/EN, fuentes y licencias. Los helpers nuevos tienen mínimo macOS 14; CWKit conserva su mínimo 15. Se incluyen avisos de los 357 paquetes Cargo resueltos y se excluyen dos grabaciones RF upstream ajenas del archivo de fuentes. Motores extraídos AIS, rtl_433 y HFDL producen los resultados esperados.
@@ -155,8 +157,8 @@ de muestras. El raster pasó de 104 a 4,7 µs de media. No mide FPS de pantalla,
 latencia RF a voz ni la recepción física del usuario. La captura del proceso
 existente estaba inactiva y no se usa como perfil de carga en vivo.
 
-[Suite](validation/release-0.12.1-tests.txt) ·
-[Resumen](validation/tests-0.12.1-summary.json) ·
+[Resumen de validación](validation/tests-0.12.1-summary.json) ·
+ ·
 [Mediciones y reproducción](RELEASE-0.12.1.md).
 
 El ZIP 0.12.1/build 28 extraído pasó integridad y firma estricta; los 13 binarios
@@ -191,8 +193,8 @@ confirmó posteriormente BBC, 9,410 MHz y dirección Escucha. Esta confirmación
 es del usuario y no una captura de pantalla automatizada. La revisión visual
 de los otros flujos se registra por separado, sin sustituirla por los tests.
 
-[Suite completa](validation/release-0.12.0-tests.txt) ·
-[Resumen](validation/tests-0.12.0-summary.json) ·
+[Resumen de validación](validation/tests-0.12.0-summary.json) ·
+ ·
 [Contrato independiente](validation/dmr-0.12-contract.md) · [Uso DMR](DMR-0.12.md).
 
 El paquete 0.12.0/build 27 extraído pasó integridad ZIP y firma ad hoc estricta;
@@ -209,7 +211,7 @@ Suite Release arm64: **202 funciones registradas, 198 aprobadas y cuatro opciona
 
 Se verificaron biblioteca/SHA-256/papelera, calidad PCM, fragmentación y EOF TCP, cierre concurrente sin perder el último bloque, servidores Rigctl simulados (incluido éxito sin sintonizar y cancelación), DSC con ECC y exportación de símbolos, mapa/eventos con fechas y trazas, SatDump aislado con importación y cancelación, y referencias del taller. La revisión HF incorpora 21 comprobaciones C y conserva la referencia pública y las escalas de potencia/ancho. DSC pasó 18 comprobaciones aisladas, repetidas con ASan/UBSan y muestras públicas identificadas.
 
-[Suite](validation/release-0.11.0-tests.txt) · [Resumen](validation/tests-0.11.0-summary.json) · [HF](validation/hf-review-0.10-tests.txt) · [DSC](validation/dsc-prototype-0.10.json) · [Sanitizadores DSC](validation/dsc-sanitizers-0.10.json) · [SatDump real con I/Q cero](validation/satdump-offline-0.11.json) · [Límites](NUEVE-MEJORAS.md).
+[Resumen de validación](validation/tests-0.11.0-summary.json) ·  · [Resumen de validación](validation/tests-0.10.0-summary.json) · [DSC](validation/dsc-prototype-0.10.json) · [Sanitizadores DSC](validation/dsc-sanitizers-0.10.json) · [SatDump real con I/Q cero](validation/satdump-offline-0.11.json) · [Límites](NUEVE-MEJORAS.md).
 
 La prueba física SDR++ → VB-Cable y una captura LRPT independiente siguen pendientes. El procesamiento real de I/Q cero produjo descriptores vacíos y ninguna imagen; no se interpreta como recepción. La firma es local ad hoc, sin notarización. El [paquete 0.11.0](validation/package-0.11.0.json) extraído pasó integridad y firma estricta; sus ejecutables son arm64 y los ejemplos DSC/MT63/ALE decodificaron con los helpers distribuidos. ZIP: 190.779.871 bytes, SHA-256 `ab2a4b05a0324a2112e671c88ab1f5c6e066b2086f1ebe90c535b0432e420961`.
 
@@ -219,7 +221,7 @@ Con el Mac desbloqueado, la interfaz 0.11.0 mostró las nuevas entradas de naveg
 
 ## 0.10.0
 
-La suite release registra **159 funciones: 155 aprobadas y cuatro opcionales omitidas**, ejecución 7,618 s. Se omitieron las dos pruebas de DSD que exigen su runtime externo y dos comprobaciones de red/terreno real. No hubo fallos. [Salida completa](validation/release-0.10.0-tests.txt) · [Resumen](validation/tests-0.10.0-summary.json).
+La suite release registra **159 funciones: 155 aprobadas y cuatro opcionales omitidas**, ejecución 7,618 s. Se omitieron las dos pruebas de DSD que exigen su runtime externo y dos comprobaciones de red/terreno real. No hubo fallos. [Resumen de validación](validation/tests-0.10.0-summary.json).
 
 La ampliación verifica las seis variantes MT63; ALE 2G con modulador aritmético independiente, AMD y sondeos; silencio, ruido y floats no finitos; publicación con stdin abierto; enrutamiento del worker, remuestreo de WAV estéreo a 48 kHz con el canal derecho seleccionado, recepción simulada en vivo y persistencia de ajustes anteriores. Un caso comprueba que la guía RF MT63 conserve el bloque al desplazar su centro.
 
@@ -245,7 +247,7 @@ Las modificaciones de multimon-ng se identifican con fecha en `pocsag.c`, un avi
 
 El ZIP 0.8.11/build 23 extraído pasó integridad y firma estricta; todos sus binarios son arm64. Se ejecutó la misma reproducción contra el helper extraído del ZIP: un aviso, cero falsos, lectura antes de EOF y evento recibido antes de SIGTERM. El archivo de fuentes del bundle contiene exactamente el `pocsag.c` parcheado, manifiesto y aviso local. Firma ad hoc, sin notarización. SHA-256 de `RadioWorkbench-0.8.11-macos-arm64.zip`: `cb9933beaeba800d8a3ddb49d5bdf1a1a84836268e9723814fbce6e870cadbe0`.
 
-[Pruebas completas](validation/release-0.8.11-tests.txt) · [Resumen](validation/tests-0.8.11-summary.json) · [Reproducción antes/después](validation/pocsag-regressions-0.8.11.json) · [Paquete](validation/package-0.8.11.json) · [Notas 0.8.11](RELEASE-0.8.11.md).
+[Resumen de validación](validation/tests-0.8.11-summary.json) ·  · [Reproducción antes/después](validation/pocsag-regressions-0.8.11.json) · [Paquete](validation/package-0.8.11.json) · [Notas 0.8.11](RELEASE-0.8.11.md).
 
 # Validación de RadioWorkbench 0.8.10
 
@@ -257,7 +259,7 @@ El ZIP final extraído pasó integridad y `codesign --verify --deep --strict`. T
 
 La app abrió y se pudo inspeccionar su árbol de accesibilidad: nuevos modos disponibles y selector de entrada/canal presentes. El control CUA volvió a desconectar el canal nativo al entrar a Consultas, incluso después de reconectarse; la revisión visual interactiva de los mapas queda pendiente. No se hizo una prueba SDR++ → VB-Cable ni recepción RF de los nuevos modos. Los cálculos y las descargas se comprobaron independientemente de ese bloqueo de la herramienta.
 
-[Pruebas](validation/release-0.8.10-tests.txt) · [Resumen](validation/tests-0.8.10-summary.json) · [Descarga real](validation/satellites-live-0.8.10.json) · [Paquete](validation/package-0.8.10.json) · [Modos y parámetros](DECODIFICADORES-0.8.10.md) · [Consultas](CONSULTAS.md).
+[Resumen de validación](validation/tests-0.8.10-summary.json) ·  · [Descarga real](validation/satellites-live-0.8.10.json) · [Paquete](validation/package-0.8.10.json) · [Modos y parámetros](DECODIFICADORES-0.8.10.md) · [Consultas](CONSULTAS.md).
 
 # Validación de RadioWorkbench 0.8.9
 
@@ -269,7 +271,7 @@ El ZIP extraído pasó verificación estricta de firma e integridad y todos los 
 
 La app abrió y permaneció activa sin un nuevo informe de cierre. CUA desconectó su canal nativo antes de inspeccionar el mapa, también después de reconectarse: la revisión visual interactiva queda pendiente. La figura científica es una simulación con coordenadas públicas, no una captura de Apple Maps ni una recepción RF medida. No se hizo la prueba SDR++ → VB-Cable.
 
-[Pruebas](validation/release-0.8.9-tests.txt) · [Paquete](validation/package-0.8.9.json) · [Método, fuentes y figura](TERRAIN-COVERAGE.md).
+[Resumen de validación](validation/tests-0.8.9-summary.json) · [Paquete](validation/package-0.8.9.json) · [Método, fuentes y figura](TERRAIN-COVERAGE.md).
 
 # Validación de RadioWorkbench 0.8.8
 
@@ -315,7 +317,7 @@ Release arm64/macOS 14+, build 13. La compilación de producción se completó. 
 
 El cambio permite la excepción de paridad VIS solo para código 8 cuando el usuario activa Robot36C y usa Auto VIS o el modo Robot 36 manual. La suite de la validación original no pudo ejecutarse con el toolchain disponible en ese momento.
 
-**Revalidación de fuentes · 14 de octubre de 2026:** se restauró `SSTVNoiseReduction` con sus valores persistidos, se añadieron conformidades `Codable` a los ajustes SSTV y se corrigió la posición del sync periódico Scottie para la calibración automática. `./script/test.sh --configuration release` compiló desde un scratch path vacío y aprobó los **78 tests** en arm64. El script ahora usa `--disable-sandbox`, igual que la compilación de la app, para evitar el fallo de aislamiento de SwiftPM en Command Line Tools. [Registro](validation/release-0.8.1-source-tests.log). Esta comprobación valida fuentes y tests; el ZIP 0.8.1 arriba conserva su propia fecha y hash.
+**Revalidación de fuentes · 14 de octubre de 2026:** se restauró `SSTVNoiseReduction` con sus valores persistidos, se añadieron conformidades `Codable` a los ajustes SSTV y se corrigió la posición del sync periódico Scottie para la calibración automática. `./script/test.sh --configuration release` compiló desde un scratch path vacío y aprobó los **78 tests** en arm64. El script ahora usa `--disable-sandbox`, igual que la compilación de la app, para evitar el fallo de aislamiento de SwiftPM en Command Line Tools. El registro completo permanece en el historial Git. Esta comprobación valida fuentes y tests; el ZIP 0.8.1 arriba conserva su propia fecha y hash.
 
 ---
 
@@ -361,7 +363,7 @@ La última compilación incorporó estabilización y ocultó las entradas agrega
 
 Se incorporaron Condiciones y propagación, Band Info y tipos de contacto. Build release arm64/macOS 14+, helper ITU-R P.533 14.2/P.372 14.3 y bibliotecas arm64 incluidos. La firma estricta del ZIP extraído, 25 archivos de datos contrastados con SHA-256 upstream y un cálculo de referencia desde el paquete movido fuera del proyecto pasaron.
 
-La suite final aprobó **65 funciones**, incluidas sus pruebas parametrizadas, en **2,456 s**. [Suite completa 0.7](validation/release-0.7-tests.log), [13 pruebas Band Info/propagación](validation/propagation-tests.log), [build final](validation/propagation-build.log). Se conservaron los modos anteriores; SSTV no recibió cambios de implementación. Las pruebas nuevas incluyen XML/fechas/regiones, cadencia horaria de HamQSL incluso tras reinicio y actualización manual, cambios de estado sin duplicados, países y distancia independientes, NOAA/D-RAP/caché, geometría y cálculo/escala física de potencia y ancho.
+La suite final aprobó **65 funciones**, incluidas sus pruebas parametrizadas, en **2,456 s**. Los registros completos permanecen en el historial Git. Se conservaron los modos anteriores; SSTV no recibió cambios de implementación. Las pruebas nuevas incluyen XML/fechas/regiones, cadencia horaria de HamQSL incluso tras reinicio y actualización manual, cambios de estado sin duplicados, países y distancia independientes, NOAA/D-RAP/caché, geometría y cálculo/escala física de potencia y ancho.
 
 La app en ejecución descargó NOAA: Kp y D-RAP con fecha 13 de octubre 14:30 UTC, escalas 14:31 UTC y F10.7 del 12 de octubre 22:00 UTC; obtuvo 57 índices R12 de ITU. La muestra XML de HamQSL se descargó directamente y el parser verificó sus 4 grupos HF y 5 regiones VHF. El elemento de navegación apareció en el árbol de accesibilidad. El puente de control visual se desconectó después; no se completó la revisión visual del formulario, Band Info y gráficos. No se afirma calibración con contactos RF reales ni apertura local observada por spots.
 
@@ -375,7 +377,7 @@ El paquete conserva 51 WAV de los decodificadores y añade 12 mapas ionosférico
 
 ACARS VHF por audio AM se incorporó como helper arm64 separado. La app y el helper se compilaron en release, se abrió el paquete y pasó la firma ad hoc estricta del ZIP extraído. SSTV no recibió cambios de implementación.
 
-La suite completa aprobó **231 casos en 51 funciones**, en 2,010 s: los 220 anteriores y 11 ACARS. Después se añadió un caso de exportación JSON y la comprobación ACARS final aprobó **12 casos en 10 funciones**, incluyendo los anteriores. Son **232 casos distintos verificados**. [Suite completa](validation/release-tests.log), [ACARS y JSON](validation/acars-tests.log), [build](validation/release-build.log).
+La suite completa aprobó **231 casos en 51 funciones**, en 2,010 s: los 220 anteriores y 11 ACARS. Después se añadió un caso de exportación JSON y la comprobación ACARS final aprobó **12 casos en 10 funciones**, incluyendo los anteriores. Son **232 casos distintos verificados**. Los registros completos permanecen en el historial Git.
 
 ACARS incluye transmisión matemática independiente a 12/44,1/48 kHz, continuidad entre bloques y mensajes, CRC inválido rechazado, paridad reparada/rechazada, EOF, silencio, reinicios y cancelación del proceso propio. El remuestreador se compara por procesamiento completo y por bloques, con duración exacta. Las fuentes, contratos y límites se describen en [ACARS.md](ACARS.md).
 
@@ -393,7 +395,7 @@ Versión final del 13 de octubre de 2026, compilada en release para **arm64** y 
 
 ## Resultados actuales
 
-`script/test.sh --configuration release` terminó correctamente: **220 casos en 42 funciones**, 1,864 s de ejecución de pruebas. [Registro 0.5](validation/release-0.5-tests.log), [compilación 0.5](validation/release-0.5-build.log).
+`script/test.sh --configuration release` terminó correctamente: **220 casos en 42 funciones**, 1,864 s de ejecución de pruebas. Los registros completos permanecen en el historial Git.
 
 | Grupo | Casos |
 |---|---:|
@@ -419,7 +421,7 @@ Verificación local del 13 de octubre de 2026. Ejecutable **arm64**, configuraci
 
 ## Pruebas ejecutadas
 
-`./script/test.sh --configuration release` terminó correctamente: **106 casos**, agrupados en quince funciones de Swift Testing. El registro se conserva en [validation/release-0.4-tests.log](validation/release-tests.log).
+`./script/test.sh --configuration release` terminó correctamente: **106 casos**, agrupados en quince funciones de Swift Testing. El registro completo permanece en el historial Git.
 
 | Grupo | Casos | Comprobación |
 |---|---:|---|
