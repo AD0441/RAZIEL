@@ -39,8 +39,13 @@ public enum DecoderTool: String, CaseIterable, Codable, Sendable, Identifiable {
     case .drm: "dream-raziel"
     }
   }
-  public var usesIQ: Bool { [.ais, .sensors, .vdl2, .hfdl, .adsb].contains(self) }
-  public var isFreeDV: Bool { executableName == "freedv_rx" }
+  public var usesIQ: Bool { audioStaging == nil }
+  public var isFreeDV: Bool {
+    switch self {
+    case .freedv1600, .freedv700C, .freedv700D, .freedv700E: true
+    default: false
+    }
+  }
   public var contract: String {
     switch self {
     case .ais:

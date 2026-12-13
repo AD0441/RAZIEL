@@ -88,6 +88,7 @@ public enum DecoderToolJob {
     input: DecoderToolInput, executable: URL, directory: URL,
     progress: @escaping @Sendable (DecoderToolProgress) async -> Void = { _ in }
   ) async throws -> DecoderToolResult {
+    try Task.checkCancellation()
     try input.validate()
     guard executable.isFileURL, FileManager.default.isExecutableFile(atPath: executable.path),
       FileManager.default.isExecutableFile(atPath: "/usr/bin/sandbox-exec")
@@ -109,19 +110,15 @@ public enum DecoderToolJob {
       try encoder.encode(manifest).write(
         to: directory.appendingPathComponent("input.json"), options: .atomic)
     }
-    let staged: URL?
-    if input.tool.isFreeDV || input.tool == .drm
-      || [.packet300, .packet9600, .rs41, .m10, .m20, .dfm].contains(input.tool)
-    {
-      staged = directory.appendingPathComponent(
-        input.tool == .drm ? "input.pcm" : input.tool.isFreeDV ? "input.s16" : "input.wav")
-      try await prepareAudio(input: input, output: staged!)
-    } else {
-      staged = nil
-    }
-    defer { if let staged { try? FileManager.default.removeItem(at: staged) } }
+    let preparation = input.tool.audioStaging
+    let staged = preparation?.inputFile(in: directory)
+    // Register cleanup before the first await/read: preparation may fail halfway.
+    defer { preparation?.removeTemporaryFiles(in: directory) }
     var prepared = input
-    if [.rs41, .m10, .m20, .dfm].contains(input.tool), let staged { prepared.file = staged }
+    if let preparation, let staged {
+      try await preparation.prepare(input: input, output: staged)
+      prepared.file = staged
+    }
     let runner = ToolProcess(input: input, jobID: UUID().uuidString)
     let process = runner.process
     guard let rawPath = realpath(directory.path, nil) else { throw DecoderToolError.invalidInput }
@@ -183,7 +180,7 @@ public enum DecoderToolJob {
         let raw = directory.appendingPathComponent("voice.s16")
         let wav = directory.appendingPathComponent("voice.wav")
         if (try? raw.resourceValues(forKeys: [.fileSizeKey]).fileSize) ?? 0 > 0 {
-          try wrapPCM(raw: raw, wav: wav, rate: 8000)
+          try DecoderAudioStaging.wrapPCM(raw: raw, wav: wav, rate: 8000)
           try? FileManager.default.removeItem(at: raw)
           voice = wav
         }
@@ -196,71 +193,6 @@ public enum DecoderToolJob {
         directory: directory, exitCode: process.terminationStatus, progress: state, voiceURL: voice)
     } onCancel: {
       runner.cancel()
-    }
-  }
-  private static func prepareAudio(input: DecoderToolInput, output: URL) async throws {
-    let reader = try AudioFileReader(url: input.file, channel: input.audioChannel)
-    guard reader.duration <= 1800, input.tool != .drm || reader.sampleRate >= 48000 else { throw DecoderToolError.invalidInput }
-    let discriminator = [DecoderTool.rs41, .m10, .m20, .dfm, .packet9600].contains(input.tool)
-    guard !discriminator || reader.sampleRate >= (input.tool == .packet9600 ? 44100 : 48000) else {
-      throw DecoderToolError.invalidInput
-    }
-    let rate = input.tool.isFreeDV ? 8000.0 : 48000.0
-    let resampler = try StreamingAudioResampler(sampleRate: reader.sampleRate, outputRate: rate)
-    let raw =
-      input.tool.isFreeDV || input.tool == .drm
-      ? output : output.deletingPathExtension().appendingPathExtension("s16")
-    FileManager.default.createFile(atPath: raw.path, contents: nil)
-    let handle = try FileHandle(forWritingTo: raw)
-    defer { try? handle.close() }
-    func write(_ samples: [Float]) throws {
-      let pcm = samples.map { Int16(max(-1, min(1, $0.isFinite ? $0 : 0)) * 32767).littleEndian }
-      try pcm.withUnsafeBytes { try handle.write(contentsOf: Data($0)) }
-    }
-    while let samples = try reader.next() {
-      try Task.checkCancellation()
-      try write(resampler.process(samples))
-    }
-    try write(resampler.finish())
-    try handle.close()
-    if !input.tool.isFreeDV && input.tool != .drm {
-      try wrapPCM(raw: raw, wav: output, rate: Int(rate))
-      try FileManager.default.removeItem(at: raw)
-    }
-  }
-  private static func wrapPCM(raw: URL, wav: URL, rate: Int) throws {
-    let size = try raw.resourceValues(forKeys: [.fileSizeKey]).fileSize ?? 0
-    guard size > 0, size < 1_000_000_000, size % 2 == 0 else { throw DecoderToolError.invalidInput }
-    var header = Data("RIFF".utf8)
-    func u32(_ n: UInt32) {
-      var v = n.littleEndian
-      withUnsafeBytes(of: &v) { header.append(contentsOf: $0) }
-    }
-    func u16(_ n: UInt16) {
-      var v = n.littleEndian
-      withUnsafeBytes(of: &v) { header.append(contentsOf: $0) }
-    }
-    u32(UInt32(size + 36))
-    header.append(Data("WAVEfmt ".utf8))
-    u32(16)
-    u16(1)
-    u16(1)
-    u32(UInt32(rate))
-    u32(UInt32(rate * 2))
-    u16(2)
-    u16(16)
-    header.append(Data("data".utf8))
-    u32(UInt32(size))
-    FileManager.default.createFile(atPath: wav.path, contents: header)
-    let source = try FileHandle(forReadingFrom: raw)
-    let target = try FileHandle(forWritingTo: wav)
-    defer {
-      try? source.close()
-      try? target.close()
-    }
-    try target.seekToEnd()
-    while let data = try source.read(upToCount: 65536), !data.isEmpty {
-      try target.write(contentsOf: data)
     }
   }
 }

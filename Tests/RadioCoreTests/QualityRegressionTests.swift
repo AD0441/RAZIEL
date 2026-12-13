@@ -255,3 +255,20 @@ func qualityFailedAudioPreparationRemovesOnlyItsStaging(_ tool: DecoderTool) asy
   #expect(FileManager.default.fileExists(atPath: job.appendingPathComponent("input.json").path))
   #expect(try Data(contentsOf: inputURL) == original)
 }
+
+@Test func qualityCancelledFileJobDoesNotStartOrCreateArtifacts() async throws {
+  let root = try qualityDirectory()
+  defer { try? FileManager.default.removeItem(at: root) }
+  let input = root.appendingPathComponent("synthetic.cu8")
+  try Data(repeating: 128, count: 8).write(to: input)
+  let job = root.appendingPathComponent("job")
+  let task = Task {
+    while !Task.isCancelled { await Task.yield() }
+    return try await DecoderToolJob.run(
+      input: DecoderToolInput(tool: .sensors, file: input),
+      executable: URL(fileURLWithPath: "/usr/bin/true"), directory: job)
+  }
+  task.cancel()
+  await #expect(throws: CancellationError.self) { try await task.value }
+  #expect(!FileManager.default.fileExists(atPath: job.path))
+}
