@@ -9,9 +9,13 @@ final class LiveAudioInput {
     private var observer: NSObjectProtocol?
     private var generation = UUID()
     var configurationChanged: (@MainActor () -> Void)?
+    private let requestPermission: @MainActor () async -> Bool
+    init(requestPermission: @escaping @MainActor () async -> Bool = { await AVCaptureDevice.requestAccess(for: .audio) }) {
+        self.requestPermission = requestPermission
+    }
     func start(deviceID: UInt32 = 0, channel: AudioChannelSelection = .mix) async throws -> (ring: AudioSampleRing, sampleRate: Double, channels: Int) {
         stop()
-        let granted = await AVCaptureDevice.requestAccess(for: .audio)
+        let granted = await requestPermission()
         try Task.checkCancellation()
         guard granted else { throw RadioError.microphoneDenied }
         let engine = AVAudioEngine()

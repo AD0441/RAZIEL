@@ -272,3 +272,44 @@ func qualityFailedAudioPreparationRemovesOnlyItsStaging(_ tool: DecoderTool) asy
   await #expect(throws: CancellationError.self) { try await task.value }
   #expect(!FileManager.default.fileExists(atPath: job.path))
 }
+
+private actor QualityPermissionGate {
+  private var continuation: CheckedContinuation<Bool, Never>?
+  var waiting: Bool { continuation != nil }
+  func request() async -> Bool {
+    await withCheckedContinuation { continuation = $0 }
+  }
+  func resolve() {
+    continuation?.resume(returning: false)
+    continuation = nil
+  }
+}
+
+@Test @MainActor func qualityStoppedMicrophoneStartCannotResumeAfterPermission() async throws {
+  let permission = QualityPermissionGate()
+  let input = LiveAudioInput(requestPermission: { await permission.request() })
+  let start = Task { try await input.start() }
+  for _ in 0..<100 {
+    if await permission.waiting { break }
+    try await Task.sleep(for: .milliseconds(10))
+  }
+  #expect(await permission.waiting)
+  input.stop()
+  await permission.resolve()
+  await #expect(throws: CancellationError.self) { try await start.value }
+}
+
+@Test @MainActor func qualityCancelledMicrophoneStartDoesNotRequestPermission() async throws {
+  var requests = 0
+  let input = LiveAudioInput(requestPermission: {
+    requests += 1
+    return false
+  })
+  let start = Task {
+    while !Task.isCancelled { await Task.yield() }
+    return try await input.start()
+  }
+  start.cancel()
+  await #expect(throws: CancellationError.self) { try await start.value }
+  #expect(requests == 0)
+}
