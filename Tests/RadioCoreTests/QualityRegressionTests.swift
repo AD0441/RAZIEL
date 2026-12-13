@@ -1,0 +1,171 @@
+import Foundation
+import Testing
+
+@testable import RadioCore
+@testable import RadioWorkbench
+
+private func qualityDirectory() throws -> URL {
+  let url = FileManager.default.temporaryDirectory.appendingPathComponent(
+    "raziel-quality-regression-" + UUID().uuidString)
+  try FileManager.default.createDirectory(at: url, withIntermediateDirectories: true)
+  return url
+}
+private func pythonLiteral(_ text: String) throws -> String {
+  let encoder = JSONEncoder()
+  encoder.outputFormatting = .withoutEscapingSlashes
+  return String(decoding: try encoder.encode(text), as: UTF8.self)
+}
+private func waitForQualityMarker(_ marker: URL) async throws {
+  for _ in 0..<300 {
+    if FileManager.default.fileExists(atPath: marker.path) { return }
+    try await Task.sleep(for: .milliseconds(10))
+  }
+  Issue.record("The isolated helper did not reach its marker")
+  throw RadioError.invalidAudio
+}
+private actor QualityUpdates {
+  var terminal = false
+  var acarsCount = 0
+  func receive(_ update: RadioUpdate) {
+    terminal = terminal || update.finished
+    acarsCount = max(acarsCount, update.acarsMessages.count)
+  }
+}
+private enum FTXStall: CaseIterable { case afterEOF, neverRead }
+
+@Test(arguments: [RadioMode.ft8, .ft4], FTXStall.allCases)
+private func qualityFTXCancellationStopsTheActiveHelper(_ mode: RadioMode, stall: FTXStall)
+  async throws
+{
+  let root = try qualityDirectory()
+  defer { try? FileManager.default.removeItem(at: root) }
+  let marker = root.appendingPathComponent("started")
+  let helper = root.appendingPathComponent("ftx-helper.py")
+  let source = """
+    #!/usr/bin/python3
+    import signal,sys,time,pathlib
+    signal.signal(signal.SIGTERM,signal.SIG_IGN)
+    \(stall == .afterEOF ? "sys.stdin.buffer.read()" : "pass")
+    pathlib.Path(\(try pythonLiteral(marker.path))).write_text('ready')
+    time.sleep(8)
+    """
+  try source.write(to: helper, atomically: true, encoding: .utf8)
+  try FileManager.default.setAttributes([.posixPermissions: 0o700], ofItemAtPath: helper.path)
+  let fixture = try #require(
+    Bundle.module.url(
+      forResource: mode.rawValue + "_12000_cq_clean", withExtension: "wav", subdirectory: "Fixtures"
+    ))
+  let worker = RadioWorker(ftxExecutableURL: helper)
+  let updates = QualityUpdates()
+  let task = Task {
+    try await worker.decodeFile(url: fixture, mode: mode, settings: .init()) {
+      await updates.receive($0)
+    }
+  }
+  defer { task.cancel() }
+  try await waitForQualityMarker(marker)
+  try await Task.sleep(for: .milliseconds(100))
+  let started = ProcessInfo.processInfo.systemUptime
+  task.cancel()
+  await #expect(throws: CancellationError.self) { try await task.value }
+  let elapsed = ProcessInfo.processInfo.systemUptime - started
+  #expect(elapsed < 4.5, "Cancellation took \(elapsed) seconds")
+  #expect(await !updates.terminal)
+}
+
+@Test func qualityFTXTimingDoesNotInvalidateOtherModes() throws {
+  for invalid in [-1.0, Double.nan, Double.infinity] {
+    var settings = DecoderSettings()
+    settings.ftxStartSeconds = invalid
+    try settings.validated(sampleRate: 48000, mode: .morse)
+    try settings.validated(sampleRate: 48000, mode: .packet)
+    #expect(throws: RadioError.self) { try settings.validated(sampleRate: 48000, mode: .ft8) }
+    #expect(throws: RadioError.self) { try settings.validated(sampleRate: 48000, mode: .ft4) }
+  }
+}
+
+@Test @MainActor func qualityKiwiStartClearsPreviousCaptureState() async throws {
+  let root = try qualityDirectory()
+  defer { try? FileManager.default.removeItem(at: root) }
+  let suite = "raziel-quality-" + UUID().uuidString
+  let defaults = try #require(UserDefaults(suiteName: suite))
+  defer { defaults.removePersistentDomain(forName: suite) }
+  let preferences = AppPreferencesStore(defaults: defaults)
+  preferences.values.restoreSession = false
+  preferences.values.libraryPath = root.path
+  let receiver = ReceiverStore(
+    preferences: preferences, inputProfileURL: root.appendingPathComponent("profiles.json"))
+  receiver.progress = 0.9
+  receiver.captureSampleRate = 96000
+  receiver.sourceChannelCount = 2
+  receiver.sstvCalibration = SSTVCalibration(
+    clockPPM: 12, centerHz: 1900, syncLines: 20, jitterMilliseconds: 0.2)
+  receiver.selectedACARSMessage = UUID()
+  receiver.inputSource = .kiwi
+  receiver.kiwiConfiguration.endpoint = "invalid"
+  receiver.startLive()
+  defer { receiver.stop() }
+  #expect(
+    receiver.progress == 0 && receiver.captureSampleRate == 0 && receiver.sourceChannelCount == 0)
+  #expect(receiver.sstvCalibration == nil && receiver.selectedACARSMessage == nil)
+}
+
+@Test func qualityACARSPublishesWhileAudioSenderIsPaused() async throws {
+  let root = try qualityDirectory()
+  defer { try? FileManager.default.removeItem(at: root) }
+  let helper = root.appendingPathComponent("acars-helper.py")
+  let release = root.appendingPathComponent("release")
+  let updates = QualityUpdates()
+  let source = """
+    #!/usr/bin/python3
+    import sys,time,pathlib,json
+    sys.stdin.buffer.read(4096)
+    marker=pathlib.Path(\(try pythonLiteral(release.path)))
+    deadline=time.monotonic()+5
+    while not marker.exists() and time.monotonic()<deadline:time.sleep(.01)
+    print(json.dumps({'timestamp':1700000000,'mode':'2','registration':'.TEST01','ack':'!','label':'H1','block':'A','payload':'SYNTHETIC','endBlock':3,'parityCorrections':0,'levelDB':-20}),flush=True)
+    sys.stdin.buffer.read()
+    """
+  try source.write(to: helper, atomically: true, encoding: .utf8)
+  try FileManager.default.setAttributes([.posixPermissions: 0o700], ofItemAtPath: helper.path)
+  let worker = RadioWorker(acarsExecutableURL: helper)
+  let ring = try AudioSampleRing()
+  ring.writeMono([Float](repeating: 0, count: 8192))
+  let task = Task {
+    try await worker.decodeLive(ring: ring, sampleRate: 48000, mode: .acars, settings: .init()) {
+      update in
+      await updates.receive(update)
+      if !FileManager.default.fileExists(atPath: release.path) { try? Data().write(to: release) }
+    }
+  }
+  defer {
+    task.cancel()
+    ring.finish()
+  }
+  for _ in 0..<200 {
+    if await updates.acarsCount == 1 { break }
+    try await Task.sleep(for: .milliseconds(10))
+  }
+  #expect(await updates.acarsCount == 1 && !ring.isFinished)
+  task.cancel()
+  await #expect(throws: CancellationError.self) { try await task.value }
+}
+
+@Test @MainActor func qualityEventImportBenchmark() {
+  let now = Date()
+  let events = (0..<5000).map { index in
+    ReceptionEvent(
+      id: "quality-\(index)", source: "Synthetic", sourceKind: .imported, protocolName: "TEST",
+      entityID: "LAB", receivedAt: now.addingTimeInterval(-Double(index)),
+      message: "Synthetic event", integrity: "unverified")
+  }
+  var times: [Double] = []
+  for _ in 0..<3 {
+    let store = ReceptionEventStore()
+    let start = ProcessInfo.processInfo.systemUptime
+    for event in events { store.ingest(event) }
+    times.append((ProcessInfo.processInfo.systemUptime - start) * 1000)
+    #expect(store.events.count == 5000)
+  }
+  print("QUALITY_EVENT_IMPORT_MS=\(times)")
+}

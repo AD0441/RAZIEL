@@ -135,7 +135,7 @@ extension RadioWorker {
     }
     static func nextFTXSlot(after date: Date, seconds: Double) -> Date { Date(timeIntervalSince1970: (floor(date.timeIntervalSince1970 / seconds) + 1) * seconds) }
     private func decodeFTX(_ samples: [Float], mode: RadioMode, settings: DecoderSettings) throws -> [AudioEngineRecord] {
-        let process = try ExternalAudioEngine(mode: mode, settings: settings)
+        let process = try ExternalAudioEngine(mode: mode, settings: settings, executableURL: ftxExecutableURL)
         defer { process.cancel() }
         try process.write(samples)
         return try process.finish().records

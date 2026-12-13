@@ -25,6 +25,12 @@ struct RadioUpdate: Sendable {
 }
 
 actor RadioWorker {
+    let ftxExecutableURL: URL?
+    let acarsExecutableURL: URL?
+    init(ftxExecutableURL: URL? = nil, acarsExecutableURL: URL? = nil) {
+        self.ftxExecutableURL = ftxExecutableURL
+        self.acarsExecutableURL = acarsExecutableURL
+    }
     var visualFramesPerSecond = 25.0
     func configureVisualization(maximumFPS: Double) { visualFramesPerSecond = maximumFPS.isFinite ? min(25, max(5, maximumFPS)) : 25 }
 
@@ -139,7 +145,7 @@ actor RadioWorker {
     private func decodeACARSFile(url: URL, settings: DecoderSettings, update: @Sendable (RadioUpdate) async -> Void) async throws {
         let reader = try AudioFileReader(url: url, channel: settings.audioChannel)
         let resampler = try ACARSAudioResampler(sampleRate: reader.sampleRate)
-        let session = try ACARSProcess(), spectrum = SpectrumAnalyzer()
+        let session = try ACARSProcess(executableURL: acarsExecutableURL), spectrum = SpectrumAnalyzer()
         let started = ProcessInfo.processInfo.systemUptime
         let detail = "\(Int(reader.sampleRate)) Hz · \(reader.channelCount) canal(es) · \(settings.audioChannel.label) · \(String(format: "%.1f", reader.duration)) s"
         var lastUpdate = started - 1, frame: SpectrumFrame?
@@ -163,7 +169,7 @@ actor RadioWorker {
     }
 
     private func decodeACARSLive(ring: AudioSampleRing, sampleRate: Double, settings: DecoderSettings, source: String, visualize: (@Sendable (SpectrumFrame) -> Void)?, update: @Sendable (RadioUpdate) async -> Void) async throws {
-        var session = try ACARSProcess()
+        var session = try ACARSProcess(executableURL: acarsExecutableURL)
         var resampler = try ACARSAudioResampler(sampleRate: sampleRate)
         let spectrum = SpectrumAnalyzer()
         let liveSpectrum = LiveSpectrumAnalyzer(sampleRate: sampleRate, maximumFramesPerSecond: visualFramesPerSecond)
@@ -187,7 +193,7 @@ actor RadioWorker {
                 if ring.dropped != previousDrop {
                     liveSpectrum.reset()
                     retained = Array((retained + session.snapshot.messages).suffix(100)); session.cancel()
-                    session = try ACARSProcess(); resampler = try ACARSAudioResampler(sampleRate: sampleRate)
+                    session = try ACARSProcess(executableURL: acarsExecutableURL); resampler = try ACARSAudioResampler(sampleRate: sampleRate)
                     previousDrop = ring.dropped
                 }
                 let samples = Array(storage.prefix(count))
