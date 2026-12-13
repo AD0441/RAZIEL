@@ -1,3 +1,17 @@
+# RAZIEL 0.18.1 · calidad y rendimiento
+
+**13 de diciembre de 2026 · código revisado:** suite Release arm64 con **329 funciones registradas, 320 aprobadas, nueve omitidas y cero fallos**, 18,769 s tras compilar; 21 controles C HF aprobados. El código de la suite es `d858ae4e39affc57ac9d8046e45808024079083b`. Se reutilizaron los helpers instalados 0.18.0 durante esa revisión; el empaquetado posterior recompila los motores desde las fuentes fijadas.
+
+Se comprueban cancelación FT8/FT4 con archivo/ring y helper bloqueado, mensajes ACARS sin nuevo PCM, rechazo de arranques obsoletos, aislamiento del micrófono con permiso simulado, lotes de eventos y limpieza tras error/cancelación de preparación. Una mutación de la guarda hizo fallar la prueba correspondiente y se restauró antes de la pasada final. No se repitió recepción física. Dos plazos Debug fallaron bajo carga y pasan aislados y en Release; no se cambiaron para ocultarlos.
+
+5.000 eventos en M1/Debug: mediana **2.009,25 → 4,57 ms**, tres mediciones de validación/ingestión/orden; excluye lectura JSON, renderizado y latencia RF. El ensayo no mide FPS del waterfall.
+
+El ZIP extraído pasa integridad y firma estricta: **29 objetos Mach-O con arm64**, dependencias del sistema o del bundle, **79 WAV idénticos a sus fixtures**, idiomas ES/EN y 14 archivos de fuentes/licencias. Todos los motores nativos se recompilaron desde las fuentes fijadas. Los ejecutables extraídos recuperan los valores esperados en AIS, sensores, ADS-B, FT8, FT4, ACARS y POCSAG; FT8/FT4 con silencio no producen mensajes. Son nueve comprobaciones offline del artefacto, adicionales a la suite de revisión.
+
+**Instalación:** `/Applications/RAZIEL.app`, 0.18.1/build 35, coincide archivo por archivo y enlaces simbólicos con el ZIP extraído y pasa firma estricta. Durante la sustitución se conservaron los 3.417 archivos de biblioteca y las preferencias. Se abrió la nueva app sin iniciar audio. La revisión visual queda pendiente: el kernel de control de pantalla no pudo preparar su sandbox por una raíz de escritura con enlace simbólico; no se alteró la configuración de Codex.
+
+[Revisión de los cinco ejes y límites](CODE-QUALITY-2026-12.md) · [Notas ES/EN](RELEASE-0.18.1.md) · [Registro de entrega](validation/release-0.18.1.json).
+
 # RAZIEL 0.18.0 · integración experimental
 
 **Limpieza del proyecto · 5 de diciembre de 2026:** `dist/` conserva únicamente los ZIP 0.18.0 y 0.17.0 y el checksum actual; las copias `.app` duplicadas se retiraron tras contrastar todos sus archivos con sus ZIP. La app instalada, las fuentes, los fixtures y los resúmenes de validación se conservan. Se retiraron 25 transcripciones antiguas de compilación/pruebas; los originales siguen en el historial Git y los enlaces vigentes apuntan a los resúmenes.

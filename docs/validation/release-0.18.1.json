@@ -1,0 +1,325 @@
+{
+  "product": "RAZIEL",
+  "version": "0.18.1",
+  "build": 35,
+  "date": "2026-12-13",
+  "status": "installed-package-verified; publication-pending",
+  "reviewedCodeCommit": "d858ae4e39affc57ac9d8046e45808024079083b",
+  "tests": {
+    "registered": 329,
+    "passed": 320,
+    "skipped": 9,
+    "failures": 0,
+    "seconds": 18.769,
+    "hfCChecks": 21,
+    "configuration": "Release arm64",
+    "swift": "6.4.2",
+    "helperSource": "Verified installed 0.18.0 helpers for the full code-review suite; wrappers and fixture generators rebuilt from source.",
+    "omissions": "External DMR/DSD and independent corpus, two network services, optional visualization benchmark.",
+    "mutation": "Batch validation guard inverted: intended regression test failed; original bytes restored before final full suite.",
+    "debugTiming": "Two full-Debug timing failures under load (POCSAG/TCP); both passed in isolated Debug and full Release. Deadlines unchanged.",
+    "physicalRFTest": false
+  },
+  "eventBenchmark": {
+    "events": 5000,
+    "platform": "Apple M1",
+    "configuration": "Debug",
+    "samples": 3,
+    "medianBeforeMilliseconds": 2009.25,
+    "medianAfterMilliseconds": 4.57,
+    "scope": "validation, ingestion and sorting in memory",
+    "excluded": [
+      "JSON reading",
+      "rendering",
+      "FPS",
+      "RF latency"
+    ]
+  },
+  "review": "docs/CODE-QUALITY-2026-12.md",
+  "limits": [
+    "Experimental 0.18 integrations retain their existing limitations.",
+    "No new physical RF or microphone reception test.",
+    "No Developer ID signature or notarization.",
+    "Sparkle channel remains on 0.17.0."
+  ],
+  "package": {
+    "version": "0.18.1",
+    "build": 35,
+    "sha256": "6a6d6f14922ef040055c6d0be5db0408a683fdf755d9f0ac7417fff14db69162",
+    "bytes": 239316682,
+    "zipIntegrity": true,
+    "signature": "ad-hoc; deep strict verified",
+    "machO": [
+      {
+        "path": "Contents/Frameworks/Sparkle.framework/Versions/B/Autoupdate",
+        "arch": "x86_64 arm64",
+        "minimumOS": [
+          "12.0"
+        ]
+      },
+      {
+        "path": "Contents/Frameworks/Sparkle.framework/Versions/B/Sparkle",
+        "arch": "x86_64 arm64",
+        "minimumOS": [
+          "12.0"
+        ]
+      },
+      {
+        "path": "Contents/Frameworks/Sparkle.framework/Versions/B/Updater.app/Contents/MacOS/Updater",
+        "arch": "x86_64 arm64",
+        "minimumOS": [
+          "12.0"
+        ]
+      },
+      {
+        "path": "Contents/Frameworks/Sparkle.framework/Versions/B/XPCServices/Downloader.xpc/Contents/MacOS/Downloader",
+        "arch": "x86_64 arm64",
+        "minimumOS": [
+          "12.0"
+        ]
+      },
+      {
+        "path": "Contents/Frameworks/Sparkle.framework/Versions/B/XPCServices/Installer.xpc/Contents/MacOS/Installer",
+        "arch": "x86_64 arm64",
+        "minimumOS": [
+          "12.0"
+        ]
+      },
+      {
+        "path": "Contents/MacOS/AIS-catcher",
+        "arch": "arm64",
+        "minimumOS": [
+          "14.0"
+        ]
+      },
+      {
+        "path": "Contents/MacOS/RAZIEL",
+        "arch": "arm64",
+        "minimumOS": [
+          "14.0"
+        ]
+      },
+      {
+        "path": "Contents/MacOS/acars-helper",
+        "arch": "arm64",
+        "minimumOS": [
+          "14.0"
+        ]
+      },
+      {
+        "path": "Contents/MacOS/ale-helper",
+        "arch": "arm64",
+        "minimumOS": [
+          "14.0"
+        ]
+      },
+      {
+        "path": "Contents/MacOS/atest",
+        "arch": "arm64",
+        "minimumOS": [
+          "14.0"
+        ]
+      },
+      {
+        "path": "Contents/MacOS/cw-helper",
+        "arch": "arm64",
+        "minimumOS": [
+          "15.0"
+        ]
+      },
+      {
+        "path": "Contents/MacOS/dfm09mod",
+        "arch": "arm64",
+        "minimumOS": [
+          "14.0"
+        ]
+      },
+      {
+        "path": "Contents/MacOS/dream-raziel",
+        "arch": "arm64",
+        "minimumOS": [
+          "14.0"
+        ]
+      },
+      {
+        "path": "Contents/MacOS/dsc-helper",
+        "arch": "arm64",
+        "minimumOS": [
+          "14.0"
+        ]
+      },
+      {
+        "path": "Contents/MacOS/freedv_rx",
+        "arch": "arm64",
+        "minimumOS": [
+          "14.0"
+        ]
+      },
+      {
+        "path": "Contents/MacOS/ftx-helper",
+        "arch": "arm64",
+        "minimumOS": [
+          "14.0"
+        ]
+      },
+      {
+        "path": "Contents/MacOS/itm-helper",
+        "arch": "arm64",
+        "minimumOS": [
+          "14.0"
+        ]
+      },
+      {
+        "path": "Contents/MacOS/libitm.dylib",
+        "arch": "arm64",
+        "minimumOS": [
+          "14.0"
+        ]
+      },
+      {
+        "path": "Contents/MacOS/libp372.dylib",
+        "arch": "arm64",
+        "minimumOS": [
+          "14.0"
+        ]
+      },
+      {
+        "path": "Contents/MacOS/libp533.dylib",
+        "arch": "arm64",
+        "minimumOS": [
+          "14.0"
+        ]
+      },
+      {
+        "path": "Contents/MacOS/m10m20mod",
+        "arch": "arm64",
+        "minimumOS": [
+          "14.0"
+        ]
+      },
+      {
+        "path": "Contents/MacOS/m10mod",
+        "arch": "arm64",
+        "minimumOS": [
+          "14.0"
+        ]
+      },
+      {
+        "path": "Contents/MacOS/mt63-helper",
+        "arch": "arm64",
+        "minimumOS": [
+          "14.0"
+        ]
+      },
+      {
+        "path": "Contents/MacOS/multimon-helper",
+        "arch": "arm64",
+        "minimumOS": [
+          "14.0"
+        ]
+      },
+      {
+        "path": "Contents/MacOS/olivia-helper",
+        "arch": "arm64",
+        "minimumOS": [
+          "14.0"
+        ]
+      },
+      {
+        "path": "Contents/MacOS/propagation-helper",
+        "arch": "arm64",
+        "minimumOS": [
+          "14.0"
+        ]
+      },
+      {
+        "path": "Contents/MacOS/rs41mod",
+        "arch": "arm64",
+        "minimumOS": [
+          "14.0"
+        ]
+      },
+      {
+        "path": "Contents/MacOS/rtl_433",
+        "arch": "arm64",
+        "minimumOS": [
+          "14.0"
+        ]
+      },
+      {
+        "path": "Contents/MacOS/xng",
+        "arch": "arm64",
+        "minimumOS": [
+          "14.0"
+        ]
+      }
+    ],
+    "examples": 79,
+    "resourcesMatchSource": true,
+    "sourceArchives": 14
+  },
+  "extractedEngineChecks": [
+    {
+      "mode": "ais",
+      "exit": 0,
+      "stdoutBytes": 5844
+    },
+    {
+      "mode": "sensors",
+      "exit": 0,
+      "stdoutBytes": 363
+    },
+    {
+      "mode": "adsb",
+      "exit": 0,
+      "stdoutBytes": 1269
+    },
+    {
+      "mode": "ft8",
+      "exit": 0,
+      "stdoutBytes": 103,
+      "records": 1
+    },
+    {
+      "mode": "ft8-silence",
+      "exit": 0,
+      "stdoutBytes": 0
+    },
+    {
+      "mode": "ft4",
+      "exit": 0,
+      "stdoutBytes": 103,
+      "records": 1
+    },
+    {
+      "mode": "ft4-silence",
+      "exit": 0,
+      "stdoutBytes": 0
+    },
+    {
+      "mode": "acars",
+      "exit": 0,
+      "stdoutBytes": 438
+    },
+    {
+      "mode": "pocsag",
+      "exit": 0,
+      "stdoutBytes": 106,
+      "records": 1
+    }
+  ],
+  "nativeBuild": "All distributed native engines rebuilt from pinned vendored sources with temporary Rust 1.100.1 and protoc 36.2; dependencies and lockfiles unchanged.",
+  "installation": {
+    "path": "/Applications/RAZIEL.app",
+    "version": "0.18.1",
+    "build": 35,
+    "filesIdenticalToExtractedPackage": true,
+    "signatureVerified": true,
+    "libraryFilesPreserved": 3417,
+    "preferencesUnchangedDuringCopy": true
+  },
+  "visualReview": {
+    "status": "pending",
+    "reason": "Codex screen-control kernel could not prepare its sandbox because a configured writable root contains a symlink. No Codex configuration was changed."
+  }
+}
