@@ -41,10 +41,7 @@ public enum DecoderTool: String, CaseIterable, Codable, Sendable, Identifiable {
   }
   public var usesIQ: Bool { audioStaging == nil }
   public var isFreeDV: Bool {
-    switch self {
-    case .freedv1600, .freedv700C, .freedv700D, .freedv700E: true
-    default: false
-    }
+    if case .freeDV? = audioStaging { true } else { false }
   }
   public var contract: String {
     switch self {

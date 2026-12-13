@@ -152,6 +152,7 @@ public enum DecoderToolJob {
       runner.output.fileHandleForReading.readabilityHandler = nil
       runner.errors.fileHandleForReading.readabilityHandler = nil
     }
+    try Task.checkCancellation()
     try process.run()
     return try await withTaskCancellationHandler {
       let deadline = ProcessInfo.processInfo.systemUptime + 1800

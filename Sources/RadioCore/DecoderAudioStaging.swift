@@ -95,6 +95,7 @@ enum DecoderAudioStaging {
     }
     try target.seekToEnd()
     while let data = try source.read(upToCount: 65536), !data.isEmpty {
+      try Task.checkCancellation()
       try target.write(contentsOf: data)
     }
   }
