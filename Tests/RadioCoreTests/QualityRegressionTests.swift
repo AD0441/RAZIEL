@@ -275,11 +275,14 @@ func qualityFailedAudioPreparationRemovesOnlyItsStaging(_ tool: DecoderTool) asy
 
 private actor QualityPermissionGate {
   private var continuation: CheckedContinuation<Bool, Never>?
+  private var resolved = false
   var waiting: Bool { continuation != nil }
   func request() async -> Bool {
-    await withCheckedContinuation { continuation = $0 }
+    if resolved { return false }
+    return await withCheckedContinuation { continuation = $0 }
   }
   func resolve() {
+    resolved = true
     continuation?.resume(returning: false)
     continuation = nil
   }
