@@ -7,19 +7,19 @@ extension RadioWorker {
         try settings.validated(sampleRate: reader.sampleRate, mode: mode)
         let rate = mode.engineSampleRate
         let resampler = try StreamingAudioResampler(sampleRate: reader.sampleRate, outputRate: rate)
-        let ftx = mode == .ft8 || mode == .ft4
+        let ftx = mode.isFTX
         let voice = mode == .digitalVoice ? FileManager.default.temporaryDirectory.appendingPathComponent("RadioWorkbench-voice-\(UUID().uuidString).wav") : nil
         let engine = ftx ? nil : try ExternalAudioEngine(mode: mode, settings: settings, voiceURL: voice, voiceOutput: voiceOutput)
         defer { if mode == .digitalVoice { engine?.finishVoice() } else { engine?.cancel() } }
         var buffer: [Float] = [], records: [AudioEngineRecord] = [], last = 0.0, frame: SpectrumFrame?
         let spectrum = SpectrumAnalyzer(), window = Int((mode == .ft4 ? 7.5 : 15) * rate)
-        var skip = Int(settings.ftxStartSeconds * rate), elapsedSamples = 0
-        func consume(_ samples: [Float]) throws {
+        var skip = ftx ? Int(settings.ftxStartSeconds * rate) : 0, elapsedSamples = 0
+        func consume(_ samples: [Float]) async throws {
             if ftx {
                 let drop = min(skip, samples.count); skip -= drop
                 buffer.append(contentsOf: samples.dropFirst(drop))
                 while buffer.count >= window {
-                    records += try decodeFTX(Array(buffer.prefix(window)), mode: mode, settings: settings)
+                    records += try await decodeFTX(Array(buffer.prefix(window)), mode: mode, settings: settings)
                     records = Array(records.suffix(200)); buffer.removeFirst(window)
                 }
             } else { try engine?.write(samples) }
@@ -35,20 +35,22 @@ extension RadioWorker {
                     if delay > 0 { try await Task.sleep(for: .seconds(delay)) }
                 }
                 if mode == .digitalVoice && Double(elapsedSamples) / reader.sampleRate > 1800 { throw AudioEngineError.failed("Límite de 30 minutos por sesión de voz. Divide el archivo antes de continuar.") }
-                try consume(resampler.process(samples))
+                try await consume(resampler.process(samples))
                 let now = ProcessInfo.processInfo.systemUptime
                 if now - last >= 0.2 {
                     frame = spectrum.analyze(samples, sampleRate: reader.sampleRate)
                     let snapshot = engine?.snapshot
-                    await update(RadioUpdate(text: ftx ? records.map(\.monitorLine).joined(separator: "\n") : snapshot?.text ?? "", frame: frame, progress: reader.progress,
+                    try Task.checkCancellation()
+                await update(RadioUpdate(text: ftx ? records.map(\.monitorLine).joined(separator: "\n") : snapshot?.text ?? "", frame: frame, progress: reader.progress,
                         source: url.lastPathComponent, detail: engineDetail(mode, settings: settings, snapshot: snapshot), channelCount: reader.channelCount, engineRecords: ftx ? records : snapshot?.records ?? [], voiceURL: voice, dmrStatus: snapshot?.dmrStatus, voiceFrames: snapshot?.voiceFrames ?? 0))
                     last = now
                 }
             }
-            try consume(resampler.finish())
+            try await consume(resampler.finish())
             // A WAV may end before the slot boundary; do not silently discard its final transmission.
-            if ftx && buffer.count > Int(rate) { records += try decodeFTX(buffer, mode: mode, settings: settings); records = Array(records.suffix(200)) }
+            if ftx && buffer.count > Int(rate) { records += try await decodeFTX(buffer, mode: mode, settings: settings); records = Array(records.suffix(200)) }
             let result = try engine?.finish()
+            try Task.checkCancellation()
             await update(RadioUpdate(text: ftx ? records.map(\.monitorLine).joined(separator: "\n") : result?.text ?? "", frame: frame, progress: 1,
                 source: url.lastPathComponent, detail: engineDetail(mode, settings: settings, snapshot: result), finished: true, channelCount: reader.channelCount,
                 engineRecords: ftx ? records : result?.records ?? [], voiceURL: voice, dmrStatus: result?.dmrStatus, voiceFrames: result?.voiceFrames ?? 0))
@@ -56,7 +58,7 @@ extension RadioWorker {
     }
     func decodeAdditionalLive(ring: AudioSampleRing, sampleRate: Double, mode: RadioMode, settings: DecoderSettings, source: String, voiceOutput: (@Sendable (DigitalVoicePCMChunk) -> Void)?, visualize: (@Sendable (SpectrumFrame) -> Void)?, update: @Sendable (RadioUpdate) async -> Void) async throws {
         try settings.validated(sampleRate: sampleRate, mode: mode)
-        let ftx = mode == .ft8 || mode == .ft4, rate = mode.engineSampleRate
+        let ftx = mode.isFTX, rate = mode.engineSampleRate
         var voice = mode == .digitalVoice ? FileManager.default.temporaryDirectory.appendingPathComponent("RadioWorkbench-voice-\(UUID().uuidString).wav") : nil
         var engine = ftx ? nil : try ExternalAudioEngine(mode: mode, settings: settings, voiceURL: voice, voiceOutput: voiceOutput)
         var resampler = try StreamingAudioResampler(sampleRate: sampleRate, outputRate: rate)
@@ -78,7 +80,7 @@ extension RadioWorker {
                 if ftx {
                     let drop = min(skip, tail.count); buffer.append(contentsOf: tail.dropFirst(drop))
                     if buffer.count > Int(rate) {
-                        var decoded = try decodeFTX(buffer, mode: mode, settings: settings)
+                        var decoded = try await decodeFTX(buffer, mode: mode, settings: settings)
                         for index in decoded.indices { decoded[index].slotUTC = slot }
                         records = Array((records + decoded).suffix(200))
                     }
@@ -113,7 +115,7 @@ extension RadioWorker {
                 if ftx {
                     let drop = min(skip, mapped.count); skip -= drop; buffer.append(contentsOf: mapped.dropFirst(drop))
                     while buffer.count >= window {
-                        var decoded = try decodeFTX(Array(buffer.prefix(window)), mode: mode, settings: settings)
+                        var decoded = try await decodeFTX(Array(buffer.prefix(window)), mode: mode, settings: settings)
                         for index in decoded.indices { decoded[index].slotUTC = slot }
                         records = Array((records + decoded).suffix(200)); buffer.removeFirst(window); slot = slot.addingTimeInterval(seconds)
                     }
@@ -134,14 +136,21 @@ extension RadioWorker {
         }
     }
     static func nextFTXSlot(after date: Date, seconds: Double) -> Date { Date(timeIntervalSince1970: (floor(date.timeIntervalSince1970 / seconds) + 1) * seconds) }
-    private func decodeFTX(_ samples: [Float], mode: RadioMode, settings: DecoderSettings) throws -> [AudioEngineRecord] {
+    private func decodeFTX(_ samples: [Float], mode: RadioMode, settings: DecoderSettings) async throws -> [AudioEngineRecord] {
+        try Task.checkCancellation()
         let process = try ExternalAudioEngine(mode: mode, settings: settings, executableURL: ftxExecutableURL)
         defer { process.cancel() }
-        try process.write(samples)
-        return try process.finish().records
+        return try await withTaskCancellationHandler {
+            try Task.checkCancellation()
+            try process.write(samples)
+            try Task.checkCancellation()
+            let records = try process.finish().records
+            try Task.checkCancellation()
+            return records
+        } onCancel: { process.cancel() }
     }
     private func engineDetail(_ mode: RadioMode, settings: DecoderSettings, snapshot: ExternalEngineSnapshot?) -> String {
-        if mode == .ft8 || mode == .ft4 { return "ft8_lib · LDPC + CRC · puntuación de sincronía; SNR no estimado" }
+        if mode.isFTX { return "ft8_lib · LDPC + CRC · puntuación de sincronía; SNR no estimado" }
         if mode == .digitalVoice { return "DSD-neo · \(settings.digitalVoiceProtocol.rawValue)" + (settings.digitalVoiceProtocol == .dmr ? " · \(settings.dmrSlotSelection.title)" : "") + " · voz WAV disponible al detener · solo canal sintonizado" }
         if mode == .gmdss { return "DSC · \(settings.dscVariant.title) · tramas con ECC válido · interpretación parcial" }
         if mode == .olivia { return "Olivia · \(settings.oliviaVariant.title) · PCM 8000 Hz · FEC, sin CRC de mensaje" }

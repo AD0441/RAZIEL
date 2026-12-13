@@ -163,15 +163,16 @@ public final class ExternalAudioEngine: @unchecked Sendable {
         return snapshot
     }
     public func cancel() {
-        close()
         lock.lock(); let first = !cancellationRequested; cancellationRequested = true; lock.unlock()
-        guard first, process.isRunning else { return }
-        process.terminate()
-        // Only this owned child is affected. Never leave a decoder that ignores
-        // both EOF and SIGTERM running after cancellation.
-        DispatchQueue.global(qos: .utility).asyncAfter(deadline: .now() + 2) { [self] in
-            if process.isRunning { _ = Darwin.kill(process.processIdentifier, SIGKILL) }
+        if first, process.isRunning {
+            process.terminate()
+            // Signal before closing: a full stdin pipe can hold FileHandle's lock
+            // during write. Killing this owned child releases that blocked writer.
+            DispatchQueue.global(qos: .utility).asyncAfter(deadline: .now() + 2) { [self] in
+                if process.isRunning { _ = Darwin.kill(process.processIdentifier, SIGKILL) }
+            }
         }
+        close()
     }
     public func finishVoice() { close(); if ended.wait(timeout: .now() + 2) != .success { cancel() } }
     deinit { cancel(); output.fileHandleForReading.readabilityHandler = nil; errors.fileHandleForReading.readabilityHandler = nil }

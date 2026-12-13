@@ -4,6 +4,7 @@ public enum RadioMode: String, CaseIterable, Identifiable, Codable, Sendable {
     case olivia, morse, ft8, ft4, digitalVoice, rtty, psk31, dtmf, bitAnalysis, pocsag, flex, fiveTones
     case wefax, satelliteAPT, sstv, sitorA, navtex, acars, packet, ale, hell, mt63, gmdss, dgps, loran, globeWireless, selectiveTones
     public var id: String { rawValue }
+    public var isFTX: Bool { self == .ft8 || self == .ft4 }
     public var title: String {
         switch self {
         case .olivia: "Olivia"
@@ -175,7 +176,9 @@ public struct DecoderSettings: Codable, Equatable, Sendable {
               mode != .satelliteAPT || sampleRate >= 11025 else {
             throw RadioError.invalidSettings
         }
-        guard ftxStartSeconds.isFinite, (0...86400).contains(ftxStartSeconds) else { throw RadioError.invalidSettings }
+        if mode.isFTX {
+            guard ftxStartSeconds.isFinite, (0...86400).contains(ftxStartSeconds) else { throw RadioError.invalidSettings }
+        }
         if mode == .digitalVoice && sampleRate < 48000 { throw RadioError.invalidSettings }
         if mode == .gmdss && (sampleRate < 8000 || (dscVariant == .mfHF && (frequency < 100 || frequency + 85 >= sampleRate / 2))) { throw RadioError.invalidSettings }
         if mode == .ale && sampleRate < 8000 { throw RadioError.invalidSettings }
