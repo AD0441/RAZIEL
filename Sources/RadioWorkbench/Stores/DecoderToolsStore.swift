@@ -106,7 +106,7 @@ import RadioCore
           await MainActor.run {
             self?.log = progress.log
             self?.events = progress.events
-            for event in progress.events { store?.ingest(event) }
+            store?.ingest(progress.events)
           }
         }
         self.result = result

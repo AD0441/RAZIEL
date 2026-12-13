@@ -408,21 +408,24 @@ final class ReceiverStore {
         if progress != value.progress { progress = value.progress }
         if source != value.source { source = value.source }
         let kind: ReceptionEventSource = live ? (inputSource == .kiwi ? .internet : inputSource == .tcp ? .networkAudio : .audioLive) : .audioFile
+        var positionedEvents: [ReceptionEvent] = []
         for packet in value.packetReceptions {
             if let point = packet.position {
-                receptionEvents.ingest(ReceptionEvent(id: "packet|" + packet.id.uuidString, source: value.source, sourceKind: kind,
+                positionedEvents.append(ReceptionEvent(id: "packet|" + packet.id.uuidString, source: value.source, sourceKind: kind,
                     protocolName: "APRS", entityID: point.id, receivedAt: packet.receivedAt,
                     latitude: point.latitude, longitude: point.longitude, message: packet.monitorLine, integrity: "Trama AX.25 UI con CRC verificado; hora de captura desconocida para archivos."))
             }
         }
         for message in value.acarsMessages {
             if let point = message.aircraftPosition {
-                receptionEvents.ingest(ReceptionEvent(id: "acars|" + message.id.uuidString, source: value.source, sourceKind: kind,
+                positionedEvents.append(ReceptionEvent(id: "acars|" + message.id.uuidString, source: value.source, sourceKind: kind,
                     protocolName: "ACARS", entityID: message.tail.isEmpty ? "Sin matrícula" : message.tail, receivedAt: message.decodedAt,
                     latitude: point.latitude, longitude: point.longitude, message: message.body,
                     integrity: "CRC ACARS verificado; posición ADS-C interpretada por libacars; no confirma identidad ni fecha de captura del archivo."))
             }
         }
+
+        receptionEvents.ingest(positionedEvents)
 
         if mode == .acars {
             acarsMessages = value.acarsMessages

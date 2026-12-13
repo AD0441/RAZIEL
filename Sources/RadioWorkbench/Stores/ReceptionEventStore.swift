@@ -4,7 +4,7 @@ import Observation
 import RadioCore
 
 @MainActor @Observable final class ReceptionEventStore {
-    var events: [ReceptionEvent] = []
+    private(set) var events: [ReceptionEvent] = []
     var selectedID: String?
     var sourceFilter = "Todas"
     var status = "Las posiciones aparecen al recibir mensajes con coordenadas."
@@ -18,10 +18,22 @@ import RadioCore
         var tracks: Set<String> = []
         return visible.filter { $0.location != nil && tracks.insert($0.trackID).inserted }
     }
-    func ingest(_ event: ReceptionEvent) {
-        guard (try? event.validated()) != nil, seen.insert(event.id).inserted else { return }
-        events.append(event); events.sort { $0.receivedAt > $1.receivedAt }
-        if events.count > 5000 { events.removeLast(events.count - 5000); seen = Set(events.map(\.id)) }
+    func ingest(_ event: ReceptionEvent) { ingest([event]) }
+    func ingest(_ incoming: [ReceptionEvent]) {
+        let now = Date()
+        var accepted: [ReceptionEvent] = []
+        for event in incoming {
+            guard !seen.contains(event.id), (try? event.validated(now: now)) != nil else { continue }
+            seen.insert(event.id)
+            accepted.append(event)
+        }
+        guard !accepted.isEmpty else { return }
+        events.append(contentsOf: accepted)
+        events.sort { $0.receivedAt > $1.receivedAt }
+        if events.count > 5000 {
+            events.removeLast(events.count - 5000)
+            seen = Set(events.map(\.id))
+        }
     }
     func ingestAPRS(_ position: RadioPosition) {
         ingest(ReceptionEvent(id: "aprs-is|\(position.id)|\(position.receivedAt.timeIntervalSince1970)", source: "APRS-IS",
@@ -42,15 +54,16 @@ import RadioCore
                     let digest = SHA256.hash(data: data).prefix(8).map { String(format: "%02x", $0) }.joined()
                     return (try ReceptionEventDocument.decode(data), digest)
                 }.value
-                for event in document.events {
-                    // External IDs cannot replace events produced inside the app.
-                    ingest(ReceptionEvent(id: "import|\(digest)|" + SHA256.hash(data: Data(event.id.utf8)).map { String(format: "%02x", $0) }.joined(),
+                let importDate = Date()
+                // External IDs cannot replace events produced inside the app.
+                ingest(document.events.map { event in
+                    ReceptionEvent(id: "import|\(digest)|" + SHA256.hash(data: Data(event.id.utf8)).map { String(format: "%02x", $0) }.joined(),
                         source: event.source, sourceKind: .imported,
                         protocolName: event.protocolName, entityID: event.entityID, receivedAt: event.receivedAt,
-                        observedAt: event.observedAt, importedAt: Date(), latitude: event.latitude, longitude: event.longitude,
-                        message: event.message, integrity: event.integrity))
-                }
-                importedAt = Date(); status = "\(document.events.count) eventos válidos leídos. Las afirmaciones del adaptador conservan su procedencia; no se verificó su CRC aquí."
+                        observedAt: event.observedAt, importedAt: importDate, latitude: event.latitude, longitude: event.longitude,
+                        message: event.message, integrity: event.integrity)
+                })
+                importedAt = importDate; status = "\(document.events.count) eventos válidos leídos. Las afirmaciones del adaptador conservan su procedencia; no se verificó su CRC aquí."
             } catch { self.error = error.localizedDescription }
         }
     }

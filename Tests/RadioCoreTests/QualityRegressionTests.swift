@@ -190,9 +190,37 @@ private enum FTXStall: CaseIterable { case afterEOF, neverRead }
   for _ in 0..<3 {
     let store = ReceptionEventStore()
     let start = ProcessInfo.processInfo.systemUptime
-    for event in events { store.ingest(event) }
+    store.ingest(events)
     times.append((ProcessInfo.processInfo.systemUptime - start) * 1000)
     #expect(store.events.count == 5000)
   }
   print("QUALITY_EVENT_IMPORT_MS=\(times)")
+}
+
+@Test @MainActor func qualityEventBatchValidatesDeduplicatesAndKeepsNewestRecords() throws {
+  let now = Date()
+  func event(_ id: String, seconds: Double = 0, latitude: Double? = nil) -> ReceptionEvent {
+    ReceptionEvent(
+      id: id, source: "Synthetic", sourceKind: .imported, protocolName: "TEST", entityID: "LAB",
+      receivedAt: now.addingTimeInterval(seconds), latitude: latitude,
+      longitude: latitude == nil ? nil : 0, message: "Original payload", integrity: "unverified")
+  }
+  let store = ReceptionEventStore()
+  store.ingest([
+    event("shared", latitude: 99), event("shared"), event("shared"), event("newer", seconds: 1),
+  ])
+  #expect(store.events.map(\.id) == ["newer", "shared"])
+  #expect(
+    store.events.allSatisfy { $0.message == "Original payload" && $0.sourceKind == .imported })
+  let importBatch = (0..<6000).map { event("bounded-\($0)", seconds: -Double($0)) }
+  store.ingest(importBatch)
+  #expect(store.events.count == 5000 && Set(store.events.map(\.id)).count == 5000)
+  #expect(store.events.first?.id == "newer" && !store.events.contains { $0.id == "bounded-5999" })
+  let before = store.events.map(\.id)
+  store.ingest(store.events)
+  store.ingest([])
+  #expect(store.events.map(\.id) == before)
+  let document = try ReceptionEventDocument.decode(
+    ReceptionEventDocument(events: store.events).encoded())
+  #expect(document.events.count == 5000)
 }
