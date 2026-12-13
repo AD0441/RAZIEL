@@ -41,7 +41,7 @@ extension RadioWorker {
                     frame = spectrum.analyze(samples, sampleRate: reader.sampleRate)
                     let snapshot = engine?.snapshot
                     try Task.checkCancellation()
-                await update(RadioUpdate(text: ftx ? records.map(\.monitorLine).joined(separator: "\n") : snapshot?.text ?? "", frame: frame, progress: reader.progress,
+                    await update(RadioUpdate(text: ftx ? records.map(\.monitorLine).joined(separator: "\n") : snapshot?.text ?? "", frame: frame, progress: reader.progress,
                         source: url.lastPathComponent, detail: engineDetail(mode, settings: settings, snapshot: snapshot), channelCount: reader.channelCount, engineRecords: ftx ? records : snapshot?.records ?? [], voiceURL: voice, dmrStatus: snapshot?.dmrStatus, voiceFrames: snapshot?.voiceFrames ?? 0))
                     last = now
                 }
@@ -90,6 +90,7 @@ extension RadioWorker {
                         try active?.write(tail); return try active?.finish()
                     } onCancel: { active?.cancel() }
                 }
+                try Task.checkCancellation()
                 await update(RadioUpdate(text: ftx ? records.map(\.monitorLine).joined(separator: "\n") : retainedText + (result?.text ?? ""),
                     frame: nil, progress: 1, source: source, detail: "Fuente de audio cerrada · " + engineDetail(mode, settings: settings, snapshot: result),
                     finished: true, dropped: ring.dropped, samplesReceived: ring.written + ring.dropped,
@@ -127,6 +128,7 @@ extension RadioWorker {
             let now = ProcessInfo.processInfo.systemUptime
             if now - last >= 0.2 {
                 let snapshot = engine?.snapshot
+                try Task.checkCancellation()
                 await update(RadioUpdate(text: ftx ? records.map(\.monitorLine).joined(separator: "\n") : retainedText + (snapshot?.text ?? ""), frame: visualize == nil && count > 0 ? spectrum.analyze(samples, sampleRate: sampleRate) : nil,
                     progress: 0, source: source, detail: ftx ? "Esperando ventanas UTC de \(seconds) s · \(buffer.count / 12000) s recibidos · sincroniza el reloj del Mac" : engineDetail(mode, settings: settings, snapshot: snapshot),
                     dropped: ring.dropped, samplesReceived: ring.written + ring.dropped, engineRecords: ftx ? records : snapshot?.records ?? [], voiceURL: voice, dmrStatus: snapshot?.dmrStatus, voiceFrames: snapshot?.voiceFrames ?? 0))
