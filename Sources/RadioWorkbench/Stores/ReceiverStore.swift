@@ -206,15 +206,24 @@ final class ReceiverStore {
         guard panel.runModal() == .OK, let url = panel.url else { return }
         decode(url)
     }
-    func decode(_ url: URL) {
-        stop(); text = ""; error = nil; visualization.reset(); receivedImage = nil; imageCaption = ""
+    /// All input sources begin with the same observable state and a new session.
+    private func beginReception(live: Bool) {
+        stop(); clearVoice()
+        text = ""; error = nil; networkNotice = ""
         acarsMessages = []; selectedACARSMessage = nil
-        multimonRecords = []; dgpsReceptions = []; integrity = nil; engineRecords = []; clearVoice()
-        lastURL = url; source = url.lastPathComponent; progress = 0; busy = true
-        sourceChannelCount = 0; captureSampleRate = 0; dropped = 0; samplesReceived = 0
+        multimonRecords = []; dgpsReceptions = []; engineRecords = []; integrity = nil
+        lastURL = nil; sourceChannelCount = 0; captureSampleRate = 0
+        samplesReceived = 0; dropped = 0; progress = 0
+        visualization.reset(); receivedImage = nil; imageCaption = ""; sstvCalibration = nil
+        busy = true; self.live = live
+    }
+    func decode(_ url: URL) {
+        beginReception(live: false)
+        lastURL = url; source = url.lastPathComponent
         let token = session, mode = mode, settings = settings
         task = Task {
             do {
+                guard session == token, !Task.isCancelled else { return }
                 let voiceOutput = try prepareDMRVoiceOutput()
                 try await worker.decodeFile(url: url, mode: mode, settings: settings, voiceOutput: voiceOutput) { [weak self] value in
                     await self?.apply(value, token: token)
@@ -230,13 +239,7 @@ final class ReceiverStore {
         if mode == .morse && settings.cwEngine != .manual && !CWEngine.isSupported { error = "CWKit requiere macOS 15. Selecciona Manual."; return }
         if inputSource == .kiwi { startKiwi(); return }
         if inputSource == .tcp { startTCP(); return }
-        voicePlayer?.stop()
-        stop(); text = ""; error = nil; busy = true; live = true
-        acarsMessages = []; selectedACARSMessage = nil
-        multimonRecords = []; dgpsReceptions = []; integrity = nil; engineRecords = []; clearVoice()
-        lastURL = nil
-        sourceChannelCount = 0; captureSampleRate = 0; samplesReceived = 0; dropped = 0; progress = 0
-        visualization.reset(); receivedImage = nil; imageCaption = ""; sstvCalibration = nil
+        beginReception(live: true)
         let token = session, mode = mode, settings = settings, deviceID = selectedDeviceID
         let inputName: String
         if deviceID == 0 { inputName = "Entrada predeterminada" }
@@ -245,8 +248,9 @@ final class ReceiverStore {
         source = inputName; detail = "Preparando entrada y comprobando permiso de micrófono…"
         task = Task {
             do {
+                guard session == token, !Task.isCancelled else { return }
                 let stream = try await input.start(deviceID: deviceID, channel: settings.audioChannel)
-                guard session == token, !Task.isCancelled else { input.stop(); return }
+                guard session == token, !Task.isCancelled else { return }
                 sourceChannelCount = stream.channels; captureSampleRate = stream.sampleRate
                 detail = "Captura iniciada · \(Int(stream.sampleRate)) Hz · \(stream.channels) canal(es) · esperando audio"
                 let voiceOutput = try prepareDMRVoiceOutput()
@@ -260,9 +264,7 @@ final class ReceiverStore {
         }
     }
     private func startKiwi() {
-        stop(); text = ""; error = nil; busy = true; live = true; lastURL = nil
-        acarsMessages = []; multimonRecords = []; dgpsReceptions = []; engineRecords = []; integrity = nil; clearVoice()
-        visualization.reset(); receivedImage = nil; imageCaption = ""; dropped = 0; samplesReceived = 0
+        beginReception(live: true)
         let token = session, connectionToken = UUID(), configuration = kiwiConfiguration, mode = mode, settings = settings
         kiwiToken = connectionToken
         let host = URLComponents(string: configuration.endpoint)?.host ?? "KiwiSDR"
@@ -270,6 +272,7 @@ final class ReceiverStore {
         source = name; detail = "Conectando al receptor remoto…"; networkNotice = ""
         task = Task { [self] in
             do {
+                guard session == token, !Task.isCancelled else { return }
                 let stream = try await kiwiInput.start(configuration: configuration, token: connectionToken) { [weak self] message in
                     await MainActor.run { guard let self, self.session == token else { return }; self.networkNotice = message }
                 }
@@ -281,7 +284,9 @@ final class ReceiverStore {
                 try await worker.decodeLive(ring: stream.ring, sampleRate: stream.sampleRate, mode: mode, settings: settings, source: name,
                     voiceOutput: nil, visualize: visualize) { [weak self] value in await self?.apply(value, token: token) }
                 if session == token {
-                    await kiwiInput.stop(token: connectionToken); busy = false; live = false
+                    await kiwiInput.stop(token: connectionToken)
+                    guard session == token, !Task.isCancelled else { return }
+                    busy = false; live = false
                     if !networkNotice.isEmpty { detail += " · " + networkNotice }
                 }
             } catch is CancellationError { }
@@ -289,15 +294,13 @@ final class ReceiverStore {
         }
     }
     private func startTCP() {
-        stop(); text = ""; error = nil; busy = true; live = true; lastURL = nil
-        acarsMessages = []; selectedACARSMessage = nil; multimonRecords = []; dgpsReceptions = []; integrity = nil; engineRecords = []; clearVoice()
-        sourceChannelCount = 0; captureSampleRate = 0; samplesReceived = 0; dropped = 0; progress = 0
-        visualization.reset(); receivedImage = nil; imageCaption = ""; sstvCalibration = nil
+        beginReception(live: true)
         let configuration = networkPCM, token = session, mode = mode, settings = settings
         let name = "TCP \(configuration.host):\(configuration.port) · \(configuration.format.rawValue)"
         source = name; detail = "Conectando al audio local…"; networkNotice = ""
         task = Task { [self] in
             do {
+                guard session == token, !Task.isCancelled else { return }
                 try settings.validated(sampleRate: configuration.sampleRate, mode: mode)
                 let stream = try await tcpInput.start(configuration: configuration, channel: settings.audioChannel) { [weak self] message in
                     guard let self, self.session == token else { return }

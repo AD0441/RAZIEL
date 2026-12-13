@@ -10,6 +10,7 @@ actor KiwiAudioInput {
     configuration: KiwiConfiguration, token: UUID,
     notice: @escaping @Sendable (String) async -> Void
   ) async throws -> (ring: AudioSampleRing, sampleRate: Double, channels: Int) {
+    try Task.checkCancellation()
     stopCurrent()
     let url = try configuration.websocketURL(session: UInt64(Date().timeIntervalSince1970 * 1000))
     let socket = try KiwiWebSocket(url: url)
@@ -41,6 +42,8 @@ actor KiwiAudioInput {
         }
       }
       for command in configuration.setupCommands { try await socket.send(.string(command)) }
+      try Task.checkCancellation()
+      guard self.token == token else { throw CancellationError() }
       let ring = try AudioSampleRing(capacity: 131072)
       self.ring = ring
       lastAudio = ProcessInfo.processInfo.systemUptime
@@ -90,6 +93,7 @@ actor KiwiAudioInput {
     do {
       while !Task.isCancelled {
         let data = Self.bytes(try await socket.receive())
+        guard self.token == token, !Task.isCancelled else { return }
         do {
           switch try parser.consume(data) {
           case .audio(let samples, _):

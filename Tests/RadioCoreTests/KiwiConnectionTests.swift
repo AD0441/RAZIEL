@@ -69,6 +69,14 @@ struct KiwiConnectionTests {
     var buffer = [Float](repeating: 0, count: 3)
     #expect(stream.ring.read(into: &buffer) == 3)
     #expect(buffer == [0.5, -0.5, 0])
+    // A cancelled startup must not close the currently active receiver.
+    let stale = Task {
+      while !Task.isCancelled { await Task.yield() }
+      return try await input.start(configuration: KiwiConfiguration(), token: UUID()) { _ in }
+    }
+    stale.cancel()
+    await #expect(throws: CancellationError.self) { try await stale.value }
+    #expect(!stream.ring.isFinished)
     await input.stop(token: token)
     #expect(stream.ring.isFinished)
   }
