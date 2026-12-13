@@ -175,6 +175,8 @@ actor RadioWorker {
         let liveSpectrum = LiveSpectrumAnalyzer(sampleRate: sampleRate, maximumFramesPerSecond: visualFramesPerSecond)
         var storage = [Float](repeating: 0, count: 8192), retained: [ACARSMessage] = []
         var lastUpdate = 0.0, previousDrop: UInt64 = 0
+        var lastPublished = (0, 0, 0)
+        var pendingAudio = false, latestAudio: [Float] = []
         defer { session.cancel() }
         while !Task.isCancelled {
             let count = ring.read(into: &storage)
@@ -184,6 +186,7 @@ actor RadioWorker {
                     try active.write(resampler.finish()); return try active.finish()
                 } onCancel: { active.cancel() }
                 let messages = Array((retained + result.messages).suffix(200))
+                try Task.checkCancellation()
                 await update(RadioUpdate(text: messages.map(\.monitorLine).joined(separator: "\n"), frame: nil, progress: 1,
                     source: source, detail: "Fuente de audio cerrada · " + result.status, finished: true,
                     dropped: ring.dropped, acarsMessages: messages, samplesReceived: ring.written + ring.dropped))
@@ -200,13 +203,23 @@ actor RadioWorker {
                 if visualize != nil, let frame = liveSpectrum.append(samples) { visualize?(frame) }
                 let active = session
                 try await withTaskCancellationHandler { try active.write(resampler.process(samples)) } onCancel: { active.cancel() }
-                let now = ProcessInfo.processInfo.systemUptime
-                if now - lastUpdate >= 0.1 {
-                    let result = session.snapshot
+                if visualize == nil { latestAudio = samples }
+                pendingAudio = true
+            }
+            // The helper publishes stdout asynchronously, including during an
+            // audio pause. Keep only the latest block and avoid idle FFT work.
+            let now = ProcessInfo.processInfo.systemUptime
+            if now - lastUpdate >= 0.1 {
+                let result = session.snapshot
+                let counts = (result.total, result.invalidLines, result.queueDrops)
+                if pendingAudio || counts != lastPublished {
                     let messages = Array((retained + result.messages).suffix(200))
-                    await update(RadioUpdate(text: messages.map(\.monitorLine).joined(separator: "\n"), frame: visualize == nil ? spectrum.analyze(samples, sampleRate: sampleRate) : nil, progress: 0, source: source, detail: "\(Int(sampleRate)) Hz · \(settings.audioChannel.label) · PCM continuo → 12000 Hz · " + result.status, dropped: ring.dropped, acarsMessages: messages, samplesReceived: ring.written + ring.dropped))
-                    lastUpdate = now
+                    let frame = visualize == nil && pendingAudio ? spectrum.analyze(latestAudio, sampleRate: sampleRate) : nil
+                    try Task.checkCancellation()
+                    await update(RadioUpdate(text: messages.map(\.monitorLine).joined(separator: "\n"), frame: frame, progress: 0, source: source, detail: "\(Int(sampleRate)) Hz · \(settings.audioChannel.label) · PCM continuo → 12000 Hz · " + result.status, dropped: ring.dropped, acarsMessages: messages, samplesReceived: ring.written + ring.dropped))
+                    lastPublished = counts; pendingAudio = false
                 }
+                lastUpdate = now
             }
             try await Task.sleep(for: .milliseconds(20))
         }
