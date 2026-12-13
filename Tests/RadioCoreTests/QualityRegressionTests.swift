@@ -1,3 +1,4 @@
+import AVFoundation
 import Foundation
 import Testing
 
@@ -223,4 +224,34 @@ private enum FTXStall: CaseIterable { case afterEOF, neverRead }
   let document = try ReceptionEventDocument.decode(
     ReceptionEventDocument(events: store.events).encoded())
   #expect(document.events.count == 5000)
+}
+
+@Test(arguments: [DecoderTool.packet300, .freedv1600, .drm])
+func qualityFailedAudioPreparationRemovesOnlyItsStaging(_ tool: DecoderTool) async throws {
+  let root = try qualityDirectory()
+  defer { try? FileManager.default.removeItem(at: root) }
+  let inputURL = root.appendingPathComponent("invalid-sample.wav")
+  let format = try #require(
+    AVAudioFormat(
+      commonFormat: .pcmFormatFloat32, sampleRate: 48000, channels: 1, interleaved: false))
+  let buffer = try #require(AVAudioPCMBuffer(pcmFormat: format, frameCapacity: 16384))
+  buffer.frameLength = 16384
+  let plane = try #require(buffer.floatChannelData)[0]
+  for index in 0..<16384 { plane[index] = index == 8193 ? .nan : 0.1 }
+  do {
+    let writer = try AVAudioFile(forWriting: inputURL, settings: format.settings)
+    try writer.write(from: buffer)
+  }
+  let original = try Data(contentsOf: inputURL)
+  let job = root.appendingPathComponent("job")
+  await #expect(throws: RadioError.self) {
+    try await DecoderToolJob.run(
+      input: DecoderToolInput(tool: tool, file: inputURL),
+      executable: URL(fileURLWithPath: "/usr/bin/true"), directory: job)
+  }
+  for filename in ["input.wav", "input.s16", "input.pcm"] {
+    #expect(!FileManager.default.fileExists(atPath: job.appendingPathComponent(filename).path))
+  }
+  #expect(FileManager.default.fileExists(atPath: job.appendingPathComponent("input.json").path))
+  #expect(try Data(contentsOf: inputURL) == original)
 }
