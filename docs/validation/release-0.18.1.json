@@ -3,7 +3,7 @@
   "version": "0.18.1",
   "build": 35,
   "date": "2026-12-13",
-  "status": "installed-package-verified; publication-pending",
+  "status": "published-installed-verified; visual-review-pending",
   "reviewedCodeCommit": "d858ae4e39affc57ac9d8046e45808024079083b",
   "tests": {
     "registered": 329,
@@ -316,10 +316,40 @@
     "filesIdenticalToExtractedPackage": true,
     "signatureVerified": true,
     "libraryFilesPreserved": 3417,
-    "preferencesUnchangedDuringCopy": true
+    "preferencesUnchangedDuringCopy": true,
+    "coldLaunchAfterTemporaryCleanup": true,
+    "audioCaptureStartedByThisUpdate": false
   },
   "visualReview": {
     "status": "pending",
     "reason": "Codex screen-control kernel could not prepare its sandbox because a configured writable root contains a symlink. No Codex configuration was changed."
+  },
+  "publication": {
+    "isDraft": false,
+    "isPrerelease": true,
+    "publishedAt": "2026-12-13T14:21:04Z",
+    "tagName": "v0.18.1",
+    "url": "https://github.com/AD0441/RAZIEL/releases/tag/v0.18.1",
+    "codeCommit": "2e752b276d6505e5b1b0793d36b6f6d4900e6a72",
+    "serverAssetDigestVerified": true,
+    "sparkleChannelVersion": "0.17.0",
+    "downloadVerification": {
+      "anonymousDownloadVerified": true,
+      "sha256": "6a6d6f14922ef040055c6d0be5db0408a683fdf755d9f0ac7417fff14db69162",
+      "bytes": 239316682
+    },
+    "tagCommitVerified": true
+  },
+  "cleanup": {
+    "status": "complete",
+    "taskTemporaryDirectoryRemoved": true,
+    "temporaryAllocatedBytesRemoved": 4025049088,
+    "olderLocal017Removed": true,
+    "olderArchiveBytesRemoved": 194565002,
+    "keepVersions": [
+      "0.18.1",
+      "0.18.0"
+    ],
+    "retained": "Two delivery ZIPs and current checksum; required product sources, licenses and fixtures retained. No unpacked app duplicates, compiler downloads, temporary cache or anonymous-download duplicate retained."
   }
 }

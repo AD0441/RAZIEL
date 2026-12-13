@@ -10,6 +10,8 @@ El ZIP extraído pasa integridad y firma estricta: **29 objetos Mach-O con arm64
 
 **Instalación:** `/Applications/RAZIEL.app`, 0.18.1/build 35, coincide archivo por archivo y enlaces simbólicos con el ZIP extraído y pasa firma estricta. Durante la sustitución se conservaron los 3.417 archivos de biblioteca y las preferencias. Se abrió la nueva app sin iniciar audio. La revisión visual queda pendiente: el kernel de control de pantalla no pudo preparar su sandbox por una raíz de escritura con enlace simbólico; no se alteró la configuración de Codex.
 
+**Publicación y limpieza:** [v0.18.1](https://github.com/AD0441/RAZIEL/releases/tag/v0.18.1), preversión del commit `2e752b276d6505e5b1b0793d36b6f6d4900e6a72`. El ZIP público descargado sin autenticación y su checksum coinciden con el artefacto instalado. Se retiraron las herramientas, cachés, descargas y copias descomprimidas temporales. `dist/` conserva únicamente los ZIP 0.18.1 y 0.18.0 y el checksum actual. La firma vuelve a pasar y la app arranca nuevamente después de retirar toda la compilación temporal. Sparkle conserva 0.17.0; no se promociona esta entrega a estable 1.0.
+
 [Revisión de los cinco ejes y límites](CODE-QUALITY-2026-12.md) · [Notas ES/EN](RELEASE-0.18.1.md) · [Registro de entrega](validation/release-0.18.1.json).
 
 # RAZIEL 0.18.0 · integración experimental

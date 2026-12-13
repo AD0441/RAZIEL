@@ -18,4 +18,4 @@ Revisión con `code-review-and-quality`, implementación en el modelo principal 
 - **Debug completa:** dos fallos de temporización bajo carga en POCSAG/TCP. Ambos pasan aislados en 0,838 s y en Release; no se ampliaron sus plazos para ocultarlos.
 - **FTX:** ocho casos de archivo/ring y helper bloqueado pasan; `Task.cancel()` responde por debajo del límite de 0,35 s. La señal de escalado termina únicamente el hijo propio.
 
-Veredicto de esta revisión: cambios locales verificados, sin bloqueos pendientes de los hallazgos anteriores. No se repitió recepción física, revisión visual ni auditoría exhaustiva de dependencias. No se generó publicación ni se sustituyó la app instalada.
+Veredicto de esta revisión: cambios locales verificados, sin bloqueos pendientes de los hallazgos anteriores. No se repitió recepción física, revisión visual ni auditoría exhaustiva de dependencias. La etapa de revisión no generó publicación ni sustituyó la app instalada. La entrega posterior 0.18.1, su instalación y comprobación pública constan en el [registro de entrega](validation/release-0.18.1.json).
