@@ -31,46 +31,73 @@ private actor QualityUpdates {
     acarsCount = max(acarsCount, update.acarsMessages.count)
   }
 }
+private struct FTXRun: Sendable {
+  let mode: RadioMode
+  let live: Bool
+}
 private enum FTXStall: CaseIterable { case afterEOF, neverRead }
 
-@Test(arguments: [RadioMode.ft8, .ft4], FTXStall.allCases)
-private func qualityFTXCancellationStopsTheActiveHelper(_ mode: RadioMode, stall: FTXStall)
-  async throws
-{
-  let root = try qualityDirectory()
-  defer { try? FileManager.default.removeItem(at: root) }
-  let marker = root.appendingPathComponent("started")
-  let helper = root.appendingPathComponent("ftx-helper.py")
-  let source = """
-    #!/usr/bin/python3
-    import signal,sys,time,pathlib
-    signal.signal(signal.SIGTERM,signal.SIG_IGN)
-    \(stall == .afterEOF ? "sys.stdin.buffer.read()" : "pass")
-    pathlib.Path(\(try pythonLiteral(marker.path))).write_text('ready')
-    time.sleep(8)
-    """
-  try source.write(to: helper, atomically: true, encoding: .utf8)
-  try FileManager.default.setAttributes([.posixPermissions: 0o700], ofItemAtPath: helper.path)
-  let fixture = try #require(
-    Bundle.module.url(
-      forResource: mode.rawValue + "_12000_cq_clean", withExtension: "wav", subdirectory: "Fixtures"
-    ))
-  let worker = RadioWorker(ftxExecutableURL: helper)
-  let updates = QualityUpdates()
-  let task = Task {
-    try await worker.decodeFile(url: fixture, mode: mode, settings: .init()) {
-      await updates.receive($0)
+@Suite(.serialized) private struct QualityFTXCancellation {
+  @Test(
+    arguments: [
+      FTXRun(mode: .ft8, live: false), FTXRun(mode: .ft4, live: false),
+      FTXRun(mode: .ft8, live: true), FTXRun(mode: .ft4, live: true),
+    ], FTXStall.allCases)
+  func qualityFTXCancellationStopsTheActiveHelper(_ run: FTXRun, stall: FTXStall)
+    async throws
+  {
+    let mode = run.mode
+    let root = try qualityDirectory()
+    defer { try? FileManager.default.removeItem(at: root) }
+    let marker = root.appendingPathComponent("started")
+    let helper = root.appendingPathComponent("ftx-helper.py")
+    let source = """
+      #!/usr/bin/python3
+      import signal,sys,time,pathlib
+      signal.signal(signal.SIGTERM,signal.SIG_IGN)
+      \(stall == .afterEOF ? "sys.stdin.buffer.read()" : "pass")
+      pathlib.Path(\(try pythonLiteral(marker.path))).write_text('ready')
+      time.sleep(8)
+      """
+    try source.write(to: helper, atomically: true, encoding: .utf8)
+    try FileManager.default.setAttributes([.posixPermissions: 0o700], ofItemAtPath: helper.path)
+    let fixture = try #require(
+      Bundle.module.url(
+        forResource: mode.rawValue + "_12000_cq_clean", withExtension: "wav",
+        subdirectory: "Fixtures"
+      ))
+    let worker = RadioWorker(ftxExecutableURL: helper)
+    let updates = QualityUpdates()
+    let ring = try AudioSampleRing(capacity: 524288)
+    if run.live { ring.writeMono([Float](repeating: 0, count: 420000)) }
+    let task = Task {
+      if run.live {
+        try await worker.decodeLive(ring: ring, sampleRate: 12000, mode: mode, settings: .init()) {
+          await updates.receive($0)
+        }
+      } else {
+        try await worker.decodeFile(url: fixture, mode: mode, settings: .init()) {
+          await updates.receive($0)
+        }
+      }
     }
+    defer {
+      task.cancel()
+      ring.finish()
+    }
+    try await waitForQualityMarker(marker)
+    try await Task.sleep(for: .milliseconds(100))
+    let started = ProcessInfo.processInfo.systemUptime
+    task.cancel()
+    let cancelCall = ProcessInfo.processInfo.systemUptime - started
+    print("QUALITY_CANCEL_CALL_SECONDS=\(cancelCall)")
+    #expect(cancelCall < 0.35, "Task.cancel blocked its caller for \(cancelCall) seconds")
+    await #expect(throws: CancellationError.self) { try await task.value }
+    let elapsed = ProcessInfo.processInfo.systemUptime - started
+    #expect(elapsed < 4.5, "Cancellation took \(elapsed) seconds")
+    #expect(await !updates.terminal)
   }
-  defer { task.cancel() }
-  try await waitForQualityMarker(marker)
-  try await Task.sleep(for: .milliseconds(100))
-  let started = ProcessInfo.processInfo.systemUptime
-  task.cancel()
-  await #expect(throws: CancellationError.self) { try await task.value }
-  let elapsed = ProcessInfo.processInfo.systemUptime - started
-  #expect(elapsed < 4.5, "Cancellation took \(elapsed) seconds")
-  #expect(await !updates.terminal)
+
 }
 
 @Test func qualityFTXTimingDoesNotInvalidateOtherModes() throws {
