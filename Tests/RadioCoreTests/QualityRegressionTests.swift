@@ -313,3 +313,18 @@ private actor QualityPermissionGate {
   await #expect(throws: CancellationError.self) { try await start.value }
   #expect(requests == 0)
 }
+
+@Test func qualityUnrelatedSlotTimingDoesNotReachStreamingAudioHelpers() async throws {
+  let fixture = try #require(
+    Bundle.module.url(
+      forResource: "olivia_8_500_8000_synthetic", withExtension: "wav", subdirectory: "Fixtures"))
+  var settings = DecoderSettings()
+  settings.frequency = 1500
+  settings.ftxStartSeconds = .nan
+  let worker = RadioWorker()
+  let updates = QualityUpdates()
+  try await worker.decodeFile(url: fixture, mode: .olivia, settings: settings) {
+    await updates.receive($0)
+  }
+  #expect(await updates.terminal)
+}

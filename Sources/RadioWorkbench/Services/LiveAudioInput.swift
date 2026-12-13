@@ -14,9 +14,12 @@ final class LiveAudioInput {
         self.requestPermission = requestPermission
     }
     func start(deviceID: UInt32 = 0, channel: AudioChannelSelection = .mix) async throws -> (ring: AudioSampleRing, sampleRate: Double, channels: Int) {
+        try Task.checkCancellation()
         stop()
+        let token = generation
         let granted = await requestPermission()
         try Task.checkCancellation()
+        guard generation == token else { throw CancellationError() }
         guard granted else { throw RadioError.microphoneDenied }
         let engine = AVAudioEngine()
         let input = engine.inputNode
@@ -68,6 +71,8 @@ final class LiveAudioInput {
             }
             engine.stop(); input.removeTap(onBus: 0); tapInstalled = false
         }
+        try Task.checkCancellation()
+        guard generation == token else { throw CancellationError() }
         guard let stream else {
             throw NSError(domain: "RadioWorkbench.Audio", code: 2, userInfo: [
                 NSLocalizedDescriptionKey: "La entrada no estabilizó el formato o no entregó muestras. Actualiza los dispositivos y vuelve a pulsar Escuchar."
@@ -75,7 +80,6 @@ final class LiveAudioInput {
         }
         self.engine = engine
         committed = true
-        let token = UUID(); generation = token
         let expectedRate = stream.sampleRate, expectedChannels = stream.channels
         observer = NotificationCenter.default.addObserver(forName: .AVAudioEngineConfigurationChange, object: engine, queue: nil) { [weak self] _ in
             // The engine's internal notification queue must not stop/deallocate it.
