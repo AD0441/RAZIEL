@@ -12,7 +12,7 @@ Los catálogos `Resources/Help/es.json` y `Resources/Help/en.json` son la fuente
 
 La aplicación sigue siendo experimental. La preversión arm64 requiere macOS 14 o posterior y se distribuye con firma ad hoc. Los motores automático y neuronal de CWKit requieren macOS 15 o posterior y el DSD-neo oficial requiere macOS 26 o posterior. El canal Sparkle conserva la versión 0.17.0. Las guías cubren audio, archivos, consultas, biblioteca y planificación.
 
-**Validación.** Los resultados se registrarán en [`docs/validation/release-0.19.0.json`](validation/release-0.19.0.json).
+**Validación.** Suite Release: 326 funciones aprobadas, diez omitidas y cero fallos; además, siete pruebas de ayuda aprobadas por separado, incluida la recepción CW de demostración, guardado, reapertura y cambio de idioma renderizado. El registro distingue pruebas automatizadas y comprobaciones de interfaz. Resultados en [`docs/validation/release-0.19.0.json`](validation/release-0.19.0.json).
 
 ## English
 
@@ -24,7 +24,7 @@ The `Resources/Help/es.json` and `Resources/Help/en.json` catalogs are the sourc
 
 RAZIEL remains experimental. The arm64 prerelease requires macOS 14 or later and is distributed with an ad hoc signature. CWKit’s automatic and neural engines require macOS 15 or later, and official DSD-neo requires macOS 26 or later. The Sparkle channel remains on 0.17.0. The guides cover audio, recordings, lookups, the library and planning.
 
-**Validation.** Validation results will be recorded in [`docs/validation/release-0.19.0.json`](validation/release-0.19.0.json).
+**Validation.** Release suite: 326 functions passed, ten skipped, zero failures; seven help tests also passed separately, including the CW demo, saving, reopening and a rendered language change. The record distinguishes automated tests from observed interface checks. Results are in [`docs/validation/release-0.19.0.json`](validation/release-0.19.0.json).
 
 ---
 

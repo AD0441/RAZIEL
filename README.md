@@ -61,6 +61,8 @@ Extrae el ZIP y mueve `RAZIEL.app` a Aplicaciones. La publicación 0.16.0 conser
 
 Abre **Ayuda → Ayuda de RAZIEL** o pulsa el botón **?** de la barra de herramientas. Los accesos de audio, Ajustes, terreno y satélites abren la ayuda correspondiente. El buscador funciona sin Internet y reúne 95 artículos en español, con una guía para la primera recepción Morse/CW, tareas, 55 fichas de glosario, problemas frecuentes y referencias de datos. Cambia el idioma en **Ajustes → General e idioma → Idioma**.
 
+Validación 0.19.0: **326 funciones aprobadas, diez omitidas y cero fallos** en Release; las **siete pruebas específicas de ayuda** pasan por separado. [Resultados y límites](docs/validation/release-0.19.0.json).
+
 Consulta las mismas guías en GitHub. [Ayuda en español](docs/HELP.es.md) · [Help in English](docs/HELP.en.md).
 
 
@@ -167,7 +169,7 @@ open dist/RAZIEL.app
 
 SwiftPM descarga Sparkle 2.10.0, fijado en `Package.resolved`. `RADIO_BUILD_PATH` permite una caché temporal y `RADIO_OUTPUT_APP_BUNDLE` elige el bundle de salida. `dist/` está excluido de Git. Conservar solo los ZIP de la entrega actual y la anterior en `dist/`; las copias `.app` descomprimidas se pueden regenerar desde esos ZIP. La app instalada permanece en Aplicaciones. Retirar cachés y extracciones regenerables tras validar. El callback de audio copia al ring preasignado; DSP, archivos y helpers trabajan fuera de él. Texto y waterfall tienen límites; falta una comparación medida con MultiMode bajo Rosetta.
 
-[Resultados y omisiones de las pruebas](https://github.com/AD0441/RAZIEL/blob/main/docs/VALIDACION.md) · [Evidencia 0.18.1](docs/validation/release-0.18.1.json). Las pruebas sintéticas y unitarias no garantizan recepción física con cualquier equipo o señal.
+[Resultados y omisiones de las pruebas](https://github.com/AD0441/RAZIEL/blob/main/docs/VALIDACION.md) · [Evidencia 0.19.0](docs/validation/release-0.19.0.json). Las pruebas sintéticas y unitarias no garantizan recepción física con cualquier equipo o señal.
 
 ### Componentes y agradecimientos
 
@@ -214,6 +216,8 @@ Extract the ZIP and move `RAZIEL.app` to Applications. Release 0.16.0 retains th
 ### Built-in help · new in 0.19.0
 
 Open **Help → RAZIEL Help** or click the **?** button in the toolbar. The audio, Settings, terrain, and satellite shortcuts open the relevant help. Search works offline and covers 95 articles in English, including a first Morse/CW reception walkthrough, tasks, 55 glossary entries, troubleshooting, and data references. Switch languages under **Settings → General and language → Language**.
+
+0.19.0 validation: **326 functions passed, ten skipped, zero failures** in Release; all **seven help tests** also passed separately. [Results and limits](docs/validation/release-0.19.0.json).
 
 Read the same guides on GitHub. [Help in English](docs/HELP.en.md) · [Ayuda en español](docs/HELP.es.md).
 
@@ -320,7 +324,7 @@ open dist/RAZIEL.app
 
 SwiftPM downloads Sparkle 2.10.0, pinned in `Package.resolved`. `RADIO_BUILD_PATH` selects a temporary cache and `RADIO_OUTPUT_APP_BUNDLE` chooses the output bundle. `dist/` is excluded from Git. Keep only the current and previous ZIP archives in `dist/`; unpacked `.app` copies can be restored from them. The installed app stays in Applications. Remove regenerable caches/extractions after validation. The audio callback copies into a preallocated ring; DSP, files and helpers run outside it. Text/waterfall histories are bounded; there is no measured comparison against MultiMode under Rosetta yet.
 
-[Test results and skipped checks](https://github.com/AD0441/RAZIEL/blob/main/docs/VALIDACION.md) · [0.18.1 evidence](docs/validation/release-0.18.1.json). Synthetic/unit tests do not guarantee physical reception with arbitrary equipment or signals.
+[Test results and skipped checks](https://github.com/AD0441/RAZIEL/blob/main/docs/VALIDACION.md) · [0.19.0 evidence](docs/validation/release-0.19.0.json). Synthetic/unit tests do not guarantee physical reception with arbitrary equipment or signals.
 
 ### Components and thanks
 

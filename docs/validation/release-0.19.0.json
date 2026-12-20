@@ -3,7 +3,7 @@
   "version": "0.19.0",
   "build": 36,
   "date": "2026-12-19",
-  "status": "verification-in-progress",
+  "status": "installed-package-verified; publication-in-progress; installed-visual-review-blocked-by-lock",
   "help": {
     "languages": [
       "es",
@@ -16,19 +16,310 @@
       "docs/HELP.es.md",
       "docs/HELP.en.md"
     ],
-    "nativeMenu": "Help \u2192 RAZIEL Help / Glossary / Troubleshooting observed in a single running test instance",
-    "initialHelpTests": {
+    "nativeMenu": "Help → RAZIEL Help / Glossary / Troubleshooting observed in a single running test instance",
+    "fullSuite": {
+      "registered": 336,
+      "passed": 326,
+      "skipped": 10,
+      "failures": 0,
+      "seconds": 22.149,
+      "configuration": "Release arm64",
+      "hfCChecks": 21,
+      "omissions": [
+        "liveVisualizationBenchmark",
+        "integratedDSDVoiceProducesPlayableWAV",
+        "integratedDSDReceivesM17PacketThroughPCMAndRejectsSilence",
+        "satelliteLiveDownloadFromOfficialProviders",
+        "dmrIndependentReferenceMatchesKnownCallAndSlotSynthesis",
+        "dmrLiveWorkerCancellationFinalizesVoiceWithoutAnInputEOF",
+        "terrainRealSantiagoBenchmark",
+        "dmrLiveWorkerDrainsPCMAndPublishesKnownCallAtNetworkEOF",
+        "helpViewChangesItsRenderedLanguageWithPreferences (passed in separate help run)",
+        "independentRecordingsUseTheAppFileJob"
+      ]
+    },
+    "physicalRFOrMicrophoneTest": false,
+    "tests": {
+      "registered": 7,
       "passed": 7,
       "failures": 0,
-      "seconds": 2.303,
-      "scope": "book parity, native control labels, search, history, invalid links, isolated CW save/reopen, rendered preference-language change"
+      "seconds": 1.816,
+      "configuration": "Release arm64, separate native-view run",
+      "scope": [
+        "ES/EN content and link parity",
+        "exact translated or visibly untranslated control labels",
+        "all-word symptom and glossary search",
+        "history across language changes",
+        "broken-link and duplicate-ID rejection",
+        "isolated CW CQ TEST 123 → audio/settings library save → reopen and decode in ES/EN",
+        "native help view switches language with preferences; Vision reads the rendered text"
+      ]
     },
-    "fullSuite": "pending",
-    "physicalRFOrMicrophoneTest": false
+    "mutation": {
+      "ref": "fe3f6da3c96a1456ce0f1aa1d6139a33bba14a5e",
+      "mutation": "Replace all-word search with any-word search",
+      "test": "helpSearchFindsSymptomsTermsAndTranslatedControls",
+      "expectedFailureObserved": true,
+      "originalBytesRestored": true,
+      "originalSHA256": "02a1f63291d862ecdd61780479047b2ad9462c6b69787714deae28b3a2798051"
+    }
   },
   "limits": [
     "Experimental decoder limits unchanged.",
     "No Developer ID signature or notarization.",
     "Sparkle channel remains on 0.17.0."
-  ]
+  ],
+  "reviewedCodeCommit": "fe3f6da3c96a1456ce0f1aa1d6139a33bba14a5e",
+  "package": {
+    "version": "0.19.0",
+    "build": 36,
+    "sha256": "92a487d87f2c8bd5f452b902297f354f47f6f7a67fa416671ece0adf4a27069c",
+    "bytes": 239472969,
+    "zipIntegrity": true,
+    "signature": "ad-hoc; deep strict verified",
+    "machO": [
+      {
+        "path": "Contents/MacOS/dfm09mod",
+        "arch": "arm64",
+        "minimumOS": [
+          "14.0"
+        ]
+      },
+      {
+        "path": "Contents/MacOS/RAZIEL",
+        "arch": "arm64",
+        "minimumOS": [
+          "14.0"
+        ]
+      },
+      {
+        "path": "Contents/MacOS/mt63-helper",
+        "arch": "arm64",
+        "minimumOS": [
+          "14.0"
+        ]
+      },
+      {
+        "path": "Contents/MacOS/dsc-helper",
+        "arch": "arm64",
+        "minimumOS": [
+          "14.0"
+        ]
+      },
+      {
+        "path": "Contents/MacOS/freedv_rx",
+        "arch": "arm64",
+        "minimumOS": [
+          "14.0"
+        ]
+      },
+      {
+        "path": "Contents/MacOS/libp372.dylib",
+        "arch": "arm64",
+        "minimumOS": [
+          "14.0"
+        ]
+      },
+      {
+        "path": "Contents/MacOS/olivia-helper",
+        "arch": "arm64",
+        "minimumOS": [
+          "14.0"
+        ]
+      },
+      {
+        "path": "Contents/MacOS/rs41mod",
+        "arch": "arm64",
+        "minimumOS": [
+          "14.0"
+        ]
+      },
+      {
+        "path": "Contents/MacOS/m10mod",
+        "arch": "arm64",
+        "minimumOS": [
+          "14.0"
+        ]
+      },
+      {
+        "path": "Contents/MacOS/propagation-helper",
+        "arch": "arm64",
+        "minimumOS": [
+          "14.0"
+        ]
+      },
+      {
+        "path": "Contents/MacOS/multimon-helper",
+        "arch": "arm64",
+        "minimumOS": [
+          "14.0"
+        ]
+      },
+      {
+        "path": "Contents/MacOS/libitm.dylib",
+        "arch": "arm64",
+        "minimumOS": [
+          "14.0"
+        ]
+      },
+      {
+        "path": "Contents/MacOS/ale-helper",
+        "arch": "arm64",
+        "minimumOS": [
+          "14.0"
+        ]
+      },
+      {
+        "path": "Contents/MacOS/itm-helper",
+        "arch": "arm64",
+        "minimumOS": [
+          "14.0"
+        ]
+      },
+      {
+        "path": "Contents/MacOS/dream-raziel",
+        "arch": "arm64",
+        "minimumOS": [
+          "14.0"
+        ]
+      },
+      {
+        "path": "Contents/MacOS/AIS-catcher",
+        "arch": "arm64",
+        "minimumOS": [
+          "14.0"
+        ]
+      },
+      {
+        "path": "Contents/MacOS/atest",
+        "arch": "arm64",
+        "minimumOS": [
+          "14.0"
+        ]
+      },
+      {
+        "path": "Contents/MacOS/ftx-helper",
+        "arch": "arm64",
+        "minimumOS": [
+          "14.0"
+        ]
+      },
+      {
+        "path": "Contents/MacOS/libp533.dylib",
+        "arch": "arm64",
+        "minimumOS": [
+          "14.0"
+        ]
+      },
+      {
+        "path": "Contents/MacOS/acars-helper",
+        "arch": "arm64",
+        "minimumOS": [
+          "14.0"
+        ]
+      },
+      {
+        "path": "Contents/MacOS/rtl_433",
+        "arch": "arm64",
+        "minimumOS": [
+          "14.0"
+        ]
+      },
+      {
+        "path": "Contents/MacOS/cw-helper",
+        "arch": "arm64",
+        "minimumOS": [
+          "15.0"
+        ]
+      },
+      {
+        "path": "Contents/MacOS/xng",
+        "arch": "arm64",
+        "minimumOS": [
+          "14.0"
+        ]
+      },
+      {
+        "path": "Contents/MacOS/m10m20mod",
+        "arch": "arm64",
+        "minimumOS": [
+          "14.0"
+        ]
+      },
+      {
+        "path": "Contents/Frameworks/Sparkle.framework/Versions/B/Autoupdate",
+        "arch": "x86_64 arm64",
+        "minimumOS": [
+          "12.0"
+        ]
+      },
+      {
+        "path": "Contents/Frameworks/Sparkle.framework/Versions/B/Sparkle",
+        "arch": "x86_64 arm64",
+        "minimumOS": [
+          "12.0"
+        ]
+      },
+      {
+        "path": "Contents/Frameworks/Sparkle.framework/Versions/B/Updater.app/Contents/MacOS/Updater",
+        "arch": "x86_64 arm64",
+        "minimumOS": [
+          "12.0"
+        ]
+      },
+      {
+        "path": "Contents/Frameworks/Sparkle.framework/Versions/B/XPCServices/Downloader.xpc/Contents/MacOS/Downloader",
+        "arch": "x86_64 arm64",
+        "minimumOS": [
+          "12.0"
+        ]
+      },
+      {
+        "path": "Contents/Frameworks/Sparkle.framework/Versions/B/XPCServices/Installer.xpc/Contents/MacOS/Installer",
+        "arch": "x86_64 arm64",
+        "minimumOS": [
+          "12.0"
+        ]
+      }
+    ],
+    "examples": 79,
+    "resourcesMatchSource": true,
+    "sourceArchives": 14,
+    "helpArticlesPerLanguage": 95,
+    "relatedLinksPerLanguage": {
+      "es": 430,
+      "en": 430
+    }
+  },
+  "installation": {
+    "path": "/Applications/RAZIEL.app",
+    "version": "0.19.0",
+    "build": 36,
+    "filesIdenticalToExtractedPackage": true,
+    "signatureVerified": true,
+    "libraryFilesPreserved": 2382,
+    "preferencesUnchangedDuringCopy": true,
+    "audioCaptureStartedByThisUpdate": false
+  },
+  "nativeBuild": "Distributed engines rebuilt from pinned sources with task-local Rust 1.100.1/protoc 36.2; dependencies and lockfiles unchanged.",
+  "visualReview": {
+    "observedInTemporaryBundleWithFinalHelpCode": [
+      "native Help menu lists RAZIEL Help, Glossary and Troubleshooting",
+      "RAZIEL Help opens its native panel",
+      "English article, search, categories, navigation and related links visually inspected"
+    ],
+    "automatedNativeView": [
+      "Spanish and English help rendered using preference changes",
+      "CW demonstration saved and reopened in both languages using isolated data"
+    ],
+    "installedManualReview": "pending: macOS session lock confirmed with CGSessionCopyCurrentDictionary",
+    "toolLimit": "CUA trusted Node process exits; native AppKit/System Events fallback available only when unlocked",
+    "pending": [
+      "installed Settings language switch and menu labels in both languages",
+      "installed contextual buttons, search and Back/Forward",
+      "last-main-window close with help panel open"
+    ],
+    "physicalRFOrMicrophoneTest": false
+  },
+  "review": "docs/CODE-QUALITY-HELP-0.19.md"
 }

@@ -1,3 +1,17 @@
+# RAZIEL 0.19.0 · ayuda integrada ES/EN
+
+**19 de diciembre de 2026 · código revisado:** `fe3f6da3c96a1456ce0f1aa1d6139a33bba14a5e`. Suite Release arm64: **336 funciones registradas, 326 aprobadas, diez omitidas y cero fallos**, 22,149 s tras compilar; además, **21 controles C HF**. Las siete pruebas específicas de ayuda pasan por separado en 1,816 s, incluida la vista nativa con cambio de idioma y reconocimiento de su texto. La separación evita interferir con las pruebas de audio de plazos breves. Las omisiones exactas se registran en el JSON.
+
+Se comprueban 95 artículos y 430 enlaces internos por idioma, 55 entradas de glosario, etiquetas de controles contra el catálogo nativo, búsqueda de síntomas y términos, historial y rechazo de enlaces rotos/IDs duplicados. El recorrido aislado Morse/CW obtiene `CQ TEST 123`, guarda el audio y sus ajustes en una biblioteca de prueba y vuelve a decodificarlo en español e inglés. No utiliza datos personales. Una mutación de búsqueda por todas las palabras a búsqueda por cualquiera hizo fallar la prueba prevista; los bytes originales se restauraron antes de la pasada completa.
+
+Paquete 0.19.0/build 36: ZIP íntegro, firma estricta ad hoc, **29 objetos Mach-O compatibles con arm64**, dependencias del sistema o del bundle, **79 WAV idénticos a sus fixtures**, ambos catálogos de ayuda y localización coincidentes con las fuentes y 14 archivos de fuentes/licencias. Todos los motores nativos se reconstruyeron con las dependencias fijadas. No se modificó DSP para esta función.
+
+**Instalación:** `/Applications/RAZIEL.app` coincide archivo por archivo y enlaces simbólicos con el ZIP extraído. Se conservaron los **2.382 archivos de datos actuales y las preferencias durante la sustitución**. Se abrió la app sin iniciar audio. En una copia temporal con el código final se observaron los tres elementos del menú Help y la ventana de ayuda en inglés. El cambio de idioma de la vista y el recorrido CW/biblioteca se verificaron automáticamente. La comprobación manual de la copia instalada está pendiente mientras el Mac permanezca bloqueado; no se confunde el proceso abierto con una revisión de pantalla.
+
+Sin nueva recepción física, prueba de micrófono ni matriz completa de versiones macOS. Firma sin Developer ID ni notarización. Sparkle conserva 0.17.0. La entrega continúa experimental.
+
+[Ayuda ES](HELP.es.md) · [Help EN](HELP.en.md) · [Revisión técnica](CODE-QUALITY-HELP-0.19.md) · [Registro de entrega](validation/release-0.19.0.json) · [Notas ES/EN](RELEASE-0.19.0.md).
+
 # RAZIEL 0.18.1 · calidad y rendimiento
 
 **13 de diciembre de 2026 · código revisado:** suite Release arm64 con **329 funciones registradas, 320 aprobadas, nueve omitidas y cero fallos**, 18,769 s tras compilar; 21 controles C HF aprobados. El código de la suite es `d858ae4e39affc57ac9d8046e45808024079083b`. Se reutilizaron los helpers instalados 0.18.0 durante esa revisión; el empaquetado posterior recompila los motores desde las fuentes fijadas.
