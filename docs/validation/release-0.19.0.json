@@ -3,7 +3,7 @@
   "version": "0.19.0",
   "build": 36,
   "date": "2026-12-19",
-  "status": "installed-package-verified; publication-in-progress; installed-visual-review-blocked-by-lock",
+  "status": "published-installed-verified; installed-manual-visual-review-pending-locked-session",
   "help": {
     "languages": [
       "es",
@@ -299,7 +299,8 @@
     "signatureVerified": true,
     "libraryFilesPreserved": 2382,
     "preferencesUnchangedDuringCopy": true,
-    "audioCaptureStartedByThisUpdate": false
+    "audioCaptureStartedByThisUpdate": false,
+    "coldLaunchAfterTemporaryCleanup": true
   },
   "nativeBuild": "Distributed engines rebuilt from pinned sources with task-local Rust 1.100.1/protoc 36.2; dependencies and lockfiles unchanged.",
   "visualReview": {
@@ -321,5 +322,30 @@
     ],
     "physicalRFOrMicrophoneTest": false
   },
-  "review": "docs/CODE-QUALITY-HELP-0.19.md"
+  "review": "docs/CODE-QUALITY-HELP-0.19.md",
+  "publication": {
+    "isDraft": false,
+    "isPrerelease": true,
+    "publishedAt": "2026-12-20T00:28:05Z",
+    "tagName": "v0.19.0",
+    "url": "https://github.com/AD0441/RAZIEL/releases/tag/v0.19.0",
+    "codeCommit": "12ee0b80e7e0578dd3716b912eb69b9dcf8eb437",
+    "serverAssetDigestVerified": true,
+    "anonymousDownloadVerified": true,
+    "tagCommitVerified": true,
+    "remoteReadmeESENVerified": true,
+    "sparkleChannelVersion": "0.17.0"
+  },
+  "cleanup": {
+    "status": "complete",
+    "taskTemporaryDirectoryRemoved": true,
+    "temporaryAllocatedBytesRemoved": 4900835328,
+    "olderLocal018Removed": true,
+    "olderArchiveBytesRemoved": 239311780,
+    "keepVersions": [
+      "0.19.0",
+      "0.18.1"
+    ],
+    "retained": "Current and previous delivery ZIPs plus current checksum. Product sources, licenses and fixtures retained. No task-local tools, caches, downloaded duplicate or unpacked app retained."
+  }
 }

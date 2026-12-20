@@ -10,6 +10,8 @@ Paquete 0.19.0/build 36: ZIP íntegro, firma estricta ad hoc, **29 objetos Mach-
 
 Sin nueva recepción física, prueba de micrófono ni matriz completa de versiones macOS. Firma sin Developer ID ni notarización. Sparkle conserva 0.17.0. La entrega continúa experimental.
 
+**Publicación y limpieza:** [v0.19.0](https://github.com/AD0441/RAZIEL/releases/tag/v0.19.0), preversión del commit `12ee0b80e7e0578dd3716b912eb69b9dcf8eb437`. La descarga pública anónima y su checksum coinciden con el instalador. Se comprobaron README ES/EN, etiqueta y canal Sparkle mediante el conector GitHub. Se retiraron las herramientas, cachés y copias temporales; `dist/` conserva solo los ZIP 0.19.0 y 0.18.1 con el checksum actual. La firma vuelve a pasar y la app arranca después de retirar toda la compilación temporal.
+
 [Ayuda ES](HELP.es.md) · [Help EN](HELP.en.md) · [Revisión técnica](CODE-QUALITY-HELP-0.19.md) · [Registro de entrega](validation/release-0.19.0.json) · [Notas ES/EN](RELEASE-0.19.0.md).
 
 # RAZIEL 0.18.1 · calidad y rendimiento
