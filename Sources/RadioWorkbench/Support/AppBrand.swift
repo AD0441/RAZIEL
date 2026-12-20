@@ -27,6 +27,7 @@ struct SidebarBrandFooter: View {
                 Label("Ajustes", systemImage: "gearshape").font(.title3)
                     .frame(maxWidth: .infinity, alignment: .leading).contentShape(Rectangle())
             }.buttonStyle(.plain).help("Abrir Ajustes: idioma, audio, apariencia y biblioteca.")
+            HelpButton(topic: .start, showsTitle: true).font(.callout)
             Text("Creado por Sebastián Pastén F.").font(.caption).foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
         }.frame(maxWidth: .infinity, alignment: .leading).padding(16)

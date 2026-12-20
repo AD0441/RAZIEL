@@ -37,6 +37,7 @@ cp "$ROOT_DIR/Sources/RadioWorkbench/Resources/Brand/RazielIcon.png" "$APP_BUNDL
 cp "$ROOT_DIR/Sources/RadioWorkbench/Resources/Brand/RAZIEL.icns" "$APP_BUNDLE/Contents/Resources/RAZIEL.icns"
 cp -R "$ROOT_DIR/Sources/RadioWorkbench/Resources/en.lproj" "$ROOT_DIR/Sources/RadioWorkbench/Resources/es.lproj" "$APP_BUNDLE/Contents/Resources/"
 cp "$ROOT_DIR/Sources/RadioWorkbench/Resources/Translations.json" "$APP_BUNDLE/Contents/Resources/Translations.json"
+cp -R "$ROOT_DIR/Sources/RadioWorkbench/Resources/Help" "$APP_BUNDLE/Contents/Resources/Help"
 SPARKLE_ARTIFACT="$BUILD_PATH/artifacts/sparkle/Sparkle"
 /usr/bin/ditto --norsrc --noextattr "$SPARKLE_ARTIFACT/Sparkle.xcframework/macos-arm64_x86_64/Sparkle.framework" "$APP_BUNDLE/Contents/Frameworks/Sparkle.framework"
 cp "$SPARKLE_ARTIFACT/LICENSE" "$APP_BUNDLE/Contents/Resources/Sparkle-LICENSE.txt"
@@ -96,6 +97,7 @@ cp "$ROOT_DIR/docs/RELEASE-0.16.0.md" "$APP_BUNDLE/Contents/Resources/Mejoras-0.
 cp "$ROOT_DIR/docs/RELEASE-0.17.0.md" "$APP_BUNDLE/Contents/Resources/Mejoras-0.17.md"
 cp "$ROOT_DIR/docs/INTEGRATIONS-0.18.md" "$APP_BUNDLE/Contents/Resources/Mejoras-0.18.md"
 cp "$ROOT_DIR/docs/RELEASE-0.18.1.md" "$APP_BUNDLE/Contents/Resources/Mejoras-0.18.1.md"
+cp "$ROOT_DIR/docs/RELEASE-0.19.0.md" "$APP_BUNDLE/Contents/Resources/Mejoras-0.19.md"
 cp "$ROOT_DIR/docs/DMR-0.12.md" "$APP_BUNDLE/Contents/Resources/DMR.md"
 cp "$ROOT_DIR/docs/FORMATO-EVENTOS.md" "$APP_BUNDLE/Contents/Resources/Formato-eventos.md"
 bash "$ROOT_DIR/script/build_acars.sh" "$APP_MACOS/acars-helper"
@@ -166,8 +168,8 @@ cat >"$APP_BUNDLE/Contents/Info.plist" <<PLIST
 <key>CFBundleDisplayName</key><string>RAZIEL</string>
 <key>CFBundleIconFile</key><string>RAZIEL.icns</string>
 <key>NSHumanReadableCopyright</key><string>Creado por Sebastián Pastén F.</string>
-<key>CFBundleShortVersionString</key><string>0.18.1</string>
-<key>CFBundleVersion</key><string>35</string>
+<key>CFBundleShortVersionString</key><string>0.19.0</string>
+<key>CFBundleVersion</key><string>36</string>
 <key>CFBundlePackageType</key><string>APPL</string>
 <key>LSMinimumSystemVersion</key><string>14.0</string>
 <key>SUFeedURL</key><string>https://raw.githubusercontent.com/AD0441/RAZIEL/updates/docs/updates/appcast.xml</string>

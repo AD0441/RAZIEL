@@ -6,9 +6,9 @@
   <p>
     <img alt="macOS 14 o posterior" src="https://img.shields.io/badge/macOS-14%2B-183B4A?style=flat-square&amp;logo=apple&amp;logoColor=white">
     <img alt="Apple Silicon" src="https://img.shields.io/badge/Apple_Silicon-arm64-365D72?style=flat-square">
-    <img alt="Versión 0.18.1" src="https://img.shields.io/badge/versi%C3%B3n-0.18.1-58616B?style=flat-square">
+    <img alt="Versión 0.19.0" src="https://img.shields.io/badge/versi%C3%B3n-0.19.0-58616B?style=flat-square">
   </p>
-  <p><a href="https://github.com/AD0441/RAZIEL/releases/tag/v0.18.1">Descargar 0.18.1</a> · <a href="#qué-nos-diferencia">Ventajas</a> · <a href="#funciones-y-límites">En uso</a> · <a href="#descargar">Empezar</a> · <a href="docs/VALIDACION.md">Alcance</a> · <a href="#es">Español</a> · <a href="#en">English</a> · <a href="https://ko-fi.com/C0C51WQ1T0">Apoyar</a></p>
+  <p><a href="https://github.com/AD0441/RAZIEL/releases/tag/v0.19.0">Descargar 0.19.0</a> · <a href="#qué-nos-diferencia">Ventajas</a> · <a href="#funciones-y-límites">En uso</a> · <a href="#descargar">Empezar</a> · <a href="docs/VALIDACION.md">Alcance</a> · <a href="#es">Español</a> · <a href="#en">English</a> · <a href="https://ko-fi.com/C0C51WQ1T0">Apoyar</a></p>
 </div>
 
 ![RAZIEL: aplicación en su entorno de trabajo, logo sobre el nombre y eslogan. Simplicidad con impacto.](docs/assets/promo/photographic-cover.png)
@@ -48,23 +48,30 @@ Usa SwiftUI, CoreAudio/AVFoundation, Accelerate y MapKit. MultiMode Cocoa se uti
 
 - Aplicación experimental. Bundle mínimo **macOS 14**, ejecutable **arm64 para M1 y posteriores**, probado en un MacBook Pro M1 con macOS 27.2. No se ha verificado físicamente cada versión intermedia de macOS.
 - CWKit requiere macOS 15; el runtime opcional DSD-neo requiere macOS 26 y descarga separada. La app no se distribuye para Intel, iOS, Windows o Linux. Sparkle conserva los componentes universales arm64/x86_64 de su distribución oficial.
-- **0.18.1 · revisión de calidad (build 35):** versión experimental para macOS y Apple Silicon. La estabilidad depende del modo, el runtime y la señal; consulta las limitaciones indicadas abajo y en la documentación de cada función.
+- **0.19.0 · ayuda bilingüe (build 36):** versión experimental para macOS y Apple Silicon. La estabilidad depende del modo, el runtime y la señal; consulta las limitaciones indicadas abajo y en la documentación de cada función.
 - Firma local **ad hoc**, sin Developer ID ni notarización. [Procedimiento de Apple para la primera apertura](https://support.apple.com/es-cl/102445).
 
 ### Descargar
 
-[RAZIEL 0.18.1 experimental para macOS arm64](https://github.com/AD0441/RAZIEL/releases/download/v0.18.1/RAZIEL-0.18.1-macos-arm64.zip) · [SHA-256](https://github.com/AD0441/RAZIEL/releases/download/v0.18.1/SHA256SUMS) · [Versión anterior 0.18.0](https://github.com/AD0441/RAZIEL/releases/tag/v0.18.0).
+[RAZIEL 0.19.0 experimental para macOS arm64](https://github.com/AD0441/RAZIEL/releases/download/v0.19.0/RAZIEL-0.19.0-macos-arm64.zip) · [SHA-256](https://github.com/AD0441/RAZIEL/releases/download/v0.19.0/SHA256SUMS) · [Versión anterior 0.18.1](https://github.com/AD0441/RAZIEL/releases/tag/v0.18.1).
 
 Extrae el ZIP y mueve `RAZIEL.app` a Aplicaciones. La publicación 0.16.0 conserva el nombre anterior `RadioWorkbench.app`. macOS pide permiso de micrófono al iniciar la captura, incluso con un cable virtual. En RAZIEL, abre Ajustes desde el pie inferior izquierdo, donde también aparece el crédito del autor. Elige Español/English en **General** y configura allí las preferencias de audio, biblioteca y datos en sus apartados.
 
-### Novedades 0.18.1
+### Ayuda integrada · novedades 0.19.0
+
+Abre **Ayuda → Ayuda de RAZIEL** o pulsa el botón **?** de la barra de herramientas. Los accesos de audio, Ajustes, terreno y satélites abren la ayuda correspondiente. El buscador funciona sin Internet y reúne 95 artículos en español, con una guía para la primera recepción Morse/CW, tareas, 55 fichas de glosario, problemas frecuentes y referencias de datos. Cambia el idioma en **Ajustes → General e idioma → Idioma**.
+
+Consulta las mismas guías en GitHub. [Ayuda en español](docs/HELP.es.md) · [Help in English](docs/HELP.en.md).
+
+
+### Revisión de calidad 0.18.1
 
 - Detener **FT8/FT4** cancela el helper tanto con WAV como en vivo. Micrófono y KiwiSDR descartan arranques obsoletos; todas las entradas reinician el mismo estado de recepción.
 - **ACARS** muestra los mensajes pendientes durante pausas del audio.
 - **Eventos por lotes:** mediana de **2.009,25 → 4,57 ms** para 5.000 eventos en M1/Debug. Mide validación, ingestión y orden en memoria; excluye lectura JSON, renderizado y recepción RF.
 - **Preparación de audio simplificada:** aplica el formato de cada motor y retira temporales incluso si falla, conservando el original.
 
-Suite Release: **320 aprobadas, nueve omitidas, cero fallos**, más **21 controles C HF**. [Notas ES/EN](docs/RELEASE-0.18.1.md) · [Revisión técnica](docs/CODE-QUALITY-2026-12.md) · [Registro de entrega](docs/validation/release-0.18.1.json). Sigue siendo una preversión; Sparkle conserva 0.17.0.
+Validación de 0.18.1: **320 aprobadas, nueve omitidas, cero fallos**, más **21 controles C HF**. [Notas ES/EN](docs/RELEASE-0.18.1.md) · [Revisión técnica](docs/CODE-QUALITY-2026-12.md) · [Registro de entrega](docs/validation/release-0.18.1.json). Sigue siendo una preversión; Sparkle conserva 0.17.0.
 
 ### Integraciones de 0.18.0
 
@@ -195,23 +202,29 @@ MultiMode Cocoa is a documented functional reference. The [reviewed 6.9.1b1 bina
 
 - Experimental application. The bundle requires **macOS 14 or later**, with an **arm64 executable for M1 and later**, tested on an M1 MacBook Pro running macOS 27.2. Every intermediate macOS version has not been physically tested.
 - CWKit requires macOS 15; the optional DSD-neo runtime requires macOS 26 and a separate download. The app is not distributed for Intel Macs, iOS, Windows or Linux. Sparkle retains the universal arm64/x86_64 components of its official distribution.
-- **0.18.1 · quality revision (build 35):** experimental release for macOS and Apple Silicon. Stability depends on the mode, runtime and signal; see the limits below and the documentation for each feature.
+- **0.19.0 · bilingual help (build 36):** experimental release for macOS and Apple Silicon. Stability depends on the mode, runtime and signal; see the limits below and the documentation for each feature.
 - **Ad hoc local signature**, without Developer ID signing or notarization. [Apple's first-launch instructions](https://support.apple.com/102445).
 
 ### Download
 
-[RAZIEL 0.18.1 experimental for macOS arm64](https://github.com/AD0441/RAZIEL/releases/download/v0.18.1/RAZIEL-0.18.1-macos-arm64.zip) · [SHA-256](https://github.com/AD0441/RAZIEL/releases/download/v0.18.1/SHA256SUMS) · [Previous 0.18.0 release](https://github.com/AD0441/RAZIEL/releases/tag/v0.18.0).
+[RAZIEL 0.19.0 experimental for macOS arm64](https://github.com/AD0441/RAZIEL/releases/download/v0.19.0/RAZIEL-0.19.0-macos-arm64.zip) · [SHA-256](https://github.com/AD0441/RAZIEL/releases/download/v0.19.0/SHA256SUMS) · [Previous 0.18.1 release](https://github.com/AD0441/RAZIEL/releases/tag/v0.18.1).
 
 Extract the ZIP and move `RAZIEL.app` to Applications. Release 0.16.0 retains the former name `RadioWorkbench.app`. macOS requests microphone permission when capture starts, including with virtual audio devices. In RAZIEL, open Settings from the lower-left footer, where the creator credit also appears. Choose Español/English under **General**, then configure audio, library and data in their respective sections.
 
-### What's new in 0.18.1
+### Built-in help · new in 0.19.0
+
+Open **Help → RAZIEL Help** or click the **?** button in the toolbar. The audio, Settings, terrain, and satellite shortcuts open the relevant help. Search works offline and covers 95 articles in English, including a first Morse/CW reception walkthrough, tasks, 55 glossary entries, troubleshooting, and data references. Switch languages under **Settings → General and language → Language**.
+
+Read the same guides on GitHub. [Help in English](docs/HELP.en.md) · [Ayuda en español](docs/HELP.es.md).
+
+### Quality review from 0.18.1
 
 - Stopping **FT8/FT4** cancels the helper for both WAV and live input. Microphone and KiwiSDR discard superseded starts; all inputs reset the same reception state.
 - **ACARS** displays pending messages while the audio sender is paused.
 - **Batch events:** median **2,009.25 → 4.57 ms** for 5,000 events on M1/Debug. Covers in-memory validation, ingestion and sorting; excludes JSON reading, rendering and RF reception.
 - **Simpler audio preparation:** applies each engine's input format and removes temporary files on failure, preserving the original.
 
-Release suite: **320 passed, nine skipped, zero failures**, plus **21 HF C checks**. [ES/EN notes](docs/RELEASE-0.18.1.md) · [Technical review](docs/CODE-QUALITY-2026-12.md) · [Delivery record](docs/validation/release-0.18.1.json). This remains a prerelease; Sparkle stays on 0.17.0.
+0.18.1 validation: **320 passed, nine skipped, zero failures**, plus **21 HF C checks**. [ES/EN notes](docs/RELEASE-0.18.1.md) · [Technical review](docs/CODE-QUALITY-2026-12.md) · [Delivery record](docs/validation/release-0.18.1.json). This remains a prerelease; Sparkle stays on 0.17.0.
 
 ### Integrations from 0.18.0
 

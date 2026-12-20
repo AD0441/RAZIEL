@@ -14,6 +14,7 @@ struct TerrainLinkPanel: View {
     var body: some View {
         GroupBox("VHF/UHF · enlace punto a punto con relieve") {
             VStack(alignment: .leading, spacing: 12) {
+                HStack { Spacer(); HelpButton(topic: .terrain) }
                 endpointFields.disabled(store.terrainBusy || store.terrainCoverageBusy || store.terrainRasterImportBusy)
 
                 HStack(spacing: 12) {

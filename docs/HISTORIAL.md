@@ -1,5 +1,7 @@
 # Historial de RAZIEL
 
+**0.19.0:** ayuda nativa sin conexión, búsqueda, menú Ayuda y accesos contextuales. 95 artículos equivalentes por idioma, 55 fichas de glosario, primer recorrido CW, guías por tarea, problemas frecuentes, formatos, permisos y datos. La ventana sigue Español/English de Ajustes y conserva navegación. La misma fuente genera la documentación de [español](HELP.es.md) e [inglés](HELP.en.md). [Notas de entrega](RELEASE-0.19.0.md).
+
 **0.18.1:** corrige cancelación FT8/FT4, arranques obsoletos de micrófono/Kiwi y publicación ACARS en pausas. Unifica el reinicio de recepción y el staging tipado de audio con limpieza al fallar. Valida, deduplica y ordena eventos por lotes; 5.000 eventos M1/Debug: mediana 2.009,25 → 4,57 ms, sin incluir JSON/renderizado/RF. Suite Release: 320 aprobadas, nueve omitidas, cero fallos; 21 controles HF C. [Notas ES/EN](RELEASE-0.18.1.md) · [Revisión](CODE-QUALITY-2026-12.md).
 
 **0.18.0:** Olivia audio/WAV; herramientas de archivos AIS, rtl_433, radiosondas, Packet 300/9600, FreeDV clásico, xng y DRM HF; relieve HGT sin red y conversión GDAL externa; KiwiSDR remoto y enlace local fldigi. Corrige EOF/PCM/AAC de Dream y la espera de procesos de archivo. Entrega experimental con validación por motor, sin promover el canal Sparkle. [Uso, fuentes y límites ES/EN](INTEGRATIONS-0.18.md).

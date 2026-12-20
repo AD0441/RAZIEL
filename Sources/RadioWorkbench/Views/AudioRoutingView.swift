@@ -47,7 +47,10 @@ struct AudioRoutingView: View {
             }.font(.caption)
             Text(AppLocalization.text(receiver.mode.receptionProfile(settings: receiver.settings).audioBand) + ". " + AppLocalization.text(receiver.mode.receptionProfile(settings: receiver.settings).note))
                 .font(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
-            Button("Asistente de conexión…", systemImage: "checklist") { showsAssistant = true }
+            HStack {
+                Button("Asistente de conexión…", systemImage: "checklist") { showsAssistant = true }
+                HelpButton(topic: .audio)
+            }
             InputQualityView(receiver: receiver)
             if receiver.mode == .sstv && receiver.settings.sstvFormat.isNarrow {
                 Text("Narrow: cabecera 1900/2100 Hz; vídeo 2044–2300 Hz. Conserva la cabecera completa; en USB, reducir solo el ancho del filtro puede eliminar estos tonos.")

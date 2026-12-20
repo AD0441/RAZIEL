@@ -1,0 +1,2047 @@
+{
+  "language": "es",
+  "articles": [
+    {
+      "id": "start",
+      "section": "start",
+      "title": "Primera recepción con Morse / CW",
+      "summary": "Decodifica una muestra incluida y comprueba el resultado sin conectar un receptor.",
+      "start": "Barra lateral de RAZIEL.",
+      "requirements": [
+        "RAZIEL abierto. La muestra forma parte de la app."
+      ],
+      "steps": [
+        "Selecciona {{Morse / CW}}. Si la recepción está activa, pulsa {{Detener}}.",
+        "En {{Motor CW}}, elige {{Manual}}. Escribe 700 en {{Audio (Hz)}} y 20 en {{Velocidad (WPM)}}. Si ya usaste RAZIEL, comprueba los tres valores.",
+        "Pulsa {{Ejemplo}} y espera el resultado."
+      ],
+      "result": "El área de texto muestra `CQ TEST 123`.",
+      "location": "Panel del receptor. {{Exportar…}} guarda el texto donde elijas.",
+      "paragraphs": [
+        "La muestra se procesa como archivo. Este recorrido no requiere permisos de micrófono, acceso a la red ni reproducir la grabación.",
+        "En `CQ TEST 123`, CQ es una llamada general; TEST y 123 son el contenido sintético de la prueba. No es una emisora ni un contacto recibido del aire."
+      ],
+      "related": [
+        "audio",
+        "modes",
+        "library",
+        "problems",
+        "term-wpm",
+        "term-units",
+        "term-rf"
+      ]
+    },
+    {
+      "id": "audio",
+      "section": "tasks",
+      "title": "Escuchar audio y volver a decodificar",
+      "summary": "Selecciona el modo, comprueba la entrada y ajusta el canal y los tonos de audio.",
+      "start": "Selecciona un decodificador de la barra lateral.",
+      "requirements": [
+        "Un archivo de audio demodulado o una fuente de audio configurada para ese modo."
+      ],
+      "steps": [
+        "Configura en el SDR la frecuencia RF, la demodulación y el ancho que indique el perfil. Si ya tienes audio grabado, pulsa {{Abrir audio}} y elige el archivo.",
+        "Para una señal en vivo, elige {{Fuente de entrada}}, revisa el dispositivo o la conexión y pulsa {{Escuchar}}. Busca actividad en el medidor y el espectro, y luego pulsa {{Detener}} cuando acabes.",
+        "Con un archivo abierto, elige {{Canal de audio}} y ajusta {{Audio (Hz)}} cuando aparezca. Si la señal solo está en un canal estéreo, elige ese canal. Pulsa {{Volver a decodificar}} cuando esté disponible para aplicar los cambios al mismo archivo.",
+        "Exporta el resultado desde su panel. Usa {{Exportar…}} para texto, {{Guardar JSON…}} en los modos que lo ofrezcan y {{Guardar PNG…}} para imágenes. Algunos decodificadores muestran un botón JSON con el nombre de su formato."
+      ],
+      "result": "El receptor muestra la fuente activa y un resultado si la señal es compatible y se adquiere. Los botones de exportación se habilitan cuando hay resultados para guardar.",
+      "location": "Los diálogos de guardado permiten elegir la carpeta. La biblioteca se guarda mediante un paso aparte.",
+      "paragraphs": [
+        "El eje del espectro del receptor usa Hz de audio. Por ejemplo, un pico CW a 700 Hz describe el tono tras la demodulación. Introduce la frecuencia RF de la señal en el SDR."
+      ],
+      "related": [
+        "sdr-audio",
+        "tcp",
+        "kiwi",
+        "files",
+        "library",
+        "no-input",
+        "no-data",
+        "term-rf"
+      ]
+    },
+    {
+      "id": "modes",
+      "section": "tasks",
+      "title": "Elegir el modo de decodificación",
+      "summary": "Identifica primero el protocolo y el tipo de entrada que espera el decodificador.",
+      "start": "Barra lateral, bajo las familias de decodificadores.",
+      "requirements": [
+        "El protocolo probable y el tipo de señal que entrega tu SDR, grabación o fuente de prueba."
+      ],
+      "steps": [
+        "Selecciona el modo y lee el perfil de entrada. Configura el SDR manualmente si hace falta. Para probar el flujo con una muestra incluida, pulsa {{Ejemplo}} cuando esté disponible.",
+        "Elige la variante antes de procesar. Revisa codificación y polaridad para RTTY, ancho y tonos para Olivia, el centro en PSK31, o la tasa del protocolo cuando el panel lo pida.",
+        "Compara los resultados con lo que esperas de la señal. Si observas tonos o sincronía sin texto válido, revisa canal, ancho, inversión o ventana de captura antes de cambiar de protocolo."
+      ],
+      "result": "El tipo de salida coincide con el modo elegido, como texto, tramas, imagen o voz.",
+      "location": "",
+      "paragraphs": [
+        "CW manual usa tono y WPM. Los motores automático y neuronal de CWKit estiman ambos y requieren macOS 15 o posterior. El neuronal puede tardar varios segundos. Comprueba los indicativos de señales difíciles.",
+        "RTTY admite ITA2 de 5 bits y ASCII de 7 u 8 bits sin paridad. PSK31 recibe BPSK31 con Varicode ASCII. En Olivia, 8/500 cuenta con una muestra sintética comprobada. Las otras variantes tienen evidencia más limitada.",
+        "FT8 y FT4 usan audio USB y ventanas de 15 y 7,5 s, respectivamente. Los archivos usan el desplazamiento de la primera ventana, y en vivo conviene sincronizar el reloj del Mac.",
+        "Packet/APRS del receptor es AFSK 1200. POCSAG admite 512, 1200 y 2400 bit/s y muestra capcode, función y texto, con BCH. FLEX admite 1600, 3200 y 6400 bit/s en los formatos descritos por el panel. ReFLEX queda fuera.",
+        "DSC MF/HF y VHF recupera símbolos con comprobaciones y una interpretación parcial. SITOR-A observa bloques y respuestas ARQ de forma pasiva. NAVTEX usa SITOR-B con FEC. DGPS interpreta RTCM 2 con paridad encadenada y muestra posición ECEF cuando el mensaje la incluye.",
+        "DTMF, CTCSS, cinco tonos, ALE 2G y MT63 tienen perfiles propios. El análisis FSK explora tonos y transiciones. LORAN-C y Globe Wireless aparecen como modos pendientes de un flujo funcional."
+      ],
+      "related": [
+        "start",
+        "audio",
+        "images",
+        "voice",
+        "files",
+        "ft8-problem",
+        "term-baud",
+        "term-integrity"
+      ]
+    },
+    {
+      "id": "sdr-audio",
+      "section": "tasks",
+      "title": "Recibir desde un SDR o dispositivo de audio",
+      "summary": "Demodula en el SDR y lleva ese audio a RAZIEL con un dispositivo USB o un cable virtual.",
+      "start": "Panel de un decodificador de audio.",
+      "requirements": [
+        "SDR con su propia aplicación y controladores, y un dispositivo de audio visible en macOS. VB-Cable es una opción externa para encaminar audio."
+      ],
+      "steps": [
+        "En SDR++, usa su salida de audio, elige VB-Cable si lo instalaste y prueba con 48 kHz. Ajusta allí frecuencia, demodulación y filtro RF según el perfil del modo.",
+        "En RAZIEL elige {{Dispositivo de audio}} como {{Fuente de entrada}}. Selecciona el dispositivo en {{Entrada de audio}}, o pulsa {{Actualizar}} si lo acabas de conectar. Revisa {{Canal de audio}}.",
+        "Pulsa {{Escuchar}}. Si macOS solicita permiso de micrófono para la entrada elegida, actívalo si quieres usarla. Comprueba la tasa efectiva, el nivel y las muestras, y pulsa {{Detener}} al finalizar."
+      ],
+      "result": "La aplicación muestra el dispositivo, sus canales y actividad en la entrada.",
+      "location": "",
+      "paragraphs": [
+        "El {{Asistente de conexión…}} ayuda a revisar la ruta. RAZIEL recibe audio desde macOS. La configuración del SDR y los controladores del hardware se hacen en la aplicación del SDR."
+      ],
+      "related": [
+        "tcp",
+        "kiwi",
+        "no-input",
+        "no-data",
+        "term-channel",
+        "term-dbfs"
+      ]
+    },
+    {
+      "id": "tcp",
+      "section": "tasks",
+      "title": "Conectar audio PCM TCP local",
+      "summary": "Configura ambos extremos con el mismo formato explícito de audio.",
+      "start": "Receptor de audio, menú {{Fuente de entrada}}.",
+      "requirements": [
+        "Un productor local de PCM sin cabecera. SDR++Brown puede usar su módulo Network Sink."
+      ],
+      "steps": [
+        "En SDR++Brown, cambia la salida Network a TCP y activa el servidor en el puerto 7355. Configura 48.000 muestras/s, un canal y PCM firmado de 16 bits little-endian.",
+        "En RAZIEL elige {{Audio TCP local}}. Usa `127.0.0.1` o `::1` y declara el mismo puerto, tasa, canales y formato. Usa Float32 little-endian únicamente si tu productor lo entrega.",
+        "Pulsa {{Escuchar}}. Verifica que suban los contadores de bytes y cuadros PCM y que se vea la señal. Si se corta el flujo, comprueba el servidor y vuelve a iniciar manualmente."
+      ],
+      "result": "Aparecen cuadros de PCM y actividad del canal seleccionado. El contador de descartes corresponde al búfer local.",
+      "location": "",
+      "paragraphs": [
+        "El transporte acepta canales intercalados y tasa declarada de 4.000 a 384.000 muestras/s por canal. Los flujos WAV completos, UDP, I/Q y `rtl_tcp` usan contratos diferentes."
+      ],
+      "related": [
+        "audio",
+        "sdr-audio",
+        "no-data",
+        "clipping",
+        "term-pcm",
+        "term-iq"
+      ]
+    },
+    {
+      "id": "kiwi",
+      "section": "tasks",
+      "title": "Escuchar por KiwiSDR",
+      "summary": "Usa el audio demodulado de una antena KiwiSDR por Internet.",
+      "start": "Receptor de audio, menú {{Fuente de entrada}}.",
+      "requirements": [
+        "Un KiwiSDR accesible, su URL y una frecuencia en kHz. Para una contraseña remota, usa HTTPS/WSS."
+      ],
+      "steps": [
+        "Selecciona {{KiwiSDR remoto}} e introduce la URL, frecuencia, demodulación y límites del filtro que conserven los tonos del protocolo.",
+        "Pulsa {{Escuchar}} y revisa conexión, tasa de audio y origen. Una URL HTTP usa WebSocket sin cifrar para audio de un receptor público sin contraseña. HTTPS usa WebSocket seguro.",
+        "Pulsa {{Detener}} al terminar. Si registras la escucha, documenta la antena remota como origen."
+      ],
+      "result": "La app identifica la escucha por Internet y muestra entrada de audio si el servidor entrega PCM compatible.",
+      "location": "",
+      "paragraphs": [
+        "La señal describe lo recibido en la antena remota. Sus filtros, ancho y disponibilidad pueden limitar el modo. Se comprobó el transporte con un servidor local de prueba. Una conexión y recepción RF remotas requieren comprobación independiente."
+      ],
+      "related": [
+        "audio",
+        "library",
+        "map",
+        "offline",
+        "term-rf"
+      ]
+    },
+    {
+      "id": "files",
+      "section": "tasks",
+      "title": "Procesar grabaciones con motores de archivo",
+      "summary": "Elige el motor, el tipo de grabación y los parámetros que le corresponden.",
+      "start": "{{Motores y grabaciones}} en la barra lateral.",
+      "requirements": [
+        "Un motor disponible para Apple Silicon y un archivo compatible. El contrato se muestra al seleccionar el motor."
+      ],
+      "steps": [
+        "Selecciona {{Motor}}. Si falta, comprueba {{Código fuente e instalación}} o usa {{Elegir ejecutable…}} para indicar un ejecutable compatible que ya tengas.",
+        "En los motores de I/Q, usa {{Abrir I/Q o SigMF…}} y revisa {{Formato I/Q}}, {{Tasa I/Q (S/s)}} y {{Centro RF (Hz)}}. En VDL2, HFDL y ADS-B revisa también {{Canal RF (Hz)}}. En los motores de audio, usa {{Abrir WAV…}} y selecciona {{Canal WAV}}.",
+        "Aplica inversión si la requiere el contrato. Pulsa {{Iniciar trabajo}}. Consulta el estado y el {{Registro del motor}}. Abre {{Ver productos}} cuando esté disponible."
+      ],
+      "result": "El trabajo registra sus ajustes y salida. Si obtiene resultados válidos, muestra sus eventos, productos o WAV de voz según el motor.",
+      "location": "Carpeta del trabajo, accesible con {{Ver productos}}. {{Ver mapa}} lleva al mapa de recepciones.",
+      "paragraphs": [
+        "AIS y sensores rtl_433 usan I/Q. VDL2, HFDL y ADS-B también requieren I/Q. Una grabación WAV de audio AM o NFM de voz no cumple esos contratos. Solo los mensajes que contienen posiciones válidas aportan puntos al mapa.",
+        "Las radiosondas RS41, M10, M20 y DFM esperan WAV de discriminador. Revisa canal e inversión. RS41 cuenta con resultados positivos en grabaciones externas. M10, M20 y DFM aún tienen pendiente la comprobación con vectores positivos.",
+        "Packet 300 y 9600 guardan tramas AX.25 de WAV. Packet 9600 requiere la respuesta del discriminador que indique el perfil. FreeDV 1600, 700C, 700D y 700E produce WAV de voz a partir del archivo, con evidencia de loopback sintético. La salida de los trabajos queda guardada sin reproducción automática.",
+        "Para DRM HF, Dream espera IF real centrada en 12 kHz en WAV de 48 kHz. Usa {{Invertir espectro IF}} si la orientación lo requiere. Se ha decodificado AAC clásico en una grabación independiente. xHE-AAC y DRM+ quedan fuera del alcance.",
+        "El enlace fldigi de esta pantalla requiere fldigi abierto, audio configurado allí y XML-RPC local. Lee el texto en RX para THOR, MFSK o DominoEX. La recepción con esa integración sigue pendiente de un ensayo real."
+      ],
+      "related": [
+        "audio",
+        "no-data",
+        "events",
+        "satdump",
+        "offline",
+        "term-iq",
+        "term-drm"
+      ]
+    },
+    {
+      "id": "images",
+      "section": "tasks",
+      "title": "Recibir SSTV, fax, APT y Hellschreiber",
+      "summary": "Elige el formato o la sincronización adecuados y guarda el resultado como PNG.",
+      "start": "Selecciona {{SSTV}}, {{Fax meteorológico}}, {{Satélite / APT}} o {{Hellschreiber}} en la barra lateral.",
+      "requirements": [
+        "Una captura de audio demodulada que conserve la anchura y los tonos del protocolo."
+      ],
+      "steps": [
+        "En SSTV, empieza con {{Auto VIS}} si la captura incluye una cabecera limpia. En {{Formato SSTV}} puedes escoger un formato conocido y abrir {{Catálogo completo…}} para ver los 41 formatos, incluidos clásicos, familias MP/MR/ML y Narrow MP-N/MC-N.",
+        "Si falta la cabecera, selecciona el formato conocido y revisa {{Sincronización y reloj automáticos}}, {{Inicio}} y {{ppm}} según corresponda. Para una fuente Robot 36C con paridad VIS atípica, prueba la opción específica de compatibilidad.",
+        "En radiofax, introduce {{IOC}} y {{LPM}} de la emisión y ajusta el comienzo manualmente cuando haga falta. En APT, usa audio FM del archivo con la subportadora de 2.400 Hz. En Hell, selecciona la variante y lee el raster visual.",
+        "Procesa con {{Ejemplo}} o {{Abrir audio}}. Ajusta si hace falta, usa {{Volver a decodificar}} con el archivo abierto y guarda la salida con {{Guardar PNG…}}."
+      ],
+      "result": "El panel muestra líneas de la imagen o un raster legible. Basta un inicio incorrecto para que una imagen válida salga desplazada.",
+      "location": "Selecciona el destino en el diálogo de PNG.",
+      "paragraphs": [
+        "La detección automática de SSTV depende de una cabecera o sincronía útil. La selección manual reduce la ambigüedad, pero un archivo parcial puede carecer de información suficiente.",
+        "El flujo APT sirve para muestras y archivos históricos de NOAA. El ejemplo no representa un servicio activo. Hellschreiber dibuja caracteres como píxeles, sin OCR."
+      ],
+      "related": [
+        "audio",
+        "sstv-problem",
+        "satdump",
+        "term-vis",
+        "term-ioc",
+        "term-ppm"
+      ]
+    },
+    {
+      "id": "voice",
+      "section": "tasks",
+      "title": "Decodificar voz digital con DSD-neo",
+      "summary": "Instala el motor cuando sea compatible y alimenta el discriminador correcto.",
+      "start": "{{Voz digital / DSD}} en la barra lateral.",
+      "requirements": [
+        "Apple Silicon con macOS 26 o posterior para el motor oficial DSD-neo, Internet para descargarlo y audio plano de discriminador NFM para DMR."
+      ],
+      "steps": [
+        "Pulsa {{Descargar DSD-neo oficial arm64 (9 MB)}} y comprueba que la vista confirme la instalación. Selecciona {{Protocolo}} y la ranura que quieres observar, o ambas.",
+        "Ajusta manualmente SDR++/Brown siguiendo {{Guía de sintonía}}. Para DMR entrega audio NFM plano, sin de-emphasis, squelch, pasa-altos, reducción de ruido ni filtros de voz. Elige el canal que realmente lleva el discriminador.",
+        "Pulsa {{Abrir audio…}} o {{Escuchar}}. Revisa sincronía, ranuras y actividad. Si deseas oír la salida, actívala explícitamente según los controles disponibles.",
+        "Si se creó voz WAV, pulsa {{Guardar voz WAV…}} y elige el destino. Usa {{Exportar registro…}} para conservar el registro de actividad cuando esté disponible."
+      ],
+      "result": "Puede haber sincronía o datos de llamada sin voz inteligible. El motor recibe PCM mono a 48 kHz y la salida WAV puede contener silencio.",
+      "location": "",
+      "paragraphs": [
+        "{{Ejemplo M17 de datos…}} pide confirmar un cambio a M17 y abre un paquete sintético a 48 kHz. Después vuelve al protocolo que necesitas. Ese ejemplo comprueba la ruta de datos M17.",
+        "El motor escucha el canal elegido. Esta integración no sigue trunking, gestiona claves ni descifra voz cifrada. Un WAV de voz ya demodulada y un archivo I/Q no son audio de discriminador."
+      ],
+      "related": [
+        "audio",
+        "tcp",
+        "dmr-problem",
+        "requirements",
+        "term-discriminator",
+        "term-dmr"
+      ]
+    },
+    {
+      "id": "library",
+      "section": "tasks",
+      "title": "Guardar audio, ajustes y escuchas anotadas",
+      "summary": "Guarda una copia de la muestra CW con sus ajustes o registra una escucha sin audio.",
+      "start": "Termina {{Ejemplo}} en {{Morse / CW}} o abre {{Biblioteca de recepciones}}.",
+      "requirements": [
+        "Un archivo de audio de hasta 1 GB para guardar una grabación, o tus propios datos de observación para anotar una escucha."
+      ],
+      "steps": [
+        "Tras decodificar la muestra, pulsa {{Guardar recepción}}. Se abre la biblioteca. Escribe un nombre si quieres y pulsa {{Guardar archivo actual}} en {{Guardar audio y configuración}}.",
+        "Para añadir un archivo propio, prepara el modo y los ajustes y usa {{Importar audio…}}. Añade la frecuencia RF y marca {{Conozco la fecha de captura}} solo si conoces esos datos.",
+        "Selecciona la entrada guardada y pulsa {{Abrir y volver a decodificar}}. Comprueba el modo y, para la muestra CW, que aparezca `CQ TEST 123`.",
+        "Si solo quieres anotar una escucha, usa {{Anotar escucha sin audio…}}. Registra hora de observación, resultado, origen, antena y sitio TX cuando lo conozcas. Pulsa {{Guardar escucha}}."
+      ],
+      "result": "La grabación guardada reaparece con su modo y ajustes. Una nota sin archivo aparece como escucha anotada. Una captura de fecha desconocida conserva únicamente la fecha de importación.",
+      "location": "Carpeta local de la biblioteca. En {{Ajustes}}, {{Mostrar carpeta}} abre su ubicación.",
+      "paragraphs": [
+        "Las entradas en vivo no se graban automáticamente. Para conservar su audio, guarda primero un archivo con tu herramienta de grabación y luego impórtalo.",
+        "{{Mover a papelera}} conserva el audio y los ajustes. En la papelera interna, selecciona el elemento y usa {{Restaurar recepción}} o {{Restaurar escucha}}, según el tipo."
+      ],
+      "related": [
+        "start",
+        "empty-library",
+        "settings",
+        "map",
+        "events",
+        "sigmf"
+      ]
+    },
+    {
+      "id": "stations",
+      "section": "tasks",
+      "title": "Consultar una emisora y registrar la escucha",
+      "summary": "Usa los horarios de EiBi y los datos de HFCC para preparar una escucha y anotar lo que observaste.",
+      "start": "{{Guía de radios}} en la barra lateral.",
+      "requirements": [
+        "Una copia válida de la guía. Para planificar un trayecto, guarda la ubicación de recepción."
+      ],
+      "steps": [
+        "Pulsa {{Actualizar}} cuando necesites datos recientes. Busca una emisora o frecuencia en kHz, ajusta la banda y usa {{Previstas ahora}} si quieres filtrar por horario.",
+        "Selecciona una fila. Revisa franja UTC, sitio probable y fuente de los datos. Usa {{Copiar kHz}} o {{Copiar MHz}} según el campo de destino.",
+        "Pulsa {{Planificar escucha}} para abrir el planificador HF. Si observaste la señal, usa {{Registrar escucha en biblioteca…}} y completa hora, origen, antena y resultado."
+      ],
+      "result": "La ficha conserva horario y procedencia. La observación queda guardada en la biblioteca cuando confirmas el formulario.",
+      "location": "",
+      "paragraphs": [
+        "EiBi proporciona horarios. HFCC puede aportar modo, potencia declarada y rumbo por coincidencia de horario/frecuencia. La correspondencia puede ser ambigua. Una emisión prevista y una notificación se refieren al horario publicado."
+      ],
+      "related": [
+        "hf",
+        "guide-problem",
+        "library",
+        "map",
+        "settings",
+        "term-utc"
+      ]
+    },
+    {
+      "id": "hf",
+      "section": "tasks",
+      "title": "Planificar una escucha o enlace HF",
+      "summary": "Define el trayecto, la hora UTC y los supuestos técnicos antes de interpretar el modelo.",
+      "start": "{{Condiciones y propagación}}, en {{Planificador HF}}, o {{Planificar escucha}} desde la guía.",
+      "requirements": [
+        "Para la ficha de escucha basta con una emisora o frecuencia conocida. Los datos desconocidos pueden quedar sin completar.",
+        "Para calcular con P.533 necesitas las coordenadas de ambos extremos, una frecuencia entre 1,6 y 30 MHz y los supuestos técnicos, incluida la potencia TX."
+      ],
+      "steps": [
+        "En {{Uso}}, elige {{Escucha de emisoras · RX}} para usar el transmisor remoto como TX y tu ubicación como RX. Para {{Enlace entre estaciones · TX/RX}}, completa ambos extremos y sus parámetros.",
+        "En escucha, elige el {{Sitio TX}} si aparecen candidatos y pulsa {{Usar sitio}}. Si no puedes localizarlo, conserva el registro sin inventar el sitio. La potencia declarada por HFCC es un supuesto que puedes aplicar explícitamente.",
+        "Fija {{Fecha y hora UTC}} y revisa potencia en W, ancho en Hz, SNR requerido, ganancias en dBi, ruido RX y R12 del mes elegido. En escucha, activa {{Estimar recepción con ITU-R P.533 · requiere supuestos técnicos}} cuando dispongas de esos datos.",
+        "Pulsa {{Estimar recepción P.533}} o {{Calcular A → B y B → A}}, según el flujo. Lee unidades, dirección del trayecto y supuestos junto a los resultados."
+      ],
+      "result": "La estimación presenta el enlace RX o las dos direcciones, con resultados de modelo cuando hay datos suficientes. Puedes registrar la escucha desde el planificador al margen de la estimación técnica.",
+      "location": "",
+      "paragraphs": [
+        "P.533 modela trayectos ionosféricos y P.372 aporta estadísticas de ruido. BCR expresa el cumplimiento modelado del umbral SNR en el ancho indicado. Interferencias, obstáculos locales, antenas y equipos reales pueden cambiar el resultado.",
+        "Los indicadores NOAA, HamQSL, ionosondas y reportes de personas tienen fuentes, horarios y coberturas diferentes. Consulta las fechas visibles antes de interpretarlos."
+      ],
+      "related": [
+        "stations",
+        "guide-problem",
+        "terrain",
+        "term-p533",
+        "term-r12",
+        "term-muf",
+        "term-kp",
+        "term-drap"
+      ]
+    },
+    {
+      "id": "terrain",
+      "section": "tasks",
+      "title": "Calcular relieve y cobertura VHF/UHF",
+      "summary": "Modela el trayecto entre dos puntos o calcula una malla de celdas con elevación.",
+      "start": "{{Condiciones y propagación}}, panel {{VHF/UHF · enlace punto a punto con relieve}}.",
+      "requirements": [
+        "Origen y destino, frecuencia, alturas de antena AGL y datos DEM válidos para la zona. La malla requiere los parámetros y umbral de cobertura indicados en el panel."
+      ],
+      "steps": [
+        "En {{Origen · transmisor TX}} y {{Destino · receptor RX}}, completa {{Latitud · °}}, {{Longitud · °}} y {{Altura antena · m AGL}}. También puedes elegir {{Origen · TX}} o {{Destino · RX}} en {{Al pulsar el mapa, cambiar}} y hacer clic en el mapa. Introduce después la altura AGL: no es la elevación del terreno.",
+        "Revisa {{Frecuencia · MHz}}, {{Potencia TX · W}}, {{Ganancia TX · dBi}}, {{Ganancia RX · dBi}}, {{Umbral RX · dBm}}, clima y polarización ITM. {{Radio de análisis · km}} limita el área calculada.",
+        "Para cálculo local, elige {{Usar DEM local HGT…}} y selecciona una carpeta con teselas SRTM HGT. Si partes de GeoTIFF, confirma alturas en metros AMSL e importa mediante {{Importar GeoTIFF…}} con GDAL disponible.",
+        "Pulsa {{Calcular relieve y enlace}} para ver el perfil y las pérdidas. Usa {{Calcular malla con terreno}} para estimar celdas a partir del umbral configurado."
+      ],
+      "result": "Ves el perfil AMSL más AGL, pérdidas, potencia estimada y margen. La malla identifica celdas con terreno faltante como desconocidas.",
+      "location": "",
+      "paragraphs": [
+        "Apple Maps da contexto geográfico. El cálculo de elevación usa el DEM seleccionado. El horizonte de Tierra lisa es una referencia geométrica. Las montañas y vacíos se interpretan en el perfil y en la malla ITM.",
+        "HGT de 1 o 3 segundos de arco se lee en local. GeoTIFF requiere `gdalwarp` y `gdal_translate` externos. La importación requiere confirmar el datum vertical y no lo transforma. La conversión real con GDAL sigue pendiente de comprobación en la entrega documentada."
+      ],
+      "related": [
+        "terrain-problem",
+        "consultations",
+        "hf",
+        "term-agl",
+        "term-dem",
+        "term-itm"
+      ]
+    },
+    {
+      "id": "consultations",
+      "section": "tasks",
+      "title": "Consultar bandas, repetidoras, licencias y APRS",
+      "summary": "Identifica lo que publica cada fuente y usa el resultado para preparar una escucha.",
+      "start": "{{Consultas de radio}} en la barra lateral.",
+      "requirements": [
+        "Internet para actualizar fuentes. APRS-IS también requiere tu indicativo y una ubicación guardada para limitar la consulta."
+      ],
+      "steps": [
+        "En {{Buscar por frecuencia}}, escribe los MHz. Revisa las asignaciones chilenas publicadas y el perfil del decodificador. Pulsa {{Preparar recepción}} si quieres llevar los ajustes sugeridos al receptor.",
+        "Busca repetidoras por indicativo, región o comuna, o busca un indicativo en licencias. Cuando un repetidor tenga coordenadas, {{Usar como destino ITM}} prepara un perfil desde tu ubicación. Usa coordenadas manuales solo si las conoces.",
+        "En APRS, revisa indicativo y radio. Pulsa {{Conectar solo recepción}} para abrir la consulta y {{Detener}} al terminar. La consulta comparte el indicativo y una ubicación aproximada para aplicar el filtro."
+      ],
+      "result": "Ves asignaciones o fichas publicadas y, si hay paquetes compatibles, posiciones APRS de Internet con su procedencia.",
+      "location": "",
+      "paragraphs": [
+        "La tabla de bandas cubre las asignaciones que publica la fuente consultada. Una ausencia no determina si una frecuencia está libre. Una licencia o ficha de repetidor tampoco confirma actividad actual.",
+        "APRS-IS recoge paquetes que llegaron por gateways. El perfil ITM es una estimación y las posiciones APRS-IS son datos de Internet. Guarda una escucha local en la biblioteca cuando dispongas de una observación propia."
+      ],
+      "related": [
+        "satellites",
+        "rigctl",
+        "terrain",
+        "map",
+        "term-aprs",
+        "term-rx"
+      ]
+    },
+    {
+      "id": "satellites",
+      "section": "tasks",
+      "title": "Encontrar pases de radio en la próxima hora",
+      "summary": "Actualiza los datos, define el observador y revisa la bajada y el Doppler del pase.",
+      "start": "{{Consultas de radio}} → {{Consulta}} → {{Satélites}}. Guarda primero tu ubicación en {{Condiciones y propagación}}.",
+      "requirements": [
+        "Ubicación de observación y elementos orbitales válidos. Internet para refrescar órbitas, frecuencias y reportes."
+      ],
+      "steps": [
+        "Pulsa {{Actualizar datos}}. Revisa la época orbital y las fechas y fuentes de consulta de frecuencias y órbitas. Una copia válida previa puede seguir disponible si falla alguna fuente.",
+        "Ajusta el filtro de elevación y bajada si lo necesitas. Pulsa {{Buscar pases en la próxima hora}}, o usa {{Pases del seleccionado · 48 h}} para un satélite elegido.",
+        "Pulsa {{Ver pase y bajada}} para ver el trayecto y la ficha. Selecciona {{Transmisor / baliza}} cuando haya una frecuencia numérica publicada. Revisa AOS, máximo, LOS, elevación y Doppler antes de ajustar tu SDR."
+      ],
+      "result": "Aparecen pases de radio compatibles con los filtros y el observador elegido, o un estado que explica la falta de resultados.",
+      "location": "",
+      "paragraphs": [
+        "El índice sobre 100 combina elevación (hasta 50), minutos útiles (hasta 30) y actualidad orbital (hasta 20). Es una puntuación orientativa. La recepción depende de transmisor, receptor, antena y obstáculos. El índice no es un porcentaje de probabilidad ni una garantía de recepción.",
+        "SGP4/SDP4 calcula geometría de pase RF con horizonte ideal. La visibilidad óptica requiere iluminación y oscuridad, fuera de este cálculo. La trayectoria del mapa indica la posición terrestre bajo el satélite. Los reportes de estado son aportes de usuarios."
+      ],
+      "related": [
+        "satellite-problem",
+        "term-sgp4",
+        "term-tle",
+        "term-doppler",
+        "term-los",
+        "satdump"
+      ]
+    },
+    {
+      "id": "map",
+      "section": "tasks",
+      "title": "Leer el mapa y el historial de escuchas",
+      "summary": "Filtra por hora, antena y origen, y consulta qué evidencia representa cada punto o trayecto.",
+      "start": "{{Mapa de recepciones}} en la barra lateral.",
+      "requirements": [
+        "Escuchas anotadas, eventos con posiciones o una capa con sus datos disponibles."
+      ],
+      "steps": [
+        "Elige {{Capa del mapa}}. En escuchas, filtra por fecha, {{Hora local}}, {{Origen}}, {{Antena}}, banda, modo o evidencia. Activa {{Solo pendientes de localizar}} para revisar anotaciones incompletas.",
+        "Selecciona la escucha o posición. Comprueba TX, RX, fuente, observación y hora de importación si existe. Usa {{Editar / completar posición}} solo cuando puedas aportar coordenadas con procedencia.",
+        "Abre {{Historial por hora y rumbo}} para revisar tus registros filtrados. Para eventos importados, conserva separados hora del productor, captura e importación."
+      ],
+      "result": "El mapa y el historial reflejan los filtros. Un registro sin coordenadas puede permanecer en la lista aunque no dibuje un trayecto.",
+      "location": "",
+      "paragraphs": [
+        "Una línea de escucha une el transmisor documentado y el receptor anotado. Si usaste KiwiSDR u otra antena remota, el punto RX describe ese receptor. Eventos de archivo y APRS-IS conservan sus orígenes respectivos."
+      ],
+      "related": [
+        "library",
+        "events",
+        "consultations",
+        "terrain",
+        "term-bearing",
+        "term-utc"
+      ]
+    },
+    {
+      "id": "rigctl",
+      "section": "tasks",
+      "title": "Comprobar y enviar sintonía por Rigctl",
+      "summary": "Comprueba el estado del VFO antes de aplicar una propuesta local de sintonía.",
+      "start": "{{Sintonía optativa · Rigctl}} en la barra lateral o {{Preparar sintonía optativa en SDR++…}} donde se ofrezca.",
+      "requirements": [
+        "Un servidor Rigctl en el mismo Mac, con el puerto correcto y el VFO que quieres ajustar seleccionado en el SDR."
+      ],
+      "steps": [
+        "Activa el servidor del SDR y habilita {{Habilitar esta conexión local}} en RAZIEL. Comprueba el puerto y pulsa {{Comprobar conexión}} para leer sin ajustar.",
+        "Revisa la propuesta en {{Frecuencia de dial · MHz}}, {{Modo}} y {{Ancho RF · Hz}}. Aplica manualmente cualquier desplazamiento de dial que tu modo requiera.",
+        "Pulsa {{Enviar frecuencia, modo y ancho}}. Compara la lectura posterior con los valores solicitados. Si difieren, verifica que el servidor permita sintonía y apunte al VFO correcto."
+      ],
+      "result": "La última lectura confirma la frecuencia, modo y ancho aplicados, o la app indica que difieren.",
+      "location": "",
+      "paragraphs": [
+        "Cada acción abre una conexión a `127.0.0.1` y la cierra al terminar. Se inicia a petición, sin PTT, grabación, barrido ni seguimiento Doppler."
+      ],
+      "related": [
+        "consultations",
+        "audio",
+        "term-rf",
+        "term-units"
+      ]
+    },
+    {
+      "id": "workshop",
+      "section": "tasks",
+      "title": "Comparar señales en el Taller",
+      "summary": "Compara una referencia conocida con una grabación y comprueba los ajustes en un decodificador.",
+      "start": "{{Taller de señales}} en la barra lateral.",
+      "requirements": [
+        "Una muestra incluida o una referencia propia, y un archivo de audio para comparar."
+      ],
+      "steps": [
+        "Elige una ficha de señal y revisa {{Muestra y ajustes}}. Usa la referencia incluida o elige {{Referencia propia…}} si ya tienes una.",
+        "Pulsa {{Elegir mi audio…}}, selecciona el canal de cada archivo y pulsa {{Comparar}}. Contrasta tonos, ancho de audio y estructura temporal en el espectro o waterfall.",
+        "Si el perfil es apropiado, usa {{Probar ajustes con mi grabación}} y verifica el resultado real de la decodificación. La reproducción de cada audio se inicia desde su botón."
+      ],
+      "result": "El Taller muestra la comparación de los archivos y conserva qué referencia y canales usaste.",
+      "location": "",
+      "paragraphs": [
+        "Las muestras sintéticas representan un caso de laboratorio. Dos espectros parecidos pueden pertenecer a protocolos diferentes. La atribución requiere sincronía, una salida interpretable y la comprobación de integridad que corresponda."
+      ],
+      "related": [
+        "start",
+        "audio",
+        "clipping",
+        "term-fft",
+        "term-waterfall",
+        "term-integrity"
+      ]
+    },
+    {
+      "id": "satdump",
+      "section": "tasks",
+      "title": "Procesar LRPT con SatDump offline",
+      "summary": "Procesa una captura I/Q local y revisa los productos creados por SatDump.",
+      "start": "{{LRPT · SatDump offline}} en la barra lateral.",
+      "requirements": [
+        "SatDump.app externo compatible y un archivo I/Q con formato, tasa y centro RF conocidos.",
+        "Fecha y hora UTC reales de la captura: este trabajo no admite una fecha desconocida."
+      ],
+      "steps": [
+        "Pulsa {{Elegir SatDump.app…}} e indica la aplicación instalada. Pulsa {{Elegir I/Q…}} para seleccionar la captura.",
+        "Comprueba {{Señal}}, {{Formato I/Q}}, {{Tasa}} y la frecuencia en MHz. Activa {{Conozco la fecha de captura}} e introduce {{Captura · UTC}}. Si desconoces la fecha, no puedes iniciar este trabajo.",
+        "Pulsa {{Procesar I/Q offline}}. Al terminar, usa {{Ver productos en Finder}} y comprueba que los archivos se correspondan con la captura y el proceso."
+      ],
+      "result": "Una entrada compatible y suficiente genera productos de SatDump. Un registro vacío o cero productos no acredita una recepción.",
+      "location": "Carpeta del trabajo que abre {{Ver productos en Finder}}.",
+      "paragraphs": [
+        "LRPT usa I/Q y ejecuta SatDump externamente sobre el archivo. APT usa audio demodulado y tiene un flujo separado. El trabajo offline no inicia recepción RF."
+      ],
+      "related": [
+        "files",
+        "images",
+        "satellites",
+        "offline",
+        "term-iq",
+        "term-sigmf"
+      ]
+    },
+    {
+      "id": "events",
+      "section": "tasks",
+      "title": "Importar y exportar eventos externos",
+      "summary": "Comparte un documento JSON de eventos con origen, hora y estado de integridad verificables en la vista.",
+      "start": "{{Eventos externos}} en la barra lateral.",
+      "requirements": [
+        "JSON UTF-8 con `schemaVersion: 1` y un array `events`, hasta 5.000 eventos y 10.000.000 bytes por documento."
+      ],
+      "steps": [
+        "Incluye `id` único, `source`, `sourceKind`, `protocolName`, `entityID`, `receivedAt`, `message` e `integrity`. Para un archivo de prueba, usa `sourceKind: imported` y describe su origen explícitamente.",
+        "Usa fechas ISO 8601 en UTC, por ejemplo `2026-12-19T12:00:00Z`. Añade `observedAt` solo si conoces la captura original y proporciona ambas coordenadas válidas, o ninguna.",
+        "Pulsa {{Importar eventos…}}. Revisa un evento en la tabla y, si tiene posición, en el mapa. Para guardar el subconjunto del filtro actual, pulsa {{Exportar visibles…}}."
+      ],
+      "result": "Un lote válido aparece como importado, con fuente declarada y fecha de importación propias. Un registro inválido rechaza el lote completo.",
+      "location": "",
+      "paragraphs": [
+        "El texto de integridad describe lo que comprobó su productor. La importación valida el documento y trata los mensajes como texto. No vuelve a verificar el CRC del protocolo ni ejecuta el contenido."
+      ],
+      "related": [
+        "map",
+        "files",
+        "term-json",
+        "term-utc",
+        "term-integrity"
+      ]
+    },
+    {
+      "id": "settings",
+      "section": "tasks",
+      "title": "Configurar idioma, apariencia, datos y respaldo",
+      "summary": "Ajusta RAZIEL y la ayuda, controla los datos y conserva una copia de tu biblioteca.",
+      "start": "{{Ajustes}} de RAZIEL.",
+      "requirements": [],
+      "steps": [
+        "En {{General e idioma}}, cambia {{Idioma}} a Español o English. La ayuda y los textos de la app actualizan su idioma sin reiniciar. El menú Ayuda/Help de macOS y algunos diálogos del sistema pueden seguir el idioma de macOS.",
+        "En {{Audio}}, elige fuente, dispositivo, canal, perfiles y avisos. En {{Apariencia y rendimiento}}, ajusta tema, tamaño de texto, una de las cuatro paletas de acento y los colores del waterfall. {{Perfil de menor consumo}} limita la vista a 5 FPS y reduce el historial, con procesamiento de audio independiente.",
+        "En {{Biblioteca}}, usa {{Mostrar carpeta}} para ver su ruta o {{Cambiar carpeta de biblioteca…}} para preparar un traslado. Usa {{Crear copia de seguridad ZIP…}} y elige una ubicación accesible.",
+        "En {{Datos y avisos}}, elige actualizaciones manuales o automáticas para guías, satélites y condiciones. Para avisos de emisoras favoritas, actívalos y concede el permiso de notificaciones de macOS cuando lo solicite. Las actualizaciones de la app están en {{General e idioma}}.",
+        "En {{Conexiones y diagnóstico}}, revisa perfiles TCP/Rigctl y el inventario de motores. {{Exportar diagnóstico local…}} guarda versión, motores y contadores. Aplicar un perfil prepara los parámetros y conectar requiere una acción aparte."
+      ],
+      "result": "Los ajustes aparecen en las vistas correspondientes. El ZIP queda en la ruta elegida y el diagnóstico solo se genera cuando se solicita.",
+      "location": "",
+      "paragraphs": [
+        "Las cuatro paletas de acento son {{Grafito}}, {{Petróleo}}, {{Bosque}} y {{Ámbar}}. El diagnóstico local excluye audio, mensajes recibidos, indicativos, ubicaciones y rutas personales.",
+        "Para recuperar un ZIP, extráelo en una carpeta local y conserva archivos e índices juntos. Usa la copia conservada para recuperar datos manualmente. Los motores descargados se gestionan por separado. El apoyo por Ko-fi es voluntario."
+      ],
+      "related": [
+        "requirements",
+        "help-language",
+        "library",
+        "offline",
+        "clipping",
+        "rigctl"
+      ]
+    },
+    {
+      "id": "requirements",
+      "section": "start",
+      "title": "Requisitos, ayuda local y alcance experimental",
+      "summary": "Comprueba qué permite tu versión de macOS y qué funciones requieren componentes aparte.",
+      "start": "Menú Ayuda/Help → {{Ayuda de RAZIEL}} o botón «?» de la app.",
+      "requirements": [
+        "RAZIEL para Apple Silicon (arm64), con macOS 14 o posterior para la app."
+      ],
+      "steps": [],
+      "result": "",
+      "location": "",
+      "paragraphs": [
+        "La ayuda se incluye con RAZIEL. Puedes buscar por tarea, término o síntoma, y abrir desde un artículo los relacionados. Los botones de ayuda contextual abren una sección relevante a la vista actual.",
+        "Puedes usar la ayuda, las muestras incluidas y grabaciones compatibles sin Internet. CWKit automático/neuronal necesita macOS 15 o posterior. El DSD-neo oficial necesita macOS 26 o posterior y una descarga inicial solicitada.",
+        "SatDump y fldigi externos se configuran por separado. HGT local funciona sin Internet. GeoTIFF requiere GDAL externo. Las consultas remotas, los mapas base en línea, KiwiSDR y la actualización de datos necesitan acceso a sus servicios correspondientes.",
+        "RAZIEL es experimental; consulta la versión instalada en {{Ajustes}} → {{General e idioma}} → {{Instalada}}. Cada tarea describe los formatos cubiertos y el grado de comprobación disponible. Una muestra o un corpus positivo indican evidencia para esos archivos. La recepción en tu equipo depende de la señal y de su ruta de entrada."
+      ],
+      "related": [
+        "start",
+        "settings",
+        "files",
+        "voice",
+        "problems",
+        "glossary",
+        "data"
+      ]
+    },
+    {
+      "id": "problems",
+      "section": "problems",
+      "title": "Encontrar la causa de un problema",
+      "summary": "Empieza por la fuente y el contrato del modo. Luego abre el artículo correspondiente al síntoma.",
+      "start": "Menú {{Ayuda de RAZIEL}} o botón de ayuda del panel afectado.",
+      "requirements": [],
+      "steps": [
+        "Si el problema es de recepción, detén la sesión antes de cambiar la fuente. Decodifica la muestra CW para comprobar la ruta básica de archivos.",
+        "Compara lo que falla con lo que sí funciona. Anota versión, fuente, formato, canal, tasa, modo y estado del motor. Guarda un diagnóstico desde {{Conexiones y diagnóstico}} si lo necesitas.",
+        "Cambia un ajuste a la vez y comprueba el nivel, el estado de adquisición y la salida esperada. En consultas externas, anota el proveedor, la fecha del dato y el estado de la copia local."
+      ],
+      "result": "Puedes identificar si el fallo está en entrada, interpretación, guardado, cálculo o datos externos y repetir una comprobación concreta.",
+      "location": "",
+      "paragraphs": [],
+      "related": [
+        "no-input",
+        "no-data",
+        "clipping",
+        "empty-library",
+        "sstv-problem",
+        "ft8-problem",
+        "dmr-problem",
+        "guide-problem",
+        "terrain-problem",
+        "satellite-problem",
+        "offline",
+        "help-language"
+      ]
+    },
+    {
+      "id": "no-input",
+      "section": "problems",
+      "title": "No aparece entrada, nivel ni muestras",
+      "summary": "Revisa fuente, dispositivo, permiso y canal en ese orden.",
+      "start": "Receptor del modo afectado.",
+      "requirements": [],
+      "steps": [
+        "Pulsa {{Detener}} si está activo. Revisa {{Fuente de entrada}} y el dispositivo o servidor; usa {{Actualizar}} si conectaste o instalaste un dispositivo recientemente.",
+        "Para micrófono o entrada de audio en macOS, revisa permiso de micrófono en la configuración de Privacidad y seguridad. Comprueba que el SDR reproduce hacia esa misma entrada virtual cuando uses VB-Cable.",
+        "Revisa {{Canal de audio}}. Prueba el canal que lleva la señal. Inicia {{Escuchar}} y comprueba tasa, nivel y muestras. Para TCP o KiwiSDR, revisa conexión y que el productor esté suministrando PCM."
+      ],
+      "result": "El nivel y el contador cambian con la señal. Si el archivo de ejemplo funciona pero la entrada sigue a cero, concentra la revisión en la ruta en vivo.",
+      "location": "",
+      "paragraphs": [],
+      "related": [
+        "audio",
+        "sdr-audio",
+        "tcp",
+        "kiwi",
+        "no-data"
+      ]
+    },
+    {
+      "id": "no-data",
+      "section": "problems",
+      "title": "Hay nivel o espectro, pero no salen datos",
+      "summary": "Identifica si llega audio plano, discriminador, IF real o I/Q y verifica lo que necesita el modo.",
+      "start": "Receptor o {{Motores y grabaciones}}.",
+      "requirements": [],
+      "steps": [
+        "Compara el contrato del modo con lo que grabaste. No uses audio WAV corriente como I/Q. Para DMR o radiosondas comprueba audio de discriminador. Para DRM HF comprueba IF real.",
+        "Revisa modo de SDR, ancho y canal. Si el modo usa tonos, centra la señal en {{Audio (Hz)}} y comprueba variante e inversión. Para I/Q confirma tasa, formato y centro, y canal RF si se solicita.",
+        "Repite con una muestra conocida del mismo modo o una captura cuya procedencia conozcas. Comprueba sincronía y al menos un resultado verificable."
+      ],
+      "result": "Una señal compatible aporta texto, trama, imagen o voz según el modo. Un nivel distinto de cero únicamente confirma que llegan muestras.",
+      "location": "",
+      "paragraphs": [],
+      "related": [
+        "audio",
+        "files",
+        "voice",
+        "term-iq",
+        "term-discriminator",
+        "ft8-problem"
+      ]
+    },
+    {
+      "id": "clipping",
+      "section": "problems",
+      "title": "Satura, pierde muestras o el waterfall va lento",
+      "summary": "Distingue la saturación del audio, los descartes del búfer y la velocidad de dibujo.",
+      "start": "Receptor, medidores de entrada y {{Apariencia y rendimiento}} en {{Ajustes}}.",
+      "requirements": [],
+      "steps": [
+        "Si el pico se acerca a 0 dBFS y sube la saturación, reduce el nivel o ganancia en el origen. Repite con la misma señal.",
+        "Si aumentan los descartes, reduce la carga simultánea y vuelve a capturar. Revisa el contador de audio independientemente de la actividad de la pantalla.",
+        "Si solo va lento el waterfall, comprueba {{Velocidad máxima}} y {{Perfil de menor consumo}}. El modo de 5 FPS puede verse más lento con audio continuo."
+      ],
+      "result": "El contador de saturación o descartes deja de crecer para una señal comparable. La velocidad de dibujo responde al ajuste sin cambiar la tasa de audio.",
+      "location": "",
+      "paragraphs": [],
+      "related": [
+        "audio",
+        "settings",
+        "term-dbfs",
+        "term-waterfall"
+      ]
+    },
+    {
+      "id": "empty-library",
+      "section": "problems",
+      "title": "Guardé una recepción y la biblioteca sigue vacía",
+      "summary": "Completa el segundo paso de guardado y comprueba filtros y papelera.",
+      "start": "{{Biblioteca de recepciones}}.",
+      "requirements": [],
+      "steps": [
+        "Si solo pulsaste {{Guardar recepción}}, en la biblioteca pulsa también {{Guardar archivo actual}}. Si la escucha era en vivo, guarda primero un archivo con tu grabador o crea una nota con {{Anotar escucha sin audio…}}.",
+        "Borra filtros de búsqueda o tipo. Revisa la papelera interna y restaura la entrada si estaba allí. Actualiza la vista.",
+        "Si la carpeta fue cambiada, usa {{Mostrar carpeta}} desde {{Ajustes}} y revisa la ubicación activa. Para importar de nuevo, comprueba acceso al archivo y el límite de 1 GB."
+      ],
+      "result": "La grabación o anotación aparece en la biblioteca activa con el origen esperado.",
+      "location": "",
+      "paragraphs": [],
+      "related": [
+        "start",
+        "library",
+        "settings"
+      ]
+    },
+    {
+      "id": "sstv-problem",
+      "section": "problems",
+      "title": "SSTV sin detección VIS o imagen inclinada",
+      "summary": "Comprueba cabecera, formato, momento de inicio y deriva de reloj.",
+      "start": "{{SSTV}}, con la grabación abierta.",
+      "requirements": [],
+      "steps": [
+        "Si falta detección, confirma que la captura contiene el inicio y que el filtro pasa la cabecera. Prueba {{Auto VIS}} con una muestra conocida. Si tu archivo empieza tarde, elige el formato conocido en {{Formato SSTV}}.",
+        "Si es Robot 36C y sospechas una cabecera con paridad no estándar, habilita {{Robot 36C: admitir paridad VIS no estándar}} para probar el archivo.",
+        "Si la imagen se inclina, revisa la sincronización automática y la corrección de reloj. Prueba {{Inicio}} y {{ppm}} en ajustes manuales cuando proceda, y pulsa {{Volver a decodificar}}."
+      ],
+      "result": "Las líneas se alinean o puedes documentar que un archivo parcial no contiene suficiente inicio o sincronía.",
+      "location": "",
+      "paragraphs": [],
+      "related": [
+        "images",
+        "clipping",
+        "term-vis",
+        "term-ppm"
+      ]
+    },
+    {
+      "id": "ft8-problem",
+      "section": "problems",
+      "title": "FT8 o FT4 no muestra mensajes",
+      "summary": "Revisa que el modo, la señal USB y el alineamiento de la primera ventana coincidan.",
+      "start": "{{FT8}} o {{FT4}} en el receptor.",
+      "requirements": [],
+      "steps": [
+        "Confirma que elegiste FT8 o FT4 según la señal y que el audio USB conserva el ancho necesario.",
+        "En vivo, sincroniza la hora del Mac y deja pasar varias ventanas completas de 15 s (FT8) o 7,5 s (FT4).",
+        "Para un archivo, verifica {{Inicio de primera ventana WAV (s)}} en relación con el comienzo de la grabación. Prueba {{Ejemplo}} para restablecer ese desplazamiento a cero y comprobar una captura conocida."
+      ],
+      "result": "Aparecen mensajes validados al completar una ventana con señal compatible, o la muestra permite aislar el problema al archivo o entrada propios.",
+      "location": "",
+      "paragraphs": [],
+      "related": [
+        "modes",
+        "no-data",
+        "term-utc",
+        "term-ldpc"
+      ]
+    },
+    {
+      "id": "dmr-problem",
+      "section": "problems",
+      "title": "DMR sin datos, motor o voz",
+      "summary": "Verifica primero el motor, luego la entrada NFM y finalmente el protocolo y sus ranuras.",
+      "start": "{{Voz digital / DSD}}.",
+      "requirements": [],
+      "steps": [
+        "Confirma macOS 26 o posterior y que la vista muestre el motor instalado. Si falta, inicia su descarga desde la misma vista y revisa el estado.",
+        "Selecciona DMR y el canal del discriminador. Revisa NFM plana, sin de-emphasis ni squelch. Vuelve a procesar la captura y observa actividad, sincronía, CC y ranuras.",
+        "Si hay datos y no voz, revisa ranura y tipo de llamada. Comprueba un archivo DMR conocido con voz clara. El ejemplo sintético M17 prueba paquetes de datos y requiere volver a DMR después."
+      ],
+      "result": "El motor interpreta tramas válidas o el estado identifica la etapa que falta. Una sesión con datos de llamada puede producir un WAV silencioso.",
+      "location": "",
+      "paragraphs": [],
+      "related": [
+        "voice",
+        "no-data",
+        "requirements",
+        "term-dmr",
+        "term-discriminator"
+      ]
+    },
+    {
+      "id": "guide-problem",
+      "section": "problems",
+      "title": "La guía no transfiere el sitio TX al planificador",
+      "summary": "Resuelve el sitio publicado antes de calcular y conserva los datos desconocidos como tales.",
+      "start": "{{Guía de radios}} y {{Planificador HF}}.",
+      "requirements": [],
+      "steps": [
+        "Revisa la fila, hora UTC, frecuencia y fuente. Usa {{Planificar escucha}} en esa ficha.",
+        "En {{Sitio TX}}, selecciona el candidato correcto si hay varios. Si el sitio sigue sin resolver, busca coordenadas documentadas o anota la escucha sin completar TX.",
+        "Para estimar P.533, revisa también potencia y R12. Aplica los valores publicados solo como supuestos y confirma a qué sitio, horario y mes corresponden."
+      ],
+      "result": "El planificador muestra un sitio explícito para el trayecto, o conserva la escucha sin una ubicación inventada.",
+      "location": "",
+      "paragraphs": [],
+      "related": [
+        "stations",
+        "hf",
+        "library",
+        "term-r12"
+      ]
+    },
+    {
+      "id": "terrain-problem",
+      "section": "problems",
+      "title": "Cobertura circular o celdas sin terreno",
+      "summary": "Comprueba si estás viendo el horizonte de referencia o una malla con celdas DEM válidas.",
+      "start": "{{Condiciones y propagación}}, panel VHF/UHF.",
+      "requirements": [],
+      "steps": [
+        "Comprueba que ejecutaste {{Calcular malla con terreno}}. Si ves un círculo de horizonte, léelo como geometría de Tierra lisa.",
+        "Verifica el origen del DEM y la cobertura de teselas HGT para toda la zona. Si el DEM está en línea, comprueba que carga; si está local, prueba con la carpeta correcta. Mantén como desconocidas las celdas sin elevación.",
+        "Comprueba alturas AGL y umbral. Calcula un enlace que atraviese una cresta visible para contrastar el perfil con la malla."
+      ],
+      "result": "La malla y el perfil muestran efecto del relieve donde hay datos y huecos donde faltan.",
+      "location": "",
+      "paragraphs": [],
+      "related": [
+        "terrain",
+        "offline",
+        "term-dem",
+        "term-itm",
+        "term-agl"
+      ]
+    },
+    {
+      "id": "satellite-problem",
+      "section": "problems",
+      "title": "La actualización falla o los pases parecen antiguos",
+      "summary": "Distingue fecha de descarga, época orbital, frecuencias y reporte de estado.",
+      "start": "Satélites en {{Consultas de radio}}.",
+      "requirements": [],
+      "steps": [
+        "Pulsa {{Actualizar datos}}. Revisa qué grupo falló y si se conserva una copia. Una órbita de más de siete días merece actualización antes de usar tiempos de pase.",
+        "Comprueba la ubicación guardada y vuelve a buscar pases. Reduce el mínimo de elevación o amplía a 48 h para comprobar si un filtro oculta un pase.",
+        "Si hay órbita pero falta frecuencia de bajada, conserva la predicción geométrica y revisa el catálogo antes de estimar Doppler para ese transmisor."
+      ],
+      "result": "Puedes identificar una órbita válida y una ubicación actual, o el dato puntual que falta para un cálculo útil.",
+      "location": "",
+      "paragraphs": [],
+      "related": [
+        "satellites",
+        "offline",
+        "term-tle",
+        "term-sgp4"
+      ]
+    },
+    {
+      "id": "offline",
+      "section": "problems",
+      "title": "Sin Internet o con un componente ausente",
+      "summary": "Identifica qué parte depende de datos remotos o de un motor externo y comprueba la salida local disponible.",
+      "start": "Vista que muestra la ausencia o el error de actualización.",
+      "requirements": [],
+      "steps": [
+        "Para guías, satélites y condiciones, comprueba fuente, fecha del dato y estado de caché. Guarda el trabajo local y vuelve a actualizar cuando puedas conectarte.",
+        "Para motores de archivo, comprueba {{Motor}} y su ejecutable, versión de macOS y formato. En SatDump o fldigi, comprueba allí la instalación y el componente requerido. Para terreno local, verifica la carpeta HGT.",
+        "Prueba la muestra CW para verificar que el flujo local básico sigue disponible. Cuando vuelva la conexión o el componente correcto, repite solo la acción afectada."
+      ],
+      "result": "La ayuda y las tareas locales disponibles funcionan, y puedes identificar el servicio, ejecutable o dato que impide la tarea afectada.",
+      "location": "",
+      "paragraphs": [],
+      "related": [
+        "requirements",
+        "files",
+        "settings",
+        "satdump",
+        "terrain"
+      ]
+    },
+    {
+      "id": "help-language",
+      "section": "problems",
+      "title": "La ayuda aparece en otro idioma o tiene un rótulo inesperado",
+      "summary": "Comprueba el idioma de la app y distingue entre sus textos y los menús de macOS.",
+      "start": "{{Ajustes}} → {{General e idioma}}.",
+      "requirements": [],
+      "steps": [
+        "Selecciona Español o English en {{Idioma}}. Vuelve a la ayuda desde el botón ? o el menú {{Ayuda de RAZIEL}}.",
+        "Busca la primera recepción CW y comprueba título y pasos. Algunos nombres de protocolos, mensajes recibidos y nombres de dispositivos conservan su forma original."
+      ],
+      "result": "Los textos de la ayuda muestran el idioma seleccionado sin reiniciar RAZIEL. El encabezado del menú del sistema puede seguir en el idioma de macOS.",
+      "location": "",
+      "paragraphs": [],
+      "related": [
+        "settings",
+        "requirements",
+        "start",
+        "glossary"
+      ]
+    },
+    {
+      "id": "glossary",
+      "section": "glossary",
+      "title": "Glosario de radio y de RAZIEL",
+      "summary": "Busca términos, abre fichas relacionadas y contrasta sus unidades con el panel que estés usando.",
+      "start": "",
+      "requirements": [],
+      "steps": [],
+      "result": "",
+      "location": "",
+      "paragraphs": [
+        "Empieza por la familia de términos que necesites. En el receptor, comprueba si una cifra pertenece a RF, audio o una muestra compleja. En la planificación, comprueba unidades, fecha, origen y naturaleza de la estimación."
+      ],
+      "related": [
+        "term-rf",
+        "term-iq",
+        "term-am",
+        "term-nfm",
+        "term-ssb",
+        "term-units",
+        "term-samplerate",
+        "term-pcm",
+        "term-channel",
+        "term-discriminator",
+        "term-deemphasis",
+        "term-squelch",
+        "term-dbfs",
+        "term-dbm",
+        "term-db",
+        "term-fft",
+        "term-waterfall",
+        "term-baud",
+        "term-wpm",
+        "term-ppm",
+        "term-vis",
+        "term-ioc",
+        "term-agl",
+        "term-dem",
+        "term-itm",
+        "term-p533",
+        "term-r12",
+        "term-muf",
+        "term-kp",
+        "term-drap",
+        "term-utc",
+        "term-rx",
+        "term-bearing",
+        "term-maidenhead",
+        "term-sgp4",
+        "term-tle",
+        "term-doppler",
+        "term-los",
+        "term-cpr",
+        "term-integrity",
+        "term-bch",
+        "term-ldpc",
+        "term-arq",
+        "term-capcode",
+        "term-dmr",
+        "term-sigmf",
+        "term-sha",
+        "term-json",
+        "term-png",
+        "term-aprs",
+        "term-adsb",
+        "term-ais",
+        "term-acars",
+        "term-drm",
+        "term-freedv"
+      ]
+    },
+    {
+      "id": "term-rf",
+      "section": "glossary",
+      "title": "RF, audio e IF",
+      "summary": "RF es la radiofrecuencia captada por la antena, audio son los tonos demodulados e IF es una frecuencia intermedia. En RAZIEL puedes sintonizar 7,040 MHz en el SDR y ver un tono de audio de 700 Hz. Dream pide IF real en su entrada, una señal intermedia aún modulada.",
+      "start": "",
+      "requirements": [],
+      "steps": [],
+      "result": "",
+      "location": "",
+      "paragraphs": [],
+      "related": [
+        "audio",
+        "files",
+        "term-iq"
+      ]
+    },
+    {
+      "id": "term-iq",
+      "section": "glossary",
+      "title": "I/Q y señal compleja",
+      "summary": "I es la componente en fase y Q la de cuadratura. Cada par representa una muestra compleja con amplitud y fase, útil para demodular y distinguir ambos lados del centro RF. Los motores y SatDump piden formato, centro y tasa. Dos canales WAV de audio corriente no se convierten en I/Q solo por ser estéreo.",
+      "start": "",
+      "requirements": [],
+      "steps": [],
+      "result": "",
+      "location": "",
+      "paragraphs": [],
+      "related": [
+        "files",
+        "satdump",
+        "term-rf"
+      ]
+    },
+    {
+      "id": "term-am",
+      "section": "glossary",
+      "title": "AM",
+      "summary": "La modulación de amplitud (amplitude modulation) codifica la señal en variaciones de amplitud. En el perfil ACARS, AM es el modo del SDR que entrega los tonos al decodificador. El ancho de filtro se expresa en Hz y debe conservar la señal completa.",
+      "start": "",
+      "requirements": [],
+      "steps": [],
+      "result": "",
+      "location": "",
+      "paragraphs": [],
+      "related": [
+        "audio",
+        "term-acars"
+      ]
+    },
+    {
+      "id": "term-nfm",
+      "section": "glossary",
+      "title": "NFM y WFM",
+      "summary": "La FM codifica en variaciones de frecuencia. NFM es FM estrecha y WFM es FM ancha. Son modos y anchos diferentes en el SDR. DMR necesita audio NFM plano del discriminador. Una salida WFM de radiodifusión con filtros de voz cumple otro propósito.",
+      "start": "",
+      "requirements": [],
+      "steps": [],
+      "result": "",
+      "location": "",
+      "paragraphs": [],
+      "related": [
+        "voice",
+        "term-discriminator"
+      ]
+    },
+    {
+      "id": "term-ssb",
+      "section": "glossary",
+      "title": "USB y LSB",
+      "summary": "USB y LSB indican banda lateral superior e inferior (upper/lower sideband). Los perfiles de HF suelen indicar cuál seleccionar. Una señal cuyo audio queda a +1.500 Hz respecto al dial en USB puede quedar fuera del filtro si cambias a LSB. USB aquí identifica el modo RF.",
+      "start": "",
+      "requirements": [],
+      "steps": [],
+      "result": "",
+      "location": "",
+      "paragraphs": [],
+      "related": [
+        "audio",
+        "hf",
+        "term-rf"
+      ]
+    },
+    {
+      "id": "term-units",
+      "section": "glossary",
+      "title": "Hz, kHz y MHz",
+      "summary": "Un Hz es un ciclo por segundo. 1 kHz son 1.000 Hz y 1 MHz son 1.000 kHz. La guía usa kHz y Rigctl pide MHz. Por ejemplo, 9.655 kHz en notación de miles española son 9,655 MHz o 9655000 Hz. Comprueba la unidad del campo.",
+      "start": "",
+      "requirements": [],
+      "steps": [],
+      "result": "",
+      "location": "",
+      "paragraphs": [],
+      "related": [
+        "audio",
+        "stations",
+        "rigctl"
+      ]
+    },
+    {
+      "id": "term-samplerate",
+      "section": "glossary",
+      "title": "S/s y kS/s",
+      "summary": "La tasa indica muestras por segundo. 48 kS/s son 48.000 muestras/s por canal de audio, o 48.000 pares I/Q por segundo en una captura compleja. La tasa aparece en audio, motores y SatDump. Ancho RF en Hz y tasa de muestreo miden cosas diferentes.",
+      "start": "",
+      "requirements": [],
+      "steps": [],
+      "result": "",
+      "location": "",
+      "paragraphs": [],
+      "related": [
+        "tcp",
+        "files",
+        "term-iq"
+      ]
+    },
+    {
+      "id": "term-pcm",
+      "section": "glossary",
+      "title": "PCM y endianidad",
+      "summary": "PCM o modulación por impulsos codificados representa muestras como valores numéricos. En TCP, s16le son enteros con signo de 16 bits con el byte menos significativo primero. Float32le usa flotantes de 32 bits con ese orden. El flujo crudo no lleva cabecera con tasa o canales.",
+      "start": "",
+      "requirements": [],
+      "steps": [],
+      "result": "",
+      "location": "",
+      "paragraphs": [],
+      "related": [
+        "tcp",
+        "term-samplerate",
+        "term-channel"
+      ]
+    },
+    {
+      "id": "term-channel",
+      "section": "glossary",
+      "title": "Canal de audio y canal RF",
+      "summary": "Un canal de audio es una pista como izquierda o derecha. La mezcla promedia pistas. Si el tono solo está a la izquierda, seleccionar esa pista conserva sus muestras. En motores de archivo, canal RF es la frecuencia de la señal dentro de la captura, expresada en Hz.",
+      "start": "",
+      "requirements": [],
+      "steps": [],
+      "result": "",
+      "location": "",
+      "paragraphs": [],
+      "related": [
+        "audio",
+        "files",
+        "term-rf"
+      ]
+    },
+    {
+      "id": "term-discriminator",
+      "section": "glossary",
+      "title": "Discriminador FM",
+      "summary": "Es la salida de demodulación que sigue la desviación instantánea de frecuencia. Los perfiles DMR, POCSAG y radiosondas piden audio de discriminador FM, a menudo plano y sin etapas de procesado de voz. Puede viajar en WAV o PCM TCP si conserva esas características.",
+      "start": "",
+      "requirements": [],
+      "steps": [],
+      "result": "",
+      "location": "",
+      "paragraphs": [],
+      "related": [
+        "voice",
+        "files",
+        "term-nfm"
+      ]
+    },
+    {
+      "id": "term-deemphasis",
+      "section": "glossary",
+      "title": "De-emphasis o desénfasis",
+      "summary": "Es un filtro que atenúa frecuencias altas para compensar el preénfasis de ciertas transmisiones FM. Aparece en los perfiles de discriminador. Desactívalo para DMR cuando se pida audio plano, porque altera los tonos o transiciones que analiza el motor.",
+      "start": "",
+      "requirements": [],
+      "steps": [],
+      "result": "",
+      "location": "",
+      "paragraphs": [],
+      "related": [
+        "voice",
+        "term-discriminator"
+      ]
+    },
+    {
+      "id": "term-squelch",
+      "section": "glossary",
+      "title": "Squelch o silenciador",
+      "summary": "Cierra la salida del receptor bajo cierto nivel o sin señal aceptada. Puede cortar el comienzo de una ráfaga corta. En las rutas de datos por discriminador, desactívalo si el perfil pide entrada continua.",
+      "start": "",
+      "requirements": [],
+      "steps": [],
+      "result": "",
+      "location": "",
+      "paragraphs": [],
+      "related": [
+        "voice",
+        "no-data"
+      ]
+    },
+    {
+      "id": "term-dbfs",
+      "section": "glossary",
+      "title": "dBFS",
+      "summary": "Decibelios respecto al máximo digital (full scale). En el medidor y espectro de audio, 0 dBFS es el límite de escala y −20 dBFS es un nivel inferior. Picos repetidos en el límite pueden indicar recorte. Una lectura dBFS no da potencia RF calibrada.",
+      "start": "",
+      "requirements": [],
+      "steps": [],
+      "result": "",
+      "location": "",
+      "paragraphs": [],
+      "related": [
+        "clipping",
+        "term-db",
+        "term-dbm"
+      ]
+    },
+    {
+      "id": "term-dbm",
+      "section": "glossary",
+      "title": "dBm",
+      "summary": "Potencia relativa a 1 mW. 0 dBm equivale a 1 mW y −30 dBm a 1 µW. En HF o terreno puede ser potencia estimada a la entrada del receptor. Comprueba la procedencia antes de tratarla como medición.",
+      "start": "",
+      "requirements": [],
+      "steps": [],
+      "result": "",
+      "location": "",
+      "paragraphs": [],
+      "related": [
+        "hf",
+        "terrain",
+        "term-dbfs"
+      ]
+    },
+    {
+      "id": "term-db",
+      "section": "glossary",
+      "title": "dB, dBi y SNR",
+      "summary": "El dB expresa una relación logarítmica. +10 dB son diez veces la potencia. dBi expresa ganancia de antena respecto a una isotrópica. SNR es relación señal/ruido, normalmente en dB y ligada al ancho considerado. En el planificador, +10 dB de SNR representa diez veces la potencia del ruido como potencia de señal.",
+      "start": "",
+      "requirements": [],
+      "steps": [],
+      "result": "",
+      "location": "",
+      "paragraphs": [],
+      "related": [
+        "hf",
+        "terrain",
+        "term-dbm"
+      ]
+    },
+    {
+      "id": "term-fft",
+      "section": "glossary",
+      "title": "FFT y espectro",
+      "summary": "FFT es la transformada rápida de Fourier. Divide un bloque de muestras en intervalos de frecuencia para dibujar el espectro. Un pico a 700 Hz en el receptor señala energía en ese tono de audio. La resolución depende del tamaño de ventana y la tasa.",
+      "start": "",
+      "requirements": [],
+      "steps": [],
+      "result": "",
+      "location": "",
+      "paragraphs": [],
+      "related": [
+        "audio",
+        "workshop",
+        "term-waterfall"
+      ]
+    },
+    {
+      "id": "term-waterfall",
+      "section": "glossary",
+      "title": "Waterfall o cascada",
+      "summary": "Es un historial de espectros. Un eje muestra frecuencia, el otro tiempo, y el color representa nivel. Una raya persistente marca energía repetida en la misma frecuencia. Los FPS controlan el dibujo, y el DSP procesa el audio siguiendo su propia tasa.",
+      "start": "",
+      "requirements": [],
+      "steps": [],
+      "result": "",
+      "location": "",
+      "paragraphs": [],
+      "related": [
+        "workshop",
+        "clipping",
+        "term-fft"
+      ]
+    },
+    {
+      "id": "term-baud",
+      "section": "glossary",
+      "title": "Baudio, bit/s y shift",
+      "summary": "Baudio es símbolo/s y bit/s indica bits por segundo. Pueden coincidir en una señal binaria. El shift FSK es la separación en Hz entre tonos, como 170 Hz en RTTY o NAVTEX. Ajustar el centro no cambia esa separación.",
+      "start": "",
+      "requirements": [],
+      "steps": [],
+      "result": "",
+      "location": "",
+      "paragraphs": [],
+      "related": [
+        "modes",
+        "audio",
+        "term-units"
+      ]
+    },
+    {
+      "id": "term-wpm",
+      "section": "glossary",
+      "title": "WPM y CW",
+      "summary": "WPM son palabras por minuto, una medida normalizada de velocidad Morse. CW significa onda continua (continuous wave), manipulada para formar puntos y rayas. La muestra del receptor se configura a 20 WPM y un tono de audio de 700 Hz.",
+      "start": "",
+      "requirements": [],
+      "steps": [],
+      "result": "",
+      "location": "",
+      "paragraphs": [],
+      "related": [
+        "start",
+        "modes"
+      ]
+    },
+    {
+      "id": "term-ppm",
+      "section": "glossary",
+      "title": "ppm y reloj de imagen",
+      "summary": "Partes por millón expresan un error relativo. Un ajuste de 100 ppm equivale a 0,01 % de cambio. En imágenes puede compensar la deriva que inclina las líneas. El signo y magnitud se verifican repitiendo la misma grabación.",
+      "start": "",
+      "requirements": [],
+      "steps": [],
+      "result": "",
+      "location": "",
+      "paragraphs": [],
+      "related": [
+        "images",
+        "sstv-problem"
+      ]
+    },
+    {
+      "id": "term-vis",
+      "section": "glossary",
+      "title": "VIS",
+      "summary": "La señalización de intervalo vertical (Vertical Interval Signaling) identifica el formato SSTV en tonos de cabecera. {{Auto VIS}} usa códigos clásicos, extendidos o Narrow cuando los reconoce. Un archivo que empiece después de la cabecera puede requerir un formato manual.",
+      "start": "",
+      "requirements": [],
+      "steps": [],
+      "result": "",
+      "location": "",
+      "paragraphs": [],
+      "related": [
+        "images",
+        "sstv-problem"
+      ]
+    },
+    {
+      "id": "term-ioc",
+      "section": "glossary",
+      "title": "IOC y LPM",
+      "summary": "IOC es el índice de cooperación (index of cooperation), una convención de geometría del radiofax. LPM mide líneas por minuto y fija el ritmo de barrido. Una emisión IOC 576 a 120 LPM envía dos líneas por segundo. En radiofax manual configuras ambos.",
+      "start": "",
+      "requirements": [],
+      "steps": [],
+      "result": "",
+      "location": "",
+      "paragraphs": [],
+      "related": [
+        "images",
+        "term-ppm"
+      ]
+    },
+    {
+      "id": "term-agl",
+      "section": "glossary",
+      "title": "AGL, AMSL y altura de antena",
+      "summary": "AGL es altura sobre el terreno local (above ground level). AMSL es altura sobre el nivel medio del mar (above mean sea level). En terreno, 900 m AMSL de suelo y 10 m AGL de antena sitúan su centro a 910 m AMSL.",
+      "start": "",
+      "requirements": [],
+      "steps": [],
+      "result": "",
+      "location": "",
+      "paragraphs": [],
+      "related": [
+        "terrain",
+        "term-dem",
+        "term-itm"
+      ]
+    },
+    {
+      "id": "term-dem",
+      "section": "glossary",
+      "title": "DEM y teselas HGT",
+      "summary": "DEM es un modelo digital de elevación, una cuadrícula de alturas. HGT es el formato de teselas SRTM que lee RAZIEL. Su paso puede ser de 1 o 3 segundos de arco. Una celda sin dato se conserva como desconocida, incluso al dibujar el mapa.",
+      "start": "",
+      "requirements": [],
+      "steps": [],
+      "result": "",
+      "location": "",
+      "paragraphs": [],
+      "related": [
+        "terrain",
+        "terrain-problem",
+        "term-agl"
+      ]
+    },
+    {
+      "id": "term-itm",
+      "section": "glossary",
+      "title": "ITM o Longley–Rice",
+      "summary": "El Irregular Terrain Model estima pérdidas de propagación, en dB, a partir del relieve y otros parámetros. RAZIEL lo aplica a trayectos y a celdas de una malla. Una cresta puede aumentar la pérdida aunque origen y destino queden dentro del horizonte de Tierra lisa.",
+      "start": "",
+      "requirements": [],
+      "steps": [],
+      "result": "",
+      "location": "",
+      "paragraphs": [],
+      "related": [
+        "terrain",
+        "term-dem",
+        "term-db"
+      ]
+    },
+    {
+      "id": "term-p533",
+      "section": "glossary",
+      "title": "P.533, P.372 y BCR",
+      "summary": "ITU-R P.533 modela enlaces ionosféricos HF y P.372 caracteriza el ruido radioeléctrico. El planificador muestra BCR (basic circuit reliability, fiabilidad básica del circuito) como porcentaje modelado de cumplimiento del umbral SNR. Un 75 % depende de los supuestos y no mide lecturas reales de tu receptor.",
+      "start": "",
+      "requirements": [],
+      "steps": [],
+      "result": "",
+      "location": "",
+      "paragraphs": [],
+      "related": [
+        "hf",
+        "term-db",
+        "term-r12"
+      ]
+    },
+    {
+      "id": "term-r12",
+      "section": "glossary",
+      "title": "R12",
+      "summary": "Es el número de manchas solares suavizado a 12 meses que usa P.533 para el mes UTC elegido. No tiene unidades. Por ejemplo, R12 igual a cero puede representar un valor válido. Un dato mensual de ITU puede estar pronosticado y un valor manual se usa como supuesto.",
+      "start": "",
+      "requirements": [],
+      "steps": [],
+      "result": "",
+      "location": "",
+      "paragraphs": [],
+      "related": [
+        "hf",
+        "term-kp"
+      ]
+    },
+    {
+      "id": "term-muf",
+      "section": "glossary",
+      "title": "MUF, LUF y foF2",
+      "summary": "MUF es la frecuencia máxima utilizable para un trayecto y LUF la mínima utilizable dadas las condiciones de ruido y señal. foF2 es la frecuencia crítica de la capa F2 para incidencia vertical, medida por una ionosonda. Se expresan habitualmente en MHz. Una foF2 de 6 MHz no fija la MUF de una ruta oblicua concreta.",
+      "start": "",
+      "requirements": [],
+      "steps": [],
+      "result": "",
+      "location": "",
+      "paragraphs": [],
+      "related": [
+        "hf",
+        "term-p533"
+      ]
+    },
+    {
+      "id": "term-kp",
+      "section": "glossary",
+      "title": "Kp, SFI y F10.7",
+      "summary": "Kp es un índice planetario de actividad geomagnética de 0 a 9, sin unidades. SFI es el índice de flujo solar, habitualmente F10.7 a una longitud de onda de 10,7 cm, en unidades de flujo solar (sfu). Aparecen en condiciones de propagación. Kp alto puede acompañar perturbaciones, con efectos distintos por ruta y hora.",
+      "start": "",
+      "requirements": [],
+      "steps": [],
+      "result": "",
+      "location": "",
+      "paragraphs": [],
+      "related": [
+        "hf",
+        "term-r12",
+        "term-drap"
+      ]
+    },
+    {
+      "id": "term-drap",
+      "section": "glossary",
+      "title": "D-RAP",
+      "summary": "D-Region Absorption Prediction es el modelo de absorción de la región D basado en datos de NOAA. En condiciones de propagación se muestra la celda y su hora. La absorción se mide en dB. Una referencia de 1 dB de absorción vertical no es una estimación de alcance para un enlace concreto.",
+      "start": "",
+      "requirements": [],
+      "steps": [],
+      "result": "",
+      "location": "",
+      "paragraphs": [],
+      "related": [
+        "hf",
+        "term-kp"
+      ]
+    },
+    {
+      "id": "term-utc",
+      "section": "glossary",
+      "title": "UTC y hora local",
+      "summary": "UTC es el Tiempo Universal Coordinado. En un archivo, la Z final de `2026-12-19T12:00:00Z` indica UTC. Guías y FT8/FT4 usan una referencia UTC, mientras el mapa puede filtrar por hora local. Los horarios de observación y descarga se registran por separado.",
+      "start": "",
+      "requirements": [],
+      "steps": [],
+      "result": "",
+      "location": "",
+      "paragraphs": [],
+      "related": [
+        "stations",
+        "ft8-problem",
+        "events"
+      ]
+    },
+    {
+      "id": "term-rx",
+      "section": "glossary",
+      "title": "TX y RX",
+      "summary": "TX significa transmisor o transmisión. RX significa receptor o recepción. En la escucha HF, la emisora es TX y la antena desde donde escuchas es RX, aunque se encuentre en Internet. En un enlace bilateral, TX y RX se intercambian al calcular el sentido inverso.",
+      "start": "",
+      "requirements": [],
+      "steps": [],
+      "result": "",
+      "location": "",
+      "paragraphs": [],
+      "related": [
+        "hf",
+        "library",
+        "kiwi"
+      ]
+    },
+    {
+      "id": "term-bearing",
+      "section": "glossary",
+      "title": "Rumbo y azimut",
+      "summary": "Rumbo o azimut es el ángulo horizontal desde el norte, en grados y normalmente en sentido horario. 90° corresponde al este. El sentido TX → RX se lee desde el transmisor, y el índice de azimut del satélite se lee desde el observador.",
+      "start": "",
+      "requirements": [],
+      "steps": [],
+      "result": "",
+      "location": "",
+      "paragraphs": [],
+      "related": [
+        "map",
+        "hf",
+        "satellites"
+      ]
+    },
+    {
+      "id": "term-maidenhead",
+      "section": "glossary",
+      "title": "Cuadrícula Maidenhead",
+      "summary": "Es una referencia alfanumérica usada en radioafición. Cuatro caracteres, por ejemplo `FF46`, identifican un rectángulo de 2° de longitud por 1° de latitud, no un punto. Aparece en consultas de actividad como PSK Reporter. La anchura en km cambia con la latitud.",
+      "start": "",
+      "requirements": [],
+      "steps": [],
+      "result": "",
+      "location": "",
+      "paragraphs": [],
+      "related": [
+        "hf",
+        "consultations"
+      ]
+    },
+    {
+      "id": "term-sgp4",
+      "section": "glossary",
+      "title": "SGP4 y SDP4",
+      "summary": "Son modelos de propagación orbital para predecir posición y velocidad a partir de elementos generales. RAZIEL usa la solución para calcular pases, elevación y Doppler respecto al observador. Una época antigua y las obstrucciones locales limitan su utilidad práctica.",
+      "start": "",
+      "requirements": [],
+      "steps": [],
+      "result": "",
+      "location": "",
+      "paragraphs": [],
+      "related": [
+        "satellites",
+        "term-tle",
+        "term-doppler"
+      ]
+    },
+    {
+      "id": "term-tle",
+      "section": "glossary",
+      "title": "TLE, GP y época orbital",
+      "summary": "TLE (two-line element set) es el formato tradicional de dos líneas para elementos orbitales. GP identifica datos de perturbaciones generales (General Perturbations), disponibles también en formatos estructurados. La época en UTC es la fecha de referencia de la órbita. Una descarga reciente puede contener una época anterior.",
+      "start": "",
+      "requirements": [],
+      "steps": [],
+      "result": "",
+      "location": "",
+      "paragraphs": [],
+      "related": [
+        "satellites",
+        "satellite-problem",
+        "term-sgp4"
+      ]
+    },
+    {
+      "id": "term-doppler",
+      "section": "glossary",
+      "title": "Doppler",
+      "summary": "Es el cambio aparente de frecuencia por movimiento relativo, medido en Hz o kHz. Una bajada suele recibirse más alta al acercarse el satélite y más baja al alejarse. La vista calcula el desplazamiento para la frecuencia seleccionada. Un transpondedor con rango puede usar su centro como referencia.",
+      "start": "",
+      "requirements": [],
+      "steps": [],
+      "result": "",
+      "location": "",
+      "paragraphs": [],
+      "related": [
+        "satellites",
+        "term-los",
+        "term-units"
+      ]
+    },
+    {
+      "id": "term-los",
+      "section": "glossary",
+      "title": "AOS, LOS y línea de vista",
+      "summary": "En satélites, AOS es adquisición de señal y LOS pérdida de señal según los cruces del horizonte del modelo. LOS también se usa para line of sight, línea de vista, en terreno. Un AOS a las 12:00 no contempla edificios, montañas o la actividad del transmisor.",
+      "start": "",
+      "requirements": [],
+      "steps": [],
+      "result": "",
+      "location": "",
+      "paragraphs": [],
+      "related": [
+        "satellites",
+        "terrain",
+        "term-sgp4"
+      ]
+    },
+    {
+      "id": "term-cpr",
+      "section": "glossary",
+      "title": "CPR",
+      "summary": "Compact Position Reporting es una codificación compacta de posición ADS-B. Usa tramas pares e impares para obtener posición global, o una referencia adecuada para resolver una posición local según el decodificador. Un identificador de aeronave por sí solo no aporta latitud y longitud.",
+      "start": "",
+      "requirements": [],
+      "steps": [],
+      "result": "",
+      "location": "",
+      "paragraphs": [],
+      "related": [
+        "files",
+        "events",
+        "term-adsb"
+      ]
+    },
+    {
+      "id": "term-integrity",
+      "section": "glossary",
+      "title": "CRC y FCS",
+      "summary": "CRC es comprobación de redundancia cíclica. FCS (frame check sequence) es el campo de integridad al final de una trama, por ejemplo en AX.25, y puede contener un CRC. Una trama con FCS válido pasó esa comprobación. El resultado no autentica su autor.",
+      "start": "",
+      "requirements": [],
+      "steps": [],
+      "result": "",
+      "location": "",
+      "paragraphs": [],
+      "related": [
+        "modes",
+        "events",
+        "term-bch"
+      ]
+    },
+    {
+      "id": "term-bch",
+      "section": "glossary",
+      "title": "BCH, ECC y FEC",
+      "summary": "BCH es la familia de códigos Bose–Chaudhuri–Hocquenghem usada, por ejemplo, en POCSAG. ECC significa código de corrección de errores y en el panel DSC también puede designar el carácter de comprobación de errores del mensaje. FEC, corrección de errores hacia delante, añade redundancia para recuperar datos sin retransmisión. Una corrección tiene un límite definido por el código y el receptor.",
+      "start": "",
+      "requirements": [],
+      "steps": [],
+      "result": "",
+      "location": "",
+      "paragraphs": [],
+      "related": [
+        "modes",
+        "term-integrity",
+        "term-arq"
+      ]
+    },
+    {
+      "id": "term-ldpc",
+      "section": "glossary",
+      "title": "LDPC",
+      "summary": "Es un código de comprobación de paridad de baja densidad (low-density parity-check). Se usa con CRC en FT8 y FT4 para recuperar y comprobar bloques. Un mensaje aparece cuando el motor adquiere una ventana compatible y satisface sus comprobaciones.",
+      "start": "",
+      "requirements": [],
+      "steps": [],
+      "result": "",
+      "location": "",
+      "paragraphs": [],
+      "related": [
+        "modes",
+        "ft8-problem",
+        "term-integrity"
+      ]
+    },
+    {
+      "id": "term-arq",
+      "section": "glossary",
+      "title": "ARQ y código 4 de 7",
+      "summary": "ARQ (automatic repeat request) es el mecanismo de solicitar repetición. SITOR-A se observa en RX sin responder. El código CCIR 476 4 de 7 exige cuatro unos en cada símbolo de siete bits. Superar esa prueba de símbolo no comprueba todo el mensaje como un CRC.",
+      "start": "",
+      "requirements": [],
+      "steps": [],
+      "result": "",
+      "location": "",
+      "paragraphs": [],
+      "related": [
+        "modes",
+        "term-bch",
+        "term-integrity"
+      ]
+    },
+    {
+      "id": "term-capcode",
+      "section": "glossary",
+      "title": "Capcode",
+      "summary": "Es la dirección de destinatario de un buscapersonas, visible en POCSAG o FLEX. Un capcode puede venir acompañado de un número, texto o aviso vacío. Por ejemplo, el mismo número puede aparecer en avisos sucesivos dirigidos al mismo destinatario lógico.",
+      "start": "",
+      "requirements": [],
+      "steps": [],
+      "result": "",
+      "location": "",
+      "paragraphs": [],
+      "related": [
+        "modes",
+        "term-bch"
+      ]
+    },
+    {
+      "id": "term-dmr",
+      "section": "glossary",
+      "title": "DMR, CC, TS y TG",
+      "summary": "DMR significa Digital Mobile Radio. CC es color code, el identificador de acceso al canal. TS es time slot, una de las dos ranuras de tiempo. TG es talkgroup, el grupo lógico de conversación. Por ejemplo, CC 1, TS 2 y TG 91 describen una llamada o trama. Esos valores no garantizan voz decodificada.",
+      "start": "",
+      "requirements": [],
+      "steps": [],
+      "result": "",
+      "location": "",
+      "paragraphs": [],
+      "related": [
+        "voice",
+        "dmr-problem",
+        "term-discriminator"
+      ]
+    },
+    {
+      "id": "term-sigmf",
+      "section": "glossary",
+      "title": "SigMF",
+      "summary": "Signal Metadata Format acompaña una grabación I/Q con metadatos de formato, tasa, centro y, si se conoce, fecha. Un par de archivos `.sigmf-data` y `.sigmf-meta` debe mantenerse junto. Comprueba siempre que los metadatos describen la captura elegida.",
+      "start": "",
+      "requirements": [],
+      "steps": [],
+      "result": "",
+      "location": "",
+      "paragraphs": [],
+      "related": [
+        "files",
+        "satdump",
+        "term-iq"
+      ]
+    },
+    {
+      "id": "term-sha",
+      "section": "glossary",
+      "title": "SHA-256 y SHA-512",
+      "summary": "Son funciones que calculan huellas de 256 o 512 bits para identificar el contenido de un archivo. En hex ocupan 64 o 128 caracteres respectivamente. El motor oficial DSD-neo usa una comprobación SHA-256 de descarga. Una huella por sí sola no indica el origen del archivo.",
+      "start": "",
+      "requirements": [],
+      "steps": [],
+      "result": "",
+      "location": "",
+      "paragraphs": [],
+      "related": [
+        "voice",
+        "settings"
+      ]
+    },
+    {
+      "id": "term-json",
+      "section": "glossary",
+      "title": "JSON y CSV",
+      "summary": "JSON representa datos estructurados, útiles para eventos y registros de motores. CSV representa filas delimitadas y se usa, por ejemplo, al importar tablas en la guía. En el importador de eventos se exige JSON con `schemaVersion: 1`. Cambiar una extensión no convierte los datos.",
+      "start": "",
+      "requirements": [],
+      "steps": [],
+      "result": "",
+      "location": "",
+      "paragraphs": [],
+      "related": [
+        "events",
+        "stations"
+      ]
+    },
+    {
+      "id": "term-png",
+      "section": "glossary",
+      "title": "PNG",
+      "summary": "Portable Network Graphics es un formato de imagen de compresión sin pérdida. En RAZIEL guarda los píxeles de SSTV, fax, APT o Hell. Por ejemplo, puedes revisar después un raster Hell como imagen. Para volver a decodificar, conserva también el audio original.",
+      "start": "",
+      "requirements": [],
+      "steps": [],
+      "result": "",
+      "location": "",
+      "paragraphs": [],
+      "related": [
+        "images",
+        "library"
+      ]
+    },
+    {
+      "id": "term-aprs",
+      "section": "glossary",
+      "title": "APRS y APRS-IS",
+      "summary": "Automatic Packet Reporting System lleva posiciones, mensajes u otros datos en paquetes de radio. APRS-IS agrega paquetes por Internet. En el mapa, la procedencia distingue una trama que decodificaste de un dato recibido de Internet. Una posición no confirma cobertura local.",
+      "start": "",
+      "requirements": [],
+      "steps": [],
+      "result": "",
+      "location": "",
+      "paragraphs": [],
+      "related": [
+        "consultations",
+        "map",
+        "modes"
+      ]
+    },
+    {
+      "id": "term-adsb",
+      "section": "glossary",
+      "title": "ADS-B",
+      "summary": "Automatic Dependent Surveillance–Broadcast es la radiodifusión de vigilancia dependiente automática, que puede incluir identidad y posición de aeronaves. El motor de archivos acepta I/Q según su perfil. Una posición CPR representa un mensaje de la captura, con su fecha y origen.",
+      "start": "",
+      "requirements": [],
+      "steps": [],
+      "result": "",
+      "location": "",
+      "paragraphs": [],
+      "related": [
+        "files",
+        "term-cpr",
+        "events"
+      ]
+    },
+    {
+      "id": "term-ais",
+      "section": "glossary",
+      "title": "AIS",
+      "summary": "Automatic Identification System es un sistema marítimo que transmite identidad y otros datos de navegación, a veces coordenadas. RAZIEL procesa AIS con AIS-catcher a partir de I/Q. Una identidad MMSI sin coordenadas no dibuja una posición.",
+      "start": "",
+      "requirements": [],
+      "steps": [],
+      "result": "",
+      "location": "",
+      "paragraphs": [],
+      "related": [
+        "files",
+        "map",
+        "term-iq"
+      ]
+    },
+    {
+      "id": "term-acars",
+      "section": "glossary",
+      "title": "ACARS",
+      "summary": "Aircraft Communications Addressing and Reporting System intercambia mensajes aeronáuticos. El receptor de RAZIEL trabaja con audio AM VHF y puede mostrar vuelo, matrícula y etiqueta. Algunas aplicaciones ADS-C aportan posición. Una trama ACARS no implica que contenga coordenadas.",
+      "start": "",
+      "requirements": [],
+      "steps": [],
+      "result": "",
+      "location": "",
+      "paragraphs": [],
+      "related": [
+        "modes",
+        "map",
+        "term-am"
+      ]
+    },
+    {
+      "id": "term-drm",
+      "section": "glossary",
+      "title": "DRM",
+      "summary": "Digital Radio Mondiale es radiodifusión digital. Dream en RAZIEL trabaja con DRM HF e IF real a 12 kHz en un WAV de 48 kHz. La información de servicio y la voz son resultados distintos. El soporte de AAC clásico no implica compatibilidad con xHE-AAC o DRM+.",
+      "start": "",
+      "requirements": [],
+      "steps": [],
+      "result": "",
+      "location": "",
+      "paragraphs": [],
+      "related": [
+        "files",
+        "term-rf"
+      ]
+    },
+    {
+      "id": "term-freedv",
+      "section": "glossary",
+      "title": "FreeDV y Codec2",
+      "summary": "FreeDV agrupa modos de voz digital para radioafición. Los modos clásicos incluidos usan Codec2 y generan voz WAV de 8 kHz cuando recuperan audio. El selector ofrece 1600, 700C, 700D y 700E. RADE y 2020 tienen otros requisitos y quedan fuera de este flujo.",
+      "start": "",
+      "requirements": [],
+      "steps": [],
+      "result": "",
+      "location": "",
+      "paragraphs": [],
+      "related": [
+        "files",
+        "voice"
+      ]
+    },
+    {
+      "id": "data",
+      "section": "data",
+      "title": "Archivos locales, retención y copias",
+      "summary": "Consulta dónde se guardan grabaciones, trabajos y preferencias, y cómo conservar una copia local verificable.",
+      "start": "",
+      "requirements": [],
+      "steps": [],
+      "result": "",
+      "location": "",
+      "paragraphs": [
+        "La raíz predeterminada es `~/Library/Application Support/RadioWorkbench`. Conserva el nombre histórico RadioWorkbench por compatibilidad. La biblioteca utiliza las carpetas `Recepciones` (audio y anotaciones, índice `library.json`) y `SigMF` (grabaciones I/Q, índice `index.json`). En {{Ajustes}} → {{Biblioteca}}, usa {{Mostrar carpeta}} para ver la raíz activa, que puede ser distinta si la cambiaste.",
+        "Los perfiles de entrada se guardan en `~/Library/Application Support/RadioWorkbench/InputProfiles.json`. Las preferencias de la app usan el dominio `cl.sebastian.RadioWorkbench`. Los resultados de trabajos de archivo y LRPT tienen sus propias carpetas bajo `RadioWorkbench/DecoderJobs` y `RadioWorkbench/SatDumpJobs`; ábrelas desde {{Ver productos}} o {{Ver productos en Finder}}.",
+        "La biblioteca conserva una copia de cada audio importado de hasta 1 GiB (1.073.741.824 bytes), con modo y ajustes. Conserva por separado la hora de importación y, si se conoce, la captura original. La papelera interna permite restaurar entradas y conserva sus archivos. No elimina recepciones automáticamente.",
+        "La lista de eventos externos mantiene en memoria los 5.000 más recientes y la tabla muestra hasta 200 filas del filtro. Un motor de archivo muestra los últimos 500 eventos del trabajo. Esos límites de visualización no sustituyen la copia de la biblioteca ni la exportación de los resultados que quieras conservar.",
+        "En {{Ajustes}} → {{Biblioteca}}, pulsa {{Crear copia de seguridad ZIP…}} y guarda la copia en una ruta diferente de la biblioteca activa. El ZIP incluye las dos bibliotecas, índices, `preferences.json` y `InputProfiles.json` si existe. Los trabajos, cachés y motores quedan fuera de esta copia.",
+        "Para recuperar, extrae el ZIP en una carpeta local aparte y comprueba que `Recepciones` y `SigMF` conservan sus respectivos índices y archivos. Conserva el ZIP y la biblioteca anterior mientras validas la copia. La recuperación es manual. {{Cambiar carpeta de biblioteca…}} es un traslado verificado de la biblioteca activa a un destino vacío, no un restaurador ZIP."
+      ],
+      "related": [
+        "library",
+        "settings",
+        "events",
+        "data-formats",
+        "data-privacy"
+      ]
+    },
+    {
+      "id": "data-formats",
+      "section": "data",
+      "title": "Formatos de entrada y salida",
+      "summary": "Comprueba qué admite cada ruta y qué metadatos necesitas conservar.",
+      "start": "",
+      "requirements": [],
+      "steps": [],
+      "result": "",
+      "location": "",
+      "paragraphs": [
+        "{{Abrir audio}} usa el lector de AVFoundation de macOS. Empieza con WAV PCM que contenga audio demodulado. Otros contenedores dependen del códec que AVFoundation pueda abrir y del contrato del modo. Comprueba la tasa y el canal. Un archivo vacío, canales inexistentes o muestras no finitas no son entradas válidas.",
+        "En {{Motores y grabaciones}}, revisa el contrato de cada motor. Las rutas de WAV pueden exigir discriminador FM, audio de banda lateral o IF real. Para TCP local declara PCM firmado de 16 bits little-endian o Float32 little-endian, canales intercalados y tasa, sin cabecera WAV.",
+        "I/Q crudo intercalado admite `cf32` (flotantes de 32 bits), `cs16` (enteros de 16 bits con signo), `cs8` (enteros de 8 bits con signo) y `cu8` (enteros de 8 bits sin signo), dos componentes por muestra compleja. Verifica las restricciones de tu motor: por ejemplo, rtl_433 no admite `cs8` en este flujo, AIS pide al menos 96 kS/s con centro 162 MHz y ADS-B al menos 2,4 MS/s. El perfil de cada motor indica sus tasas y sintonía.",
+        "Para SigMF, conserva juntos `archivo.sigmf-meta` y `archivo.sigmf-data`. Los formatos de conversión directa para los motores son `cf32_le`, `ci16_le`, `ci8` y `cu8`, con el número de canales y metadatos que admita la herramienta. Revisa frecuencia, tasa, formato y fecha de captura que declara el descriptor. Para LRPT se requiere fecha de captura conocida.",
+        "Para terreno local, usa teselas HGT como `S34W071.hgt`, cuyo nombre identifica la esquina suroeste. La matriz es de 1201 × 1201 o 3601 × 3601 valores Int16 big-endian, en metros AMSL. El importador GeoTIFF usa la primera banda y requiere `gdalwarp` y `gdal_translate`; confirma metros AMSL en el datum vertical de origen. El modelo añade metros AGL de antena al terreno.",
+        "Los eventos externos usan JSON UTF-8 de RadioWorkbench Events v1 (`schemaVersion: 1`, máximo 10.000.000 bytes y 5.000 eventos). El artículo de importación describe campos y fechas. Las salidas pueden incluir texto UTF-8, JSON, PNG o voz WAV, según el panel. Un CSV de guía y un JSON de eventos siguen esquemas distintos."
+      ],
+      "related": [
+        "audio",
+        "files",
+        "events",
+        "satdump",
+        "terrain",
+        "data",
+        "term-pcm",
+        "term-sigmf"
+      ]
+    },
+    {
+      "id": "data-privacy",
+      "section": "data",
+      "title": "Permisos, Internet y procedencia",
+      "summary": "Identifica cuándo se solicita acceso, qué funciona sin red y qué representa cada origen.",
+      "start": "",
+      "requirements": [],
+      "steps": [],
+      "result": "",
+      "location": "",
+      "paragraphs": [
+        "La app solicita permiso de micrófono cuando pulsas {{Escuchar}} con una entrada de audio de macOS. Esto puede incluir dispositivos USB o un cable virtual. Puedes revisar el permiso de RAZIEL en Privacidad y seguridad de macOS. Las muestras y los archivos locales se procesan por otra ruta.",
+        "Audio PCM TCP y Rigctl de RAZIEL se limitan a conexiones de bucle local. Las conexiones optativas a KiwiSDR o APRS-IS se abren cuando las solicitas. Si macOS muestra un permiso de red local para tu SDR o receptor en la LAN, concédelo solo para esa configuración si deseas usarla. Las notificaciones de favoritas requieren activar los avisos y el permiso de notificaciones de macOS.",
+        "Sin Internet quedan disponibles la ayuda, las muestras incluidas, los archivos con sus motores ya instalados y el relieve HGT local. Los mapas base y las consultas en línea pueden no estar disponibles. Si se conserva una copia de un proveedor, revisa la fecha del dato, la fecha de consulta y el error que muestre el panel antes de interpretarla.",
+        "Los horarios de EiBi/HFCC son datos publicados de programación. KiwiSDR recibe desde otra antena, y APRS-IS agrega paquetes de Internet. Una grabación o un evento importado conserva su origen. Distingue la recepción según la fuente, la hora de observación y la importación local.",
+        "{{Exportar diagnóstico local…}} genera el archivo únicamente al solicitarlo. Incluye versión, idioma, modo, tipo de entrada, motores y contadores; excluye audio, texto recibido, indicativos, coordenadas y rutas personales. Un ZIP de biblioteca sí puede incluir audio, posiciones, perfiles y notas tuyas."
+      ],
+      "related": [
+        "requirements",
+        "settings",
+        "library",
+        "events",
+        "offline",
+        "data",
+        "kiwi",
+        "consultations"
+      ]
+    },
+    {
+      "id": "sigmf",
+      "section": "tasks",
+      "title": "Importar y exportar una grabación I/Q SigMF",
+      "summary": "Conserva las muestras complejas junto a los metadatos necesarios para interpretarlas.",
+      "start": "{{Biblioteca de recepciones}} → {{I/Q · SigMF}}.",
+      "requirements": [
+        "Un par `.sigmf-meta` y `.sigmf-data` compatible, con ambos archivos juntos y los metadatos de formato y tasa correctos."
+      ],
+      "steps": [
+        "Pulsa {{Importar SigMF…}} y selecciona el descriptor `.sigmf-meta`. Revisa la tasa, el formato, la frecuencia y la fecha que aparecen en la entrada importada.",
+        "Selecciona la grabación y usa {{Exportar par SigMF…}} para guardar una pareja de archivos en la carpeta elegida. Conserva juntos ambos archivos.",
+        "Para una captura LRPT compatible, pulsa {{Preparar LRPT en SatDump}}. Comprueba todos los parámetros y la fecha de captura en SatDump offline antes de iniciar el trabajo."
+      ],
+      "result": "La biblioteca muestra la grabación I/Q con sus metadatos. Preparar LRPT rellena campos; no inicia la decodificación ni una recepción de radio.",
+      "location": "Subcarpeta SigMF de la raíz de biblioteca. La exportación va a la carpeta que elijas.",
+      "paragraphs": [
+        "Una suma de comprobación permite detectar diferencias de archivos; no acredita la identidad de una emisora ni la corrección de los metadatos. No confundas I/Q complejo con audio de altavoz."
+      ],
+      "related": [
+        "library",
+        "data-formats",
+        "term-sigmf",
+        "term-iq",
+        "satdump"
+      ]
+    }
+  ]
+}

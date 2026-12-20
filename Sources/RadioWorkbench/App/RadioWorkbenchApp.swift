@@ -48,6 +48,7 @@ struct RadioWorkbenchApp: App {
         }
         .defaultSize(width: 1360, height: 850)
         .commands {
+            HelpCommands()
             CommandGroup(after: .appInfo) {
                 Button(AppLocalization.text("Buscar actualizaciones…")) { updates.check() }.disabled(updates.configuration == nil || updates.checking || receiver.busy)
             }

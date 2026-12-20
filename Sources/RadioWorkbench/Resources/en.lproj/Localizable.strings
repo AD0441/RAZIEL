@@ -127,6 +127,7 @@
 "Abre audio para explorar la señal" = "Open audio to explore the signal";
 "Abre un archivo de audio o inicia la entrada del sistema." = "Open an audio file or start the system input.";
 "Abre un audio o inicia la entrada elegida para medir nivel, saturación y formato. No se inicia el micrófono desde este diagnóstico." = "Open audio or start the selected input to measure level, clipping and format. This diagnostic does not start the microphone.";
+"Abriendo ayuda…" = "Opening help…";
 "Abrir" = "Open";
 "Abrir Ajustes: idioma, audio, apariencia y biblioteca." = "Open Settings: language, audio, appearance and library.";
 "Abrir I/Q o SigMF…" = "Open I/Q or SigMF…";
@@ -137,6 +138,7 @@
 "Abrir audio…" = "Open audio…";
 "Abrir esta muestra en el taller" = "Open this sample in the workshop";
 "Abrir guía" = "Open guide";
+"Abrir instrucciones y glosario de esta sección." = "Open instructions and glossary for this section.";
 "Abrir y volver a decodificar" = "Open and decode again";
 "Absorción HF local · modelo NOAA D-RAP" = "Local HF absorption · NOAA D-RAP model";
 "Absorción local: el umbral de 1 dB alcanza %.1f MHz. Revisa las bandas inferiores en D-RAP." = "Local absorption: the 1 dB threshold reaches %.1f MHz. Check lower bands in D-RAP.";
@@ -165,6 +167,7 @@
 "Actualizar guías automáticamente" = "Refresh guides automatically";
 "Actualizar satélites ahora" = "Refresh satellites now";
 "Actualizar satélites automáticamente" = "Refresh satellites automatically";
+"Adelante" = "Forward";
 "Aficionado por satélite" = "Amateur satellite";
 "Afirmación del motor externo; CRC no recalculado por RAZIEL." = "External engine claim; CRC not recalculated by RAZIEL.";
 "Ajusta el texto base y la escala de lectura. Las etiquetas técnicas conservan su jerarquía visual." = "Adjust base text and reading scale. Technical labels retain their visual hierarchy.";
@@ -222,6 +225,7 @@
 "Asistente de conexión" = "Connection assistant";
 "Asistente de conexión…" = "Connection assistant…";
 "Atribución: datos GIRO y operadores de las estaciones; representación/API de Andrew Rodland (KC2G), prop.kc2g.com. Uso de datos sujeto a CC BY-NC-SA 4.0." = "Attribution: GIRO data and station operators; visualization/API by Andrew Rodland (KC2G), prop.kc2g.com. Data use is subject to CC BY-NC-SA 4.0.";
+"Atrás" = "Back";
 "Audio" = "Audio";
 "Audio Hz" = "Audio Hz";
 "Audio TCP local" = "Local TCP audio";
@@ -247,6 +251,10 @@
 "Avisos de esta celda: " = "Warnings for this cell: ";
 "Avisos del modelo: " = "Model warnings: ";
 "Avisos sin texto" = "Tone-only alerts";
+"Ayuda" = "Help";
+"Ayuda de RAZIEL" = "RAZIEL Help";
+"Ayuda de ajustes" = "Settings help";
+"Ayuda de esta sección" = "Help for this section";
 "B → A · TX en B, recepción en A" = "B → A · TX at B, reception at A";
 "BCH" = "BCH";
 "BCR" = "BCR";
@@ -282,6 +290,7 @@
 "Buscar actualizaciones automáticamente" = "Check for updates automatically";
 "Buscar actualizaciones…" = "Check for updates…";
 "Buscar emisora, país o idioma" = "Search station, country or language";
+"Buscar en la ayuda" = "Search help";
 "Buscar en la biblioteca" = "Search the library";
 "Buscar formato o familia…" = "Search format or family…";
 "Buscar indicativo (ej. CE3…)" = "Search callsign (e.g. CE3…)";
@@ -476,6 +485,7 @@
 "Código" = "Code";
 "Código de color" = "Color code";
 "Código fuente e instalación" = "Source and installation";
+"Cómo se usa" = "How to use RAZIEL";
 "D-RAP sin datos disponibles. Actualizar vuelve a consultar NOAA." = "No D-RAP data available. Refresh queries NOAA again.";
 "DEM global · Mapzen, USGS SRTM/GMTED y NOAA ETOPO1; otras atribuciones regionales en el enlace." = "Global DEM · Mapzen, USGS SRTM/GMTED and NOAA ETOPO1; further regional attribution at the link.";
 "DEM local seleccionado. Las áreas sin HGT quedan sin datos; no se sustituyen por terreno plano." = "Local DEM selected. Areas without HGT remain missing; flat terrain is not substituted.";
@@ -500,6 +510,7 @@
 "Datos recibidos de EiBi. Las próximas comprobaciones siguen la política de Ajustes." = "EiBi data received. Future checks follow the Settings policy.";
 "Datos y avisos" = "Data and alerts";
 "Datos y cálculos: N0NBH / HamQSL" = "Data and calculations: N0NBH / HamQSL";
+"Datos y requisitos" = "Data and requirements";
 "Decodificación A/B · %@" = "A/B decoding · %@";
 "Decodificación offline de audio, discriminador FM e I/Q con contratos de entrada explícitos." = "Offline decoding of audio, FM discriminator and I/Q with explicit input requirements.";
 "Decodificado" = "Decoded";
@@ -575,6 +586,7 @@
 "Dudosa" = "Uncertain";
 "Duración" = "Duration";
 "Día" = "Day";
+"Dónde queda guardado" = "Where it is saved";
 "E/F: códigos especiales sin reinterpretación" = "E/F: special codes without reinterpretation";
 "EN VIVO" = "LIVE";
 "ESPECTRO · AUDIO" = "SPECTRUM · AUDIO";
@@ -774,6 +786,7 @@
 "Falta potencia TX: introduce un dato conocido o un supuesto. Una coincidencia de frecuencia y horario HFCC no demuestra por sí sola el mismo transmisor." = "TX power missing: enter a known value or assumption. An HFCC frequency/time match alone does not prove the same transmitter.";
 "Falta relieve en el origen. No se asumirá terreno plano para sustituirlo." = "Terrain is missing at the origin. Flat ground will not be substituted.";
 "Falta ubicación para seleccionar la celda más cercana." = "Location is required to select the nearest cell.";
+"Faltan recursos de ayuda o están incompletos. Reinstala la app desde el ZIP oficial; tu biblioteca se conserva." = "Help resources are missing or incomplete. Reinstall the app from the official ZIP; your library is preserved.";
 "Familia" = "Family";
 "Fase / función" = "Phase / function";
 "Favoritas" = "Favorites";
@@ -833,6 +846,7 @@
 "GeoTIFF local · GDAL" = "Local GeoTIFF · GDAL";
 "Geomagnética: %@" = "Geomagnetic: %@";
 "Globe Wireless: no hay todavía un motor abierto verificado para esta implementación." = "Globe Wireless: no verified open engine for this implementation yet.";
+"Glosario" = "Glossary";
 "Grabaciones y biblioteca I/Q" = "Recordings and I/Q library";
 "Grabación / fecha conocida" = "Recording / known date";
 "Grados" = "Degrees";
@@ -1154,6 +1168,7 @@
 "NTIA · código y licencia" = "NTIA · code and license";
 "Nacional" = "Domestic";
 "Narrow: cabecera 1900/2100 Hz; vídeo 2044–2300 Hz. Conserva la cabecera completa; en USB, reducir solo el ancho del filtro puede eliminar estos tonos." = "Narrow: 1900/2100 Hz header; 2044–2300 Hz video. Preserve the complete header; in USB, reducing only filter bandwidth may remove these tones.";
+"Necesitas" = "You need";
 "Ninguno" = "None";
 "No calculada" = "Not calculated";
 "No escuchada" = "Not heard";
@@ -1175,6 +1190,7 @@
 "No se encontró la señal de referencia en el paquete." = "Reference signal not found in the package.";
 "No se encuentra el motor P.533 incluido en la app." = "Bundled P.533 engine not found.";
 "No se obtuvo imagen: revisa señal, formato y registro." = "No image produced: check signal, format and log.";
+"No se pudo abrir la ayuda" = "Help could not be opened";
 "No se pudo actualizar Band Info. Se conserva la copia disponible." = "Could not update Band Info. The available copy is preserved.";
 "No se pudo guardar la voz: " = "Could not save voice: ";
 "No se pudo leer audio PCM válido de este archivo." = "Could not read valid PCM audio from this file.";
@@ -1243,6 +1259,7 @@
 "Pases de radio calculados con SGP4/SDP4 y WGS84. El horizonte ideal no incluye montañas, edificios ni altura local de la antena. No se calcula visibilidad óptica (iluminación, sombra y oscuridad) ni una probabilidad de éxito calibrada. La frecuencia publicada no asegura actividad durante el pase; sintonía y Doppler se ajustan manualmente en el SDR." = "Radio passes calculated with SGP4/SDP4 and WGS84. The ideal horizon excludes mountains, buildings and local antenna height. Optical visibility, illumination/shadow/darkness and a calibrated success probability are not calculated. Published frequency does not ensure activity during a pass; tune frequency and Doppler manually in the SDR.";
 "Pases del seleccionado · 48 h" = "Selected satellite passes · 48 h";
 "Paso" = "Step";
+"Pasos" = "Steps";
 "Patrón de imagen de laboratorio · inicio manual en 0,5 s" = "Laboratory image pattern · manual start at 0.5 s";
 "País" = "Country";
 "País A / local · ISO 2" = "Country A / local · ISO 2";
@@ -1305,9 +1322,11 @@
 "Preparar recepción · %@" = "Prepare reception · %@";
 "Preparar sintonía optativa en SDR++…" = "Prepare optional tuning in SDR++…";
 "Previstas ahora" = "Scheduled now";
+"Primeros pasos" = "Getting started";
 "Probabilidad estadística BCR de cumplir el SNR en ese mes y hora; no es una medición en vivo. La absorción reciente NOAA no se suma al modelo. Ganancias TX/RX: %.1f / %.1f dBi; ruido RX: %@." = "Statistical BCR probability of meeting SNR in that month/hour; not a live measurement. Recent NOAA absorption is not added to the model. TX/RX gains: %.1f / %.1f dBi; RX noise: %@.";
 "Probar ajustes con mi grabación" = "Try settings with my recording";
 "Probar ajustes con referencia propia" = "Try settings with my own reference";
+"Problemas frecuentes" = "Troubleshooting";
 "Procedencia de los datos de llamada" = "Call data provenance";
 "Procesamiento local de una grabación compleja. La salida de audio de SDR++ y APT no sustituyen I/Q para LRPT." = "Local processing of a complex recording. SDR++ audio output and APT are not substitutes for LRPT I/Q.";
 "Procesando archivo; recepción offline." = "Processing file; offline reception.";
@@ -1327,6 +1346,7 @@
 "Puerto Rigctl local" = "Local Rigctl port";
 "Pulsa Escuchar para conectar. No se detecta el formato automáticamente ni se reconecta al cerrar. La tasa y los canales deben coincidir con Brown." = "Click Listen to connect. Format is not detected automatically and closing does not reconnect. Rate and channels must match Brown.";
 "Pulsos RF; audio convencional no conserva toda la información" = "RF pulses; ordinary audio does not preserve all information";
+"Punto de partida" = "Starting point";
 "Pérdida ITM: %.1f dB" = "ITM loss: %.1f dB";
 "QSSTV · imágenes SSTV" = "QSSTV · SSTV images";
 "Quitar de favoritos" = "Remove from favorites";
@@ -1431,6 +1451,7 @@
 "Resultado" = "Result";
 "Resultado anterior: cambió la configuración o la hora. Vuelve a calcular." = "Previous result: settings or time changed. Recalculate.";
 "Resultado del regreso B → A" = "Return link result B → A";
+"Resultado esperado" = "Expected result";
 "Resultado esperado: %@" = "Expected result: %@";
 "Reverse Beacon Network" = "Reverse Beacon Network";
 "Revisa el formato de la fuente; esas muestras se excluyeron del espectro." = "Check source format; these samples were excluded from the spectrum.";
@@ -1495,6 +1516,7 @@
 "Se recuperan modo, parámetros, entrada y canal. La captura, reproducción y las conexiones requieren una acción explícita." = "Restores mode, parameters, input and channel. Capture, playback and connections require an explicit action.";
 "Se requiere RAZIEL Events v1: un documento JSON con hasta 5.000 eventos y un máximo de 10 MB." = "RAZIEL Events v1 required: JSON with up to 5,000 events and a 10 MB maximum.";
 "Se requiere RadioWorkbench Events v1: un documento JSON con hasta 5.000 eventos y un máximo de 10 MB." = "RadioWorkbench Events v1 required: JSON with up to 5,000 events and a 10 MB maximum.";
+"Sección" = "Section";
 "Secuencia de tonos selectivos" = "Selective tone sequence";
 "Segundos" = "Seconds";
 "Selecciona .sigmf-meta; las muestras deben estar junto a él. No se interpreta audio como I/Q." = "Select .sigmf-meta; samples must be beside it. Audio is not interpreted as I/Q.";
@@ -1541,6 +1563,7 @@
 "Sin bajada publicada; compatibilidad desconocida" = "No published downlink; compatibility unknown";
 "Sin coincidencia HFCC inequívoca: se conservan los datos EiBi y no se atribuye potencia TX." = "No unambiguous HFCC match: EiBi data are preserved and no TX power is assigned.";
 "Sin coincidencias" = "No matches";
+"Sin coincidencias. Prueba con una palabra o borra el filtro." = "No matches. Try a single word or clear the filter.";
 "Sin conexión TCP" = "No TCP connection";
 "Sin consulta activa" = "No active query";
 "Sin contador de integridad publicado por este motor." = "This engine does not publish an integrity counter.";
@@ -1628,6 +1651,7 @@
 "Tipo" = "Type";
 "Todas" = "All";
 "Todas las palabras del mensaje aceptado pasaron paridad. No autentica el transmisor ni calcula una solución GNSS." = "Every word in the accepted message passed parity. This does not authenticate the transmitter or compute a GNSS solution.";
+"Todas las secciones" = "All sections";
 "Todavía no hay recepciones para mostrar." = "There are no receptions to show yet.";
 "Todavía no hay un WAV de esta sesión." = "No WAV from this session yet.";
 "Todos" = "All";
@@ -1713,6 +1737,7 @@
 "Ver pase y bajada" = "View pass and downlink";
 "Ver productos" = "Show products";
 "Ver productos en Finder" = "View products in Finder";
+"Ver también" = "See also";
 "Verde: escuchada · gris: no escuchada · naranja: dudosa. Hasta 500 trayectos visibles." = "Green: heard · gray: not heard · orange: uncertain. Up to 500 visible paths.";
 "Versión registrada" = "Recorded version";
 "Vertical" = "Vertical";

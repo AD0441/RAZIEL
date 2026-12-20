@@ -23,6 +23,7 @@ struct PreferencesView: View {
             }.listStyle(.sidebar).frame(minWidth: 190, idealWidth: 220, maxWidth: 250)
             ScrollView {
                 Form {
+                    HStack { Text("Ayuda de ajustes").font(.headline); Spacer(); HelpButton(topic: .settings) }
                     switch section {
                     case "audio": audio
                     case "appearance": appearance

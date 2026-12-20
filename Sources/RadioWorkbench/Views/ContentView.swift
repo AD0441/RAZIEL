@@ -85,6 +85,7 @@ struct ContentView: View {
         }
         .toolbar {
             ToolbarItemGroup {
+                HelpButton(topic: receiver.destination == .consultations && consultations.section == .satellites ? .satellites : receiver.destination.helpTopic)
                 if receiver.isDecoderSelected {
                 Button { receiver.openAudio() } label: { Label("Abrir audio", systemImage: "folder") }
                     .disabled(!receiver.mode.isAudioAvailable || receiver.busy)
